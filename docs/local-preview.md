@@ -34,7 +34,7 @@ uv run --offline --no-sync python -B -m civic.run SYNTH-BUSAN-YOUTH-001 --format
 ["run", "--directory", "<저장소 절대 경로>", "--offline", "--no-sync", "python", "-B", "-m", "civic.server"]
 ```
 
-[이음오피스의 사용자 MCP 문서](https://github.com/pblsketch/ieumoffice/blob/c1068b953a9921b9149f30ce09ef1f39a302cd74/docs/contracts.md#사용자-mcp-서버-결정-0100)도 로컬 명령과 인수 등록을 설명합니다. 이 예시는 모델 없는 로컬 클라이언트에서 확인하는 방식입니다. 이음오피스 앱과 외부 AI의 실제 호출은 미검증입니다.
+저장소 밖에서 위 인수로 시작한 서버를 모델 없는 검증 클라이언트로 호출해 확인했습니다. 외부 AI 앱과의 호환성은 아직 검증하지 않았습니다.
 
 - [입력 계약](../schemas/input.json)은 허용된 정책 ID 한 개만 받습니다. 그 외 필드와 임의 URL을 거부합니다.
 - [출력 계약](../schemas/output.json)은 조회 상태와 접수 상태를 구분합니다. 개별 사업 원문을 만들어 내지 않기 때문에 이 버전에는 완전한 성공 결과가 없습니다.
