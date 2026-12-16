@@ -17,14 +17,15 @@
     "missing_fields",
     "items",
     "requires_human_review",
-    "failure_case_id"
+    "failure_case_id",
+    "candidates"
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1"
+      "const": "0.2"
     },
     "connector_version": {
-      "const": "0.1.0.dev0"
+      "const": "0.2.0.dev0"
     },
     "is_synthetic": {
       "const": true
@@ -39,7 +40,8 @@
         "invalid_input",
         "timeout",
         "connector_terminated",
-        "protocol_error"
+        "protocol_error",
+        "choose"
       ]
     },
     "data_as_of": {
@@ -84,7 +86,8 @@
           "operator",
           "official_original_url",
           "target_description",
-          "deadline_time"
+          "deadline_time",
+          "fee_won"
         ]
       }
     },
@@ -101,7 +104,9 @@
           "target_description",
           "application_status",
           "operator",
-          "official_original_url"
+          "official_original_url",
+          "category",
+          "fee_won"
         ],
         "properties": {
           "policy_id": {
@@ -165,6 +170,19 @@
           },
           "official_original_url": {
             "type": "null"
+          },
+          "category": {
+            "enum": [
+              "교육",
+              "상담"
+            ]
+          },
+          "fee_won": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
           }
         }
       }
@@ -178,6 +196,35 @@
         "null"
       ],
       "pattern": "^CASE-[A-Z_]+$"
+    },
+    "candidates": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policy_id",
+          "title",
+          "application_period",
+          "application_status"
+        ],
+        "properties": {
+          "policy_id": {
+            "$ref": "#/properties/items/items/properties/policy_id"
+          },
+          "title": {
+            "$ref": "#/properties/items/items/properties/title"
+          },
+          "application_period": {
+            "$ref": "#/properties/items/items/properties/application_period"
+          },
+          "application_status": {
+            "$ref": "#/properties/items/items/properties/application_status"
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -207,6 +254,29 @@
             "maxItems": 0
           },
           "missing_fields": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "request_status": {
+            "const": "choose"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "candidates": {
+            "minItems": 2
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "candidates": {
             "maxItems": 0
           }
         }

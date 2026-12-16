@@ -12,7 +12,10 @@ from mcp.client.stdio import StdioServerParameters
 from mcp.shared.exceptions import MCPError
 from mcp_types import CONNECTION_CLOSED, REQUEST_TIMEOUT
 
-from .contract import IDS, INPUT, OUTPUT, OUTPUT_CHECK, ROOT, SOURCE, TOOL, result
+from .contract import (
+    IDS, INPUT, INPUT_CHECK, OK, OUTPUT, OUTPUT_CHECK, ROOT, SEARCHES, SOURCE,
+    TOOL, matches, result,
+)
 
 
 def server_parameters():
@@ -39,7 +42,14 @@ def transport_status(exc):
     return "protocol_error"
 
 
-async def query(policy_id, *, transport=None, timeout=10):
+async def query(policy_id=None, *, search=None, transport=None, timeout=10):
+    arguments = {}
+    if policy_id is not None:
+        arguments["policy_id"] = policy_id
+    if search is not None:
+        arguments["search"] = search
+    if not INPUT_CHECK.is_valid(arguments):
+        return result("invalid_input")
     try:
         async with Client(transport or server_parameters(), cache=None,
                           read_timeout_seconds=timeout) as client:
@@ -47,13 +57,17 @@ async def query(policy_id, *, transport=None, timeout=10):
             if (len(tools) != 1 or tools[0].name != TOOL or
                     tools[0].input_schema != INPUT or tools[0].output_schema != OUTPUT):
                 return result("protocol_error")
-            reply = await client.call_tool(TOOL, {"policy_id": policy_id})
+            reply = await client.call_tool(TOOL, arguments)
             data = reply.structured_content
             if not OUTPUT_CHECK.is_valid(data):
                 return result("protocol_error")
-            if data["items"] and data["items"][0]["policy_id"] != policy_id:
+            options = data["candidates"]
+            if options and (not search or len({r["policy_id"] for r in options}) != len(options)):
                 return result("protocol_error")
-            if reply.is_error != (data["request_status"] not in {"partial", "empty"}):
+            for row in data["items"]:
+                if (policy_id and row["policy_id"] != policy_id) or (search and not matches(row, search)):
+                    return result("protocol_error")
+            if reply.is_error != (data["request_status"] not in OK):
                 return result("protocol_error")
             return data
     except (ExceptionGroup, MCPError, OSError, EOFError) as exc:
@@ -61,27 +75,37 @@ async def query(policy_id, *, transport=None, timeout=10):
 
 
 STATUS = {
-    "partial": "일부 정보 확인 필요", "empty": "이 조회 결과는 0건입니다",
-    "data_expired": "자료 유효기간 만료", "invalid_input": "허용된 합성 ID만 입력하세요",
+    "choose": "여러 건입니다. 번호를 골라 같은 검색에 --pick 번호를 추가하세요.",
+    "partial": "일부 정보 확인 필요", "empty": "이 조회 결과는 0건입니다. 다른 분야나 사업명을 선택해 보세요.",
+    "data_expired": "자료 유효기간 만료", "invalid_input": "검색 선택지나 합성 ID를 확인하세요",
     "source_error": "자료 확인 실패", "withdrawn": "철회된 버전",
     "timeout": "응답 지연", "connector_terminated": "커넥터 연결 종료",
     "protocol_error": "응답 계약 불일치",
 }
 
 
+APPLICATION = {"reported_closed": "자료에 접수 종료로 표기", "reported_open": "모집 중으로 표기",
+               "unknown": "확인 필요"}
+
+
 def rows(data):
     yield "조회 상태", STATUS[data["request_status"]]
+    for number, option in enumerate(data["candidates"], 1):
+        period = option["application_period"]
+        yield f"후보 {number}", (f'{option["title"]} · {period["start_date"]} ~ '
+                               f'{period["end_date"]} · {APPLICATION[option["application_status"]]}')
     for item in data["items"]:
         period = item["application_period"]
         yield "사업", item["title"]
         yield "정책 ID", item["policy_id"]
         yield "신청 기간", f'{period["start_date"]} ~ {period["end_date"]} (한국 시간)'
         yield "마감 시각", "확인 필요"
-        yield "접수 상태", {"reported_closed": "종료로 표기", "reported_open": "모집 중으로 표기",
-                          "unknown": "확인 필요"}[item["application_status"]]
-        yield "대상 설명", item["target_description"] or "확인 필요"
+        yield "접수 상태", APPLICATION[item["application_status"]]
+        fee = item["fee_won"]
+        yield "수강료", "확인 필요" if fee is None else ("무료" if fee == 0 else f"{fee:,}원")
+        yield "대상 설명", item["target_description"] or "설명 누락 · 대상 여부는 기관에 확인하세요"
         yield "주관기관", item["operator"] or "확인 필요"
-        yield "사업 원문", "없음 · 가상 사업"
+        yield "사업 원문", "미확인 · 가상 사업으로 신청할 수 없습니다"
     yield "데이터 출처", "로컬 합성 샘플"
     yield "후보 제공기관", data["provider"]
     yield "후보 데이터 목록", SOURCE
@@ -122,18 +146,36 @@ dd {{ margin:0 0 .6rem; overflow-wrap:anywhere }} a {{ color:#064e81 }}
 
 class SafeParser(argparse.ArgumentParser):
     def error(self, message):
-        self.exit(2, "허용된 합성 ID와 출력 형식을 --help에서 확인하세요.\n")
+        self.exit(2, "검색어·선택 번호·합성 ID·출력 형식을 --help에서 확인하세요.\n")
 
 
 def main():
     logging.disable(logging.CRITICAL)
     parser = SafeParser(description="부산 청년지원사업 합성 예시만 조회합니다.", allow_abbrev=False)
-    parser.add_argument("policy_id", choices=IDS, nargs="?", default=IDS[0])
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("policy_id", choices=IDS, nargs="?")
+    group.add_argument("--search", choices=SEARCHES, help="허용된 제목 일부나 분야로 검색")
+    parser.add_argument("--pick", choices=("1", "2", "3"), help="같은 검색 결과에서 고른 번호")
     parser.add_argument("--format", choices=("text", "json", "html"), default="text")
     args = parser.parse_args()
-    data = asyncio.run(query(args.policy_id))
+    if args.pick and not args.search:
+        parser.error("search required")
+    if args.search:
+        data = asyncio.run(query(search=args.search))
+        if args.pick and data["request_status"] in OK:
+            index = int(args.pick) - 1
+            if index >= len(data["candidates"]):
+                parser.error("unavailable selection")
+            selected = data["candidates"][index]
+            data = asyncio.run(query(selected["policy_id"]))
+            if data["items"]:
+                row = data["items"][0]
+                if any(row[k] != v for k, v in selected.items()) or not matches(row, args.search):
+                    data = result("protocol_error")
+    else:
+        data = asyncio.run(query(args.policy_id or IDS[0]))
     print(render(data, args.format))
-    return 0 if data["request_status"] in {"partial", "empty"} else 1
+    return 0 if data["request_status"] in OK else 1
 
 
 if __name__ == "__main__":

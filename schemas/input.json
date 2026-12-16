@@ -2,9 +2,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "policy_id"
-  ],
   "properties": {
     "policy_id": {
       "type": "string",
@@ -15,6 +12,22 @@
         "SYNTH-BUSAN-YOUTH-004",
         "SYNTH-BUSAN-YOUTH-005"
       ]
+    },
+    "search": {
+      "type": "string",
+      "enum": [
+        "무료 교육",
+        "교육",
+        "진로",
+        "주거",
+        "상담",
+        "창업",
+        "일자리",
+        "청년"
+      ],
+      "description": "허용한 분야 또는 제목 일부. 여러 건이면 사용자가 고른 뒤 해당 policy_id로 재조회"
     }
-  }
+  },
+  "minProperties": 1,
+  "maxProperties": 1
 }

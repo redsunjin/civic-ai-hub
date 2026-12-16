@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
-from civic.contract import FIXTURE, IDS, INPUT, OUTPUT, ROOT, SOURCE, TOOL, catalog
+from civic.contract import FIXTURE, IDS, INPUT, OUTPUT, ROOT, SEARCHES, SOURCE, TOOL, catalog
 from civic.run import query, render, server_parameters
 from civic.server import lookup
 
@@ -55,6 +55,8 @@ class ContractTests(unittest.TestCase):
         try:
             for policy_id in IDS:
                 lookup({"policy_id": policy_id})
+            for term in SEARCHES:
+                lookup({"search": term})
         finally:
             active = False
         self.assertEqual(events, [])
@@ -114,7 +116,8 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual([t.name for t in tools], [TOOL])
             self.assertTrue(tools[0].annotations.read_only_hint)
             self.assertFalse(tools[0].annotations.open_world_hint)
-            for args in ({}, {"policy_id": "SYNTH-UNKNOWN"},
+            for args in ({}, {"search": "SYNTH-REJECTED-SENTINEL"},
+                         {"search": "교육", "policy_id": IDS[0]}, {"search": "https://example.invalid"}, {"policy_id": "SYNTH-UNKNOWN"},
                          {"policy_id": IDS[0], "url": "invalid"},
                          {"policy_id": IDS[0], "private_field": "SYNTH-REJECTED-SENTINEL"}):
                 response = await client.call_tool(TOOL, args)
@@ -146,6 +149,27 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
                 if policy_id == IDS[3]:
                     self.assertIn("target_description", data["missing_fields"])
 
+    async def test_search_across_process_boundary(self):
+        for term, status in [("창업", "empty"), ("진로", "partial"), ("교육", "choose"),
+                             ("무료 교육", "choose"), ("상담", "partial")]:
+            with self.subTest(term=term):
+                data = await query(search=term)
+                self.assertEqual(data["request_status"], status)
+                self.assertEqual(data["source_url"], SOURCE)
+                self.assertEqual(data["data_as_of"], "2026-12-16T00:00:00Z")
+                if status == "choose":
+                    self.assertFalse(data["items"])
+                    self.assertEqual([r["policy_id"] for r in data["candidates"]], IDS[:2])
+                    self.assertIn("2026-11-15", render(data, "text"))
+                    self.assertIn("접수 종료", render(data, "html"))
+                elif status == "partial":
+                    self.assertIsNone(data["items"][0]["official_original_url"])
+                    if term == "상담":
+                        self.assertIn("fee_won", data["missing_fields"])
+                        self.assertIn("설명 누락", render(data, "text"))
+                else:
+                    self.assertIn("0건", render(data, "text"))
+
     async def test_terminated_and_slow_child_are_distinct(self):
         for action, expected in [("os._exit(0)", "connector_terminated"),
                                  ("await asyncio.sleep(5)", "timeout")]:
@@ -162,3 +186,43 @@ asyncio.run(server.serve())
                 data = await query(IDS[0], transport=transport, timeout=2)
                 self.assertEqual(data["request_status"], expected)
                 self.assertFalse(data["items"])
+
+
+class SearchTests(unittest.TestCase):
+    def cli(self, *args):
+        return subprocess.run([sys.executable, "-B", "-m", "civic.run", *args, "--format", "json"],
+                              capture_output=True, text=True, timeout=20, cwd=ROOT)
+
+    def test_select_by_number(self):
+        for number, expected in enumerate(IDS[:2], 1):
+            cli = self.cli("--search", "무료 교육", "--pick", str(number))
+            self.assertEqual(cli.returncode, 0, cli.stderr)
+            selected = json.loads(cli.stdout)
+            self.assertEqual(selected["items"], lookup({"policy_id": expected})["items"])
+            self.assertEqual(selected["items"][0]["fee_won"], 0)
+            self.assertIn("official_original_url", selected["missing_fields"])
+
+    def test_reject_invalid_selection_without_echo(self):
+        marker = "SYNTH-REJECTED-SENTINEL"
+        for args in [("--pick", "1"), ("--search", "교육", "--pick", "3"),
+                     ("--search", marker), (IDS[0], "--search", "교육")]:
+            cli = self.cli(*args)
+            self.assertEqual(cli.returncode, 2)
+            self.assertNotIn(marker, cli.stdout + cli.stderr)
+
+    def test_unknown_or_paid_course_is_not_free(self):
+        fixture = json.loads(FIXTURE.read_bytes())
+        fixture["records"][0]["fee_won"] = None
+        fixture["records"][1]["fee_won"] = 100
+        with patch("civic.server.read_fixture", return_value=(None, fixture)):
+            self.assertEqual(lookup({"search": "무료 교육"})["request_status"], "empty")
+            self.assertEqual(lookup({"search": "교육"})["request_status"], "choose")
+
+    def test_cli_expired_and_empty_exit_codes(self):
+        for policy_id, status, code in [(IDS[2], "empty", 0), (IDS[4], "data_expired", 1)]:
+            cli = self.cli(policy_id)
+            self.assertEqual(cli.returncode, code, cli.stderr)
+            data = json.loads(cli.stdout)
+            self.assertEqual(data["request_status"], status)
+            self.assertEqual(data["items"], [])
+            self.assertEqual(data["candidates"], [])

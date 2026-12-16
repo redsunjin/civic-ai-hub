@@ -1,6 +1,6 @@
 {
   "id": "busan-youth-synthetic",
-  "version": "0.1.0.dev0",
+  "version": "0.2.0.dev0",
   "status": "Community",
   "tools": [
     "lookup_youth_program"
@@ -28,8 +28,8 @@
   "withdrawn_at": null,
   "withdrawal_reason": null,
   "sha256": {
-    "fixtures/busan.json": "1aa071460f09640909802032eaf5f516456b439c013dda9b184a4fd8dd45326b",
-    "schemas/input.json": "6fa72779d1baa775c16ba4cbde639d63e781cf3c5cfda27971f1263b58c39b0c",
-    "schemas/output.json": "824a4d7cc8947035f22c23c184c9371d3cb6c1dcda0b9c60399c3a8548ec6baf"
+    "fixtures/busan.json": "578ad0d7638ebc5be5a30f22456bab049d5249e5a1cef6c567641ceb84854d5d",
+    "schemas/input.json": "5541b8c01dae901bd0247efd5436d13e8b35d85b42b57c15ffcbb681f9f18da9",
+    "schemas/output.json": "7ad897138b85d86810b911915b8d9ea80fbcc684608c4a9c384d9053de00f601"
   }
 }
