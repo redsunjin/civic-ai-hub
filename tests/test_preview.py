@@ -10,11 +10,42 @@ from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
 from civic.contract import FIXTURE, IDS, INPUT, OUTPUT, ROOT, SEARCHES, SOURCE, TOOL, catalog
-from civic.run import query, render, server_parameters
+from civic.run import query, render, rows, server_parameters
 from civic.server import lookup
 
 
 class ContractTests(unittest.TestCase):
+    def test_distinct_civic_messages(self):
+        examples = [(IDS[1], "자료에 접수 종료로 표기"), (IDS[2], "조건에 맞는 결과는 0건"),
+                    (IDS[3], "이 자료만으로는 신청 대상을 알 수 없습니다"),
+                    (IDS[4], "자료가 만료되어 결과를 표시할 수 없습니다")]
+        for policy_id, expected in examples:
+            data = lookup({"policy_id": policy_id})
+            for fmt in ("text", "html"):
+                card = render(data, fmt)
+                self.assertIn(expected, card)
+                self.assertEqual("0건" in card, policy_id == IDS[2])
+                self.assertIn("개별 공고는 제공하지 않습니다", card)
+            self.assertEqual(json.loads(render(data, "json")), data)
+
+    def test_free_course_is_not_a_promise_of_availability(self):
+        for fmt in ("text", "html"):
+            options = render(lookup({"search": "무료 교육"}), fmt)
+            self.assertIn("접수가 끝난 사업도 포함", options)
+            self.assertIn("접수 여부 확인 필요", options)
+            self.assertIn("자료에 접수 종료로 표기", options)
+            self.assertEqual(options.count("신청 기간 2026-"), 2)
+            detail = render(lookup({"policy_id": IDS[0]}), fmt)
+            self.assertIn("재료비 등은 별도 확인", detail)
+            self.assertIn("개별 공고나 신청 링크가 없습니다", detail)
+
+    def test_feedback_examples_match_local_display(self):
+        guide = (ROOT / "docs" / "citizen-review.md").read_text(encoding="utf-8")
+        for policy_id, key in zip(IDS, ("수강료", "접수 상태", "조회 상태", "대상 설명", "조회 상태"),
+                                  strict=True):
+            value = dict(rows(lookup({"policy_id": policy_id})))[key]
+            self.assertIn(value, guide)
+
     def test_schema_and_version(self):
         for schema in (INPUT, OUTPUT):
             Draft202012Validator.check_schema(schema)
