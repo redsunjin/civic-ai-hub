@@ -2,6 +2,10 @@
 
 현재는 [로컬 합성 실행기](docs/local-preview.md)를 검토하는 개발 단계입니다. 개인정보·기관 로그인·실 API 호출 없이도 참여할 수 있습니다.
 
+[선언문](MANIFESTO.md)에서 합의한 두 가지 질문으로 시작합니다. 시민이 자신의 AI를 선택할 수 있나요? 다른 시민이 이 도구의 근거와 권한을 확인하고 문제를 알릴 수 있나요?
+
+[도구 공동 검증 절차](GOVERNANCE.md) · [화면 설계 방향](docs/design-principles.md)
+
 ## 코드 없이 참여하기
 
 [다섯 가지 합성 결과](docs/citizen-review.md)를 읽고 헷갈린 한 사례를 [시민 검토 이슈](https://github.com/redsunjin/civic-ai-hub/issues/3)에 남길 수 있습니다. 검토용 자료를 읽는 데에는 설치나 로그인이 필요 없습니다. 공개 댓글에는 GitHub 로그인이 필요합니다.
