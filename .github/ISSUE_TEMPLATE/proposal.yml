@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        현재는 읽기 커넥터 하나의 합성 MVP에 집중합니다.
+        장기 목표는 AI를 선택할 수 있는 범용 에이전트 앱입니다. 현재는 읽기 커넥터 하나로 근거 보존을 검증합니다.
         새 데이터 원천은 첫 실증 뒤 검토합니다. 개인정보나 비공개 자료를 올리지 마세요.
   - type: dropdown
     id: kind
@@ -26,8 +26,15 @@ body:
     validations:
       required: true
   - type: textarea
+    id: scope
+    attributes:
+      label: 제품 방향과의 관계
+      description: 시민이 할 수 있게 되는 일, 영향을 받는 단계, 그대로 둘 범위를 설명해 주세요. 참고 사례라면 채택 제안과 구분해 주세요.
+    validations:
+      required: true
+  - type: textarea
     id: done
     attributes:
-      label: 완료 기준과 확인 방법
+      label: 완료 기준, 실패로 판단할 사례와 확인 방법
     validations:
       required: true
