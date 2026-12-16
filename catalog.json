@@ -1,0 +1,35 @@
+{
+  "id": "busan-youth-synthetic",
+  "version": "0.1.0.dev0",
+  "status": "Community",
+  "tools": [
+    "lookup_youth_program"
+  ],
+  "transport": "stdio",
+  "permissions": [
+    "read:bundled-synthetic-fixture"
+  ],
+  "network": false,
+  "source_url": "https://www.data.go.kr/data/15163604/openapi.do",
+  "provider": "부산광역시",
+  "source_role": "후보 목록. 합성 사업의 원문이 아님",
+  "data_as_of": "합성 자료의 고정 기준 시각",
+  "retrieved_at": "로컬 조회 시각 UTC",
+  "rights": "후보 원천의 이용허락범위 제한 없음 표기 확인. 합성 자료 및 코드의 라이선스 미확정",
+  "checked_on": "2026-12-16",
+  "risk": "신청이나 자격 판단에 사용할 수 없는 합성 예시",
+  "maintainer": "프로젝트 유지보수 담당",
+  "verification": {
+    "verified_version": null,
+    "expires_at": null,
+    "review": null
+  },
+  "withdrawn": false,
+  "withdrawn_at": null,
+  "withdrawal_reason": null,
+  "sha256": {
+    "fixtures/busan.json": "1aa071460f09640909802032eaf5f516456b439c013dda9b184a4fd8dd45326b",
+    "schemas/input.json": "6fa72779d1baa775c16ba4cbde639d63e781cf3c5cfda27971f1263b58c39b0c",
+    "schemas/output.json": "824a4d7cc8947035f22c23c184c9371d3cb6c1dcda0b9c60399c3a8548ec6baf"
+  }
+}

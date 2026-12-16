@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "connector_version",
+    "is_synthetic",
+    "request_status",
+    "data_as_of",
+    "retrieved_at",
+    "last_successful_source_check_at",
+    "source_url",
+    "provider",
+    "rights",
+    "cache",
+    "missing_fields",
+    "items",
+    "requires_human_review",
+    "failure_case_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "connector_version": {
+      "const": "0.1.0.dev0"
+    },
+    "is_synthetic": {
+      "const": true
+    },
+    "request_status": {
+      "enum": [
+        "partial",
+        "empty",
+        "data_expired",
+        "source_error",
+        "withdrawn",
+        "invalid_input",
+        "timeout",
+        "connector_terminated",
+        "protocol_error"
+      ]
+    },
+    "data_as_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_successful_source_check_at": {
+      "type": "null"
+    },
+    "source_url": {
+      "const": "https://www.data.go.kr/data/15163604/openapi.do"
+    },
+    "provider": {
+      "const": "부산광역시"
+    },
+    "rights": {
+      "const": {
+        "description": "후보 원천의 이용 조건과 합성 예시의 권리는 별도",
+        "url": "https://www.data.go.kr/data/15163604/openapi.do",
+        "checked_on": "2026-12-16"
+      }
+    },
+    "cache": {
+      "const": {
+        "used": false,
+        "expires_at": null,
+        "stale": false
+      }
+    },
+    "missing_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "operator",
+          "official_original_url",
+          "target_description",
+          "deadline_time"
+        ]
+      }
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policy_id",
+          "title",
+          "application_period",
+          "target_description",
+          "application_status",
+          "operator",
+          "official_original_url"
+        ],
+        "properties": {
+          "policy_id": {
+            "enum": [
+              "SYNTH-BUSAN-YOUTH-001",
+              "SYNTH-BUSAN-YOUTH-002",
+              "SYNTH-BUSAN-YOUTH-003",
+              "SYNTH-BUSAN-YOUTH-004",
+              "SYNTH-BUSAN-YOUTH-005"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "application_period": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start_date",
+              "end_date",
+              "deadline_time",
+              "timezone"
+            ],
+            "properties": {
+              "start_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "end_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "deadline_time": {
+                "type": "null"
+              },
+              "timezone": {
+                "const": "Asia/Seoul"
+              }
+            }
+          },
+          "target_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "application_status": {
+            "enum": [
+              "reported_closed",
+              "unknown",
+              "reported_open"
+            ]
+          },
+          "operator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "official_original_url": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "requires_human_review": {
+      "const": true
+    },
+    "failure_case_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^CASE-[A-Z_]+$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "request_status": {
+            "const": "partial"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "minItems": 1
+          },
+          "missing_fields": {
+            "contains": {
+              "const": "official_original_url"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "items": {
+            "maxItems": 0
+          },
+          "missing_fields": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

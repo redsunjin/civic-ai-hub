@@ -1,0 +1,50 @@
+{
+  "data_as_of": "2026-12-16T00:00:00Z",
+  "records": [
+    {
+      "policy_id": "SYNTH-BUSAN-YOUTH-001",
+      "title": "[합성] 청년 진로 탐색 워크숍",
+      "application_period": {
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-20",
+        "deadline_time": null,
+        "timezone": "Asia/Seoul"
+      },
+      "target_description": "부산 청년 대상이라는 가상 예시입니다. 나이와 소득 기준은 확인이 필요합니다.",
+      "application_status": "unknown",
+      "operator": null,
+      "official_original_url": null
+    },
+    {
+      "policy_id": "SYNTH-BUSAN-YOUTH-002",
+      "title": "[합성] 청년 주거 기초 교실",
+      "application_period": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-15",
+        "deadline_time": null,
+        "timezone": "Asia/Seoul"
+      },
+      "target_description": "가상의 청년 주거 교육 참여자",
+      "application_status": "reported_closed",
+      "operator": "가상 교육센터",
+      "official_original_url": null
+    },
+    {
+      "policy_id": "SYNTH-BUSAN-YOUTH-004",
+      "title": "[합성] 첫 일자리 상담회",
+      "application_period": {
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-23",
+        "deadline_time": null,
+        "timezone": "Asia/Seoul"
+      },
+      "target_description": null,
+      "application_status": "unknown",
+      "operator": "가상 상담센터",
+      "official_original_url": null
+    }
+  ],
+  "expired_ids": [
+    "SYNTH-BUSAN-YOUTH-005"
+  ]
+}
