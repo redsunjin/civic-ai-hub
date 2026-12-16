@@ -10,6 +10,14 @@
 
 **[설치 없이 무료 교육 검색 결과 읽어 보기](docs/citizen-review.md)** · 다섯 가지 합성 사례에서 접수 종료, 조회 0건, 설명 누락과 자료 만료를 구분해 보세요.
 
+## 1분 체험 · AI를 바꿔도 근거는 같을까요?
+
+[화면에서 비교해 보기](demo/README.md) · [HTML 데모 받기](https://github.com/redsunjin/civic-ai-hub/raw/refs/heads/main/demo/civic-ai.html) · [한 줄 의견 남기기](https://github.com/redsunjin/civic-ai-hub/issues/3)
+
+같은 강좌에 대한 두 모의 답변을 비교하고 한쪽에서 출처를 빼 보세요. 브라우저에서 열 수 있는 파일 한 개에 로컬 MCP의 합성 응답과 미리 쓴 답변이 들어 있습니다. 실제 모델이나 공공 API를 호출하지 않습니다.
+
+[![강좌를 골라 모의 응답과 근거를 확인하는 화면](demo/preview.png)](demo/README.md)
+
 ## 바로 실행하기
 
 Python 3.14와 [uv](https://docs.astral.sh/uv/)를 준비한 뒤 이 브랜치의 저장소 루트에서 실행합니다. 최초 설치에는 패키지 다운로드가 필요합니다. 이후 조회와 검사는 오프라인으로 실행합니다.
