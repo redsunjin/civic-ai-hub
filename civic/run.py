@@ -75,25 +75,29 @@ async def query(policy_id=None, *, search=None, transport=None, timeout=10):
 
 
 STATUS = {
-    "choose": "여러 건입니다. 번호를 골라 같은 검색에 --pick 번호를 추가하세요.",
-    "partial": "일부 정보 확인 필요", "empty": "이 조회 결과는 0건입니다. 다른 분야나 사업명을 선택해 보세요.",
-    "data_expired": "자료 유효기간 만료", "invalid_input": "검색 선택지나 합성 ID를 확인하세요",
-    "source_error": "자료 확인 실패", "withdrawn": "철회된 버전",
+    "choose": "여러 건입니다. 접수가 끝난 사업도 포함될 수 있습니다.",
+    "partial": "일부 정보 확인 필요", "empty": "이 합성 자료에서 조건에 맞는 결과는 0건입니다. 다른 분야나 사업명을 선택해 보세요.",
+    "data_expired": "자료가 만료되어 결과를 표시할 수 없습니다. 최신 공고를 확인하세요.", "invalid_input": "검색 선택지나 합성 ID를 확인하세요",
+    "source_error": "자료를 읽지 못했습니다. 검색 결과 수를 알 수 없습니다.", "withdrawn": "철회된 버전",
     "timeout": "응답 지연", "connector_terminated": "커넥터 연결 종료",
     "protocol_error": "응답 계약 불일치",
 }
 
 
 APPLICATION = {"reported_closed": "자료에 접수 종료로 표기", "reported_open": "모집 중으로 표기",
-               "unknown": "확인 필요"}
+               "unknown": "접수 여부 확인 필요"}
 
 
 def rows(data):
     yield "조회 상태", STATUS[data["request_status"]]
     for number, option in enumerate(data["candidates"], 1):
         period = option["application_period"]
-        yield f"후보 {number}", (f'{option["title"]} · {period["start_date"]} ~ '
-                               f'{period["end_date"]} · {APPLICATION[option["application_status"]]}')
+        yield f"후보 {number}", (
+            f'{option["title"]} · 신청 기간 {period["start_date"]} ~ {period["end_date"]}'
+            f' · {APPLICATION[option["application_status"]]}'
+        )
+    if data["candidates"]:
+        yield "후보 선택", "같은 검색 명령 뒤에 --pick과 후보 번호를 붙이세요. 예시 — --pick 1"
     for item in data["items"]:
         period = item["application_period"]
         yield "사업", item["title"]
@@ -102,12 +106,13 @@ def rows(data):
         yield "마감 시각", "확인 필요"
         yield "접수 상태", APPLICATION[item["application_status"]]
         fee = item["fee_won"]
-        yield "수강료", "확인 필요" if fee is None else ("무료" if fee == 0 else f"{fee:,}원")
-        yield "대상 설명", item["target_description"] or "설명 누락 · 대상 여부는 기관에 확인하세요"
+        yield "수강료", "확인 필요" if fee is None else ("0원 · 재료비 등은 별도 확인" if fee == 0 else f"{fee:,}원")
+        yield "대상 설명", item["target_description"] or "설명 누락 · 이 자료만으로는 신청 대상을 알 수 없습니다."
         yield "주관기관", item["operator"] or "확인 필요"
-        yield "사업 원문", "미확인 · 가상 사업으로 신청할 수 없습니다"
+        yield "사업 원문", "가상 사업이므로 개별 공고나 신청 링크가 없습니다."
     yield "데이터 출처", "로컬 합성 샘플"
     yield "후보 제공기관", data["provider"]
+    yield "참고 자료", "공공데이터 목록만 연결됩니다. 개별 공고는 제공하지 않습니다."
     yield "후보 데이터 목록", SOURCE
     yield "자료 기준 시각", data["data_as_of"] or "미확인"
     yield "조회 시각", data["retrieved_at"]
@@ -128,7 +133,7 @@ def render(data, fmt):
     for key, value in rows(data):
         text = escape(value)
         if key == "후보 데이터 목록":
-            text = f'<a href="{SOURCE}" rel="noreferrer">공공데이터포털의 후보 목록</a>'
+            text = f'<a href="{SOURCE}" rel="noreferrer">공공데이터포털에서 데이터 설명 보기</a>'
         entries.append(f"<dt>{escape(key)}</dt><dd>{text}</dd>")
     return f"""<!doctype html>
 <html lang="ko"><meta charset="utf-8">
