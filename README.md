@@ -12,6 +12,8 @@ AI를 새로 제공하기보다, 시민이 고른 AI에 공공정보를 연결�
 
 **[설치 없이 무료 교육 검색 결과 읽어 보기](docs/citizen-review.md)** · 다섯 가지 합성 사례에서 접수 종료, 조회 0건, 설명 누락과 자료 만료를 구분해 보세요.
 
+[이 도구의 권한과 검토 이력 보기 · 추천하거나 설명 고치기](docs/connector-review.md)
+
 ## 1분 체험 · AI를 바꿔도 근거는 같을까요?
 
 [화면에서 비교해 보기](demo/README.md) · [HTML 데모 받기](https://github.com/redsunjin/civic-ai-hub/raw/refs/heads/main/demo/civic-ai.html) · [한 줄 의견 남기기](https://github.com/redsunjin/civic-ai-hub/issues/3)

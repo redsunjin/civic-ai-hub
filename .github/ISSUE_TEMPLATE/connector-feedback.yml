@@ -1,0 +1,42 @@
+name: 부산 청년지원 예시 도구 검토
+description: 추천, 설명 수정, 합성 결과 확인 또는 기존 판단의 재검토를 요청합니다.
+title: "[busan-youth-synthetic 0.2.0.dev0] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [합성 예시 읽기](https://github.com/redsunjin/civic-ai-hub/blob/main/docs/citizen-review.md) · 추천해도 검증 등급이나 권한이 바뀌지 않습니다.
+        공개되는 글입니다. 제목에 짧은 요약을 덧붙여 주세요. 개인정보, 키, 실제 질의, 원본 로그는 적지 마세요.
+        보안 문제는 [비공개 신고](https://github.com/redsunjin/civic-ai-hub/security/advisories/new)를 이용해 주세요.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 어떤 의견인가요?
+      options:
+        - 도움이 돼서 추천합니다
+        - 설명을 고치고 싶습니다
+        - 합성 결과를 확인했습니다
+        - 결과가 예상과 다릅니다
+        - 기존 판단을 다시 검토해 주세요
+    validations:
+      required: true
+  - type: dropdown
+    id: example
+    attributes:
+      label: 어느 장면인가요?
+      options:
+        - 001 진로 탐색
+        - 002 주거 기초
+        - 003 창업
+        - 004 첫 일자리
+        - 005 오래된 자료
+        - 도구 전체 또는 이전 결정
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 무엇이 도움이 됐거나 달라져야 하나요?
+      description: 한 문장이면 충분합니다. 재검토라면 관련 이슈 번호와 새 근거를 알려 주세요.
+    validations:
+      required: true

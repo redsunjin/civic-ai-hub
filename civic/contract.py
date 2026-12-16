@@ -37,8 +37,16 @@ def catalog():
 def read_fixture(metadata):
     if metadata["withdrawn"] is not False:
         return "withdrawn", None
-    if (metadata["version"] != VERSION or metadata["tools"] != [TOOL]
-            or metadata["source_url"] != SOURCE or metadata["network"] is not False):
+    # This preview supports exactly one unverified, local profile.
+    expected = {
+        "id": "busan-youth-synthetic", "version": VERSION, "tools": [TOOL],
+        "source_url": SOURCE, "provider": "부산광역시",
+        "transport": "stdio", "permissions": ["read:bundled-synthetic-fixture"],
+        "status": "Community",
+        "verification": {"verified_version": None, "expires_at": None, "review": None},
+        "withdrawn_at": None, "withdrawal_reason": None,
+    }
+    if metadata["network"] is not False or any(metadata[k] != v for k, v in expected.items()):
         return "source_error", None
     for name, loaded in SCHEMA_FILES.items():
         if (sha256(loaded).hexdigest() != metadata["sha256"][name]
