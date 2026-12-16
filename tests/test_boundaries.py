@@ -3,6 +3,7 @@
 import json
 import tomllib
 import unittest
+from unittest.mock import patch
 
 from civic.contract import (
     FIXTURE, IDS, OUTPUT, ROOT, SEARCHES, SOURCE, TOOL, VERSION, catalog, read_fixture,
@@ -31,6 +32,21 @@ class PreviewBoundaries(unittest.TestCase):
         self.assertEqual(set(meta["sha256"]),
                          {"fixtures/busan.json", "schemas/input.json", "schemas/output.json"})
         self.assertEqual(read_fixture(meta), (None, json.loads(FIXTURE.read_bytes())))
+
+    def test_runtime_rejects_inconsistent_preview_declarations(self):
+        changes = [
+            {"permissions": []}, {"permissions": ["read:bundled-synthetic-fixture", "write"]},
+            {"provider": "other"}, {"id": "other"}, {"transport": "https"},
+            {"network": True}, {"version": "next"}, {"tools": ["apply"]},
+            {"status": "Verified"}, {"status": "Official"},
+            {"verification": {"verified_version": VERSION, "review": None, "expires_at": None}},
+            {"withdrawn_at": "2026-01-01"}, {"withdrawal_reason": "review"},
+        ]
+        for change in changes:
+            with self.subTest(change=change), patch("civic.server.catalog", return_value=catalog() | change):
+                response = lookup({"search": "무료 교육"})
+                self.assertEqual(response["request_status"], "source_error")
+                self.assertEqual((response["items"], response["candidates"]), ([], []))
 
     def test_all_supported_queries_keep_synthetic_provenance(self):
         meta = catalog()
