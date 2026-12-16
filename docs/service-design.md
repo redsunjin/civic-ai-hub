@@ -101,12 +101,12 @@
 
 ## 6. 제안 기술 스택
 
-아래는 구현 방향을 구체화하기 위한 선택입니다. 이번 착수에서 패키지 설치나 호환성 실행을 완료한 상태는 아닙니다.
+아래는 구현 방향을 구체화하기 위한 선택입니다. 합성 조회의 구현 및 확인 범위는 [로컬 실행 안내](local-preview.md)에 기록했습니다.
 
 | 구성 | 1차 선택 | 선택 이유와 검증 조건 |
 | --- | --- | --- |
 | 런타임 | Python 3.14 | 한 언어로 커넥터·검증 클라이언트·실행기를 구성. 개발 환경과 CI의 마이너 버전을 맞춤 |
-| MCP 서버·클라이언트 | 공식 Python SDK `mcp==2.2.0`을 최초 검토 기준으로 고정 | SDK의 서버·클라이언트 구현 사용. 실제 채택 전 릴리스·호환성·자동 로그를 검토 |
+| MCP 서버·클라이언트 | 공식 Python SDK `mcp==2.3.0`을 로컬 구현에 고정 | SDK의 서버·클라이언트 구현 사용. 실제 채택 전 릴리스·호환성·자동 로그를 검토 |
 | 전송 | 로컬 stdio | 원격 서버·공개 포트 없이 첫 두 경로 검증. 실제 협상된 프로토콜 버전 기록 |
 | 데이터 계약 | JSON Schema Draft 2020-12, SDK 타입 모델 | 외부에 공개할 계약과 실행 시 검증을 함께 관리 |
 | 데이터·카탈로그 | 저장소의 JSON 파일 | 단일 원천·버전 고정. 초기에는 DB와 벡터 검색 없이 변경 이력 검토 |
@@ -116,7 +116,7 @@
 | 의존성 | `pyproject.toml` + `uv.lock` | 구현 단계에서 전이 의존성까지 고정하고 `--locked`로 불일치 차단 |
 | CI | GitHub Actions의 비밀값 없는 PR 검사 | 읽기 권한, 합성 샘플만 사용, 외부 PR 코드에 비밀값을 전달하지 않음 |
 
-SDK의 현재 문서는 Python 3.11 이상을 요구하며 서버와 클라이언트를 제공합니다. 2.2.0 릴리스의 존재를 확인했습니다. 이것은 이 프로젝트의 실증 완료를 뜻하지 않습니다. [공식 SDK](https://py.sdk.modelcontextprotocol.io/), [릴리스](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.2.0)
+[공식 Python SDK](https://py.sdk.modelcontextprotocol.io/)를 사용합니다. 잠금 파일과 로컬 검증 기록은 구현 버전을 기준으로 관리합니다.
 
 stdio와 Streamable HTTP는 구분합니다. SDK의 버전 호환 기능에만 기대지 않고 실제 클라이언트와 협상 결과를 검사합니다. [MCP 전송 규격](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)
 

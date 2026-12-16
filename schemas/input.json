@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_id"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "enum": [
+        "SYNTH-BUSAN-YOUTH-001",
+        "SYNTH-BUSAN-YOUTH-002",
+        "SYNTH-BUSAN-YOUTH-003",
+        "SYNTH-BUSAN-YOUTH-004",
+        "SYNTH-BUSAN-YOUTH-005"
+      ]
+    }
+  }
+}
