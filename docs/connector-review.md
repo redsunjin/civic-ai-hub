@@ -6,6 +6,8 @@
 
 [다섯 장면 읽기](citizen-review.md) · [추천·수정·이의 제기](https://github.com/redsunjin/civic-ai-hub/issues/new?template=connector-feedback.yml) · [공개 의견 목록](https://github.com/redsunjin/civic-ai-hub/issues?q=is%3Aissue+%22busan-youth-synthetic%22+in%3Atitle) · [이 문서의 변경 이력](https://github.com/redsunjin/civic-ai-hub/commits/main/docs/connector-review.md)
 
+[체험 파일에서 의견 먼저 작성하기](../demo/README.md#코드-없이-의견-작성하기) · 미리보기는 오프라인으로 진행합니다. 공개 양식으로 글이 자동 전송되지 않습니다.
+
 ## 한 장면만 확인해도 됩니다
 
 1. [합성 사례 003과 005](citizen-review.md)를 읽어 보세요. 어느 쪽이 조회 결과 0건이고 어느 쪽이 아직 알 수 없는 상태인가요?
