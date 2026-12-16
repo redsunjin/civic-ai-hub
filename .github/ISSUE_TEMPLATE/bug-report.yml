@@ -1,0 +1,32 @@
+name: 합성 데이터 오류 재현
+description: 합성 샘플로 재현 가능한 결과 또는 상태 표시 오류를 알려 주세요.
+title: "[오류] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        취약점과 민감한 재현 정보는 SECURITY.md의 비공개 신고를 이용해 주세요.
+        개인정보, 비밀값, 내부 경로, 사용자 질의 원문과 전체 로그를 올리지 마세요.
+  - type: input
+    id: version
+    attributes:
+      label: 커밋과 샘플 버전
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 합성 샘플의 최소 재현 단계
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 결과와 실제 결과
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: 클라이언트 버전과 전송 방식
+      description: 계정 정보나 키를 포함하지 마세요.

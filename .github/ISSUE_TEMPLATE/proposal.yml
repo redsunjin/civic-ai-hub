@@ -1,0 +1,33 @@
+name: 문서와 MVP 개선 제안
+description: 시민의 이해를 돕는 개선이나 작고 검토 가능한 기여를 제안해 주세요.
+title: "[제안] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        현재는 읽기 커넥터 하나의 합성 MVP에 집중합니다.
+        새 데이터 원천은 첫 실증 뒤 검토합니다. 개인정보나 비공개 자료를 올리지 마세요.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 참여 유형
+      options:
+        - 시민 사용 흐름과 문서
+        - 접근성과 표현
+        - 합성 샘플과 실패 재현
+        - 코드와 스키마
+        - 후속 확장 제안
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 해결할 문제와 제안
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 기준과 확인 방법
+    validations:
+      required: true
