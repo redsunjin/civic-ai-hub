@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
-from civic.contract import IDS, INPUT, OUTPUT, ROOT, SOURCE, TOOL, catalog
+from civic.contract import FIXTURE, IDS, INPUT, OUTPUT, ROOT, SOURCE, TOOL, catalog
 from civic.run import query, render, server_parameters
 from civic.server import lookup
 
@@ -28,6 +28,17 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(lookup({"policy_id": IDS[0]})["request_status"], "withdrawn")
             meta["withdrawn"] = False
             meta["sha256"]["fixtures/busan.json"] = "0" * 64
+            self.assertEqual(lookup({"policy_id": IDS[0]})["request_status"], "source_error")
+
+    def test_lookup_consumes_the_verified_snapshot(self):
+        # Simulate replacing the file between verification and use.
+        raw = FIXTURE.read_bytes()
+        changed = json.loads(raw)
+        changed["records"][0]["title"] = "UNVERIFIED"
+        with patch("civic.contract.FIXTURE") as source:
+            source.read_bytes.side_effect = [raw, json.dumps(changed).encode()]
+            first = lookup({"policy_id": IDS[0]})
+            self.assertEqual(first["items"][0]["title"], json.loads(raw)["records"][0]["title"])
             self.assertEqual(lookup({"policy_id": IDS[0]})["request_status"], "source_error")
 
     def test_fixture_does_not_trigger_network_or_writes(self):

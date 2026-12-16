@@ -12,8 +12,11 @@ SOURCE = "https://www.data.go.kr/data/15163604/openapi.do"
 TOOL = "lookup_youth_program"
 VERSION = "0.1.0.dev0"
 FIXTURE = ROOT / "fixtures/busan.json"
-INPUT = json.loads((ROOT / "schemas/input.json").read_bytes())
-OUTPUT = json.loads((ROOT / "schemas/output.json").read_bytes())
+SCHEMA_FILES = {
+    name: (ROOT / name).read_bytes() for name in ("schemas/input.json", "schemas/output.json")
+}
+INPUT = json.loads(SCHEMA_FILES["schemas/input.json"])
+OUTPUT = json.loads(SCHEMA_FILES["schemas/output.json"])
 INPUT_CHECK = Draft202012Validator(INPUT)
 OUTPUT_CHECK = Draft202012Validator(OUTPUT)
 IDS = INPUT["properties"]["policy_id"]["enum"]
@@ -23,16 +26,20 @@ def catalog():
     return json.loads((ROOT / "catalog.json").read_bytes())
 
 
-def check_catalog(metadata):
+def read_fixture(metadata):
     if metadata["withdrawn"] is not False:
-        return "withdrawn"
+        return "withdrawn", None
     if (metadata["version"] != VERSION or metadata["tools"] != [TOOL]
             or metadata["source_url"] != SOURCE or metadata["network"] is not False):
-        return "source_error"
-    for name in ("fixtures/busan.json", "schemas/input.json", "schemas/output.json"):
-        if sha256((ROOT / name).read_bytes()).hexdigest() != metadata["sha256"][name]:
-            return "source_error"
-    return None
+        return "source_error", None
+    for name, loaded in SCHEMA_FILES.items():
+        if (sha256(loaded).hexdigest() != metadata["sha256"][name]
+                or (ROOT / name).read_bytes() != loaded):
+            return "source_error", None
+    raw = FIXTURE.read_bytes()
+    if sha256(raw).hexdigest() != metadata["sha256"]["fixtures/busan.json"]:
+        return "source_error", None
+    return None, json.loads(raw)
 
 
 def result(status, *, item=None, as_of=None):

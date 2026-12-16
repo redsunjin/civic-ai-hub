@@ -10,7 +10,7 @@ from mcp.server.stdio import stdio_server
 import mcp_types as types
 
 from .contract import (
-    FIXTURE, INPUT, INPUT_CHECK, OUTPUT, TOOL, VERSION, catalog, check_catalog, result,
+    INPUT, INPUT_CHECK, OUTPUT, TOOL, VERSION, catalog, read_fixture, result,
 )
 
 
@@ -19,10 +19,9 @@ def lookup(arguments):
         return result("invalid_input")
     policy_id = arguments["policy_id"]
     try:
-        blocked = check_catalog(catalog())
+        blocked, fixture = read_fixture(catalog())
         if blocked:
             return result(blocked)
-        fixture = json.loads(FIXTURE.read_bytes())
         as_of = fixture["data_as_of"]
         if policy_id in fixture["expired_ids"]:
             return result("data_expired", as_of=as_of)
