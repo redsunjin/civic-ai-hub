@@ -484,9 +484,10 @@ function comparison(d){
  $("fault").setAttribute("aria-pressed",String(simulate))
  $("fault").textContent=simulate?"B의 출처 복원하기":"B의 출처 빼 보기"
 }
+let localView=null
 function draw(){
  $("scene").selectedIndex=selected
- const d=records[selected],item=d.items[0],topic=selected<2?0:selected-1
+ const d=records[selected],topic=selected<2?0:selected-1
  const active=(el,on)=>el.setAttribute("aria-pressed",String(on))
  Array.from($("topics").children).forEach((b,i)=>active(b,i===topic))
  $("courses").hidden=topic!==0
@@ -494,7 +495,16 @@ function draw(){
  active($("aBtn"),!comparing&&!model);active($("bBtn"),!comparing&&!!model)
  $("question").textContent=questions[selected][0]
  $("answers").replaceChildren()
+ if(localView){localView();return}
  if(comparing){answer(0);answer(1)}else answer(model)
+ renderEvidence(d)
+ $("compare").setAttribute("aria-expanded",String(comparing))
+ $("check").hidden=!comparing
+ if(comparing)comparison(d)
+ $("compare").innerHTML=icon("compare")+(comparing?"한 가지 답변만 보기":model?"모의 AI A와 비교":"모의 AI B와 비교")
+}
+function renderEvidence(d){
+ const item=d.items[0]
  $("fields").replaceChildren()
  if(item){
   const period=item.application_period
@@ -508,10 +518,6 @@ function draw(){
  row("자료 기준",d.data_as_of.slice(0,10)+" · 로컬 합성 자료")
  row("도구","Community · 읽기 전용")
  $("raw").textContent=JSON.stringify(d,null,2)
- $("compare").setAttribute("aria-expanded",String(comparing))
- $("check").hidden=!comparing
- if(comparing)comparison(d)
- $("compare").innerHTML=icon("compare")+(comparing?"한 가지 답변만 보기":model?"모의 AI A와 비교":"모의 AI B와 비교")
 }
 $("compare").onclick=()=>{comparing=!comparing;simulate=false;draw();if(comparing)$("check").scrollIntoView({block:"nearest"})}
 $("fault").onclick=()=>{simulate=!simulate;comparison(records[selected])}
@@ -657,6 +663,7 @@ directory.onclose=()=>{
  resetLab()
 }
 resetLab()
+/* LOCAL_VIEW */
 draw()
 </script>
 </body>
