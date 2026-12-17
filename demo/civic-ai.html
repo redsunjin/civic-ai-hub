@@ -25,14 +25,11 @@ header>div,main{width:min(1240px,94%);margin:auto}
 header>div{height:66px;padding:0 6px}
 .brand{gap:10px;font-size:24px;font-weight:850;letter-spacing:-.06em}
 .brand svg{width:44px}
-.status{color:var(--muted);font-size:15px;font-weight:550;margin-right:16px}
+
 .btn{justify-content:center;gap:6px;text-decoration:none;font-weight:650;border-radius:10px;padding:8px 15px;border:1px solid #bacfc7;min-height:42px}
 #join{border-color:var(--accent);color:var(--accent)}
-.hero{padding:26px 2% 30px}
 h1,h2,p,dl,dd{margin:0}
 h1{font-size:clamp(32px,4vw,58px);line-height:1.23;letter-spacing:-.042em;font-weight:780;color:#202625}
-.hero p{font-size:clamp(17px,1.6vw,21px);margin-top:10px;color:#50615b}
-.art{width:26%;margin-right:3%}
 .layout{display:grid;grid-template-columns:24% minmax(0,1fr);gap:16px}
 aside,.chat{border-radius:var(--round);border:1px solid #cfddd7;box-shadow:0 2px 4px #13267404;min-width:0}
 aside{padding:18px 11px}
@@ -47,7 +44,8 @@ aside h2{margin:0 9px 16px}
 .chat{padding:18px 20px 16px}
 .switch{border-radius:10px;border:1px solid #bacfc7;display:flex}
 .switch button{min-width:125px;min-height:40px;font-weight:680;border-radius:9px}
-.switch [aria-pressed=true],.primary{color:#fff;background:var(--accent);border-color:transparent}
+.switch [aria-pressed=true]{color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.primary{color:#fff;background:var(--accent);border-color:transparent}
 .switch [aria-pressed=true]{margin:-1px;padding:1px;box-sizing:content-box}
 #reset{font-size:15px}
 #question{margin:22px 9px 18px auto;width:fit-content;max-width:90%;background:#e8f2ef;color:#202625;padding:12px 20px;border-radius:20px;font-weight:520}
@@ -57,9 +55,6 @@ aside h2{margin:0 9px 16px}
 .message{padding:10px 17px;font-weight:500;background:#f1f5f2;border-radius:18px;max-width:100%}
 .message b{display:block;color:var(--accent);font-size:14px;margin-bottom:2px}
 .evidence{margin:10px 8px 0 63px;overflow:hidden;border:1px solid #cfddd7;border-radius:16px;background:linear-gradient(#fff,#fdfdfb)}
-.evidence>.bar{padding:10px 18px;background:#f1f5f2}
-.evidence h2{font-size:17px}
-.evidence h2 svg{color:var(--accent)}
 small{color:var(--muted);font-size:13px}
 dl,details{margin:0 18px;font-size:15px}
 dl div{display:grid;grid-template-columns:125px 1fr;padding:8px 6px;gap:8px;align-items:baseline}
@@ -83,13 +78,11 @@ dialog p{margin:16px 0}
 dialog a{display:block;padding:13px 0;border-top:1px solid var(--line);font-weight:650}
 @media(max-width:900px){
 .layout{grid-template-columns:220px 1fr}.nav button{gap:9px;font-size:16px}
-aside h2{font-size:18px}.art{margin-right:0}.evidence,#check{margin-left:0;margin-right:0}
+aside h2{font-size:18px}.evidence,#check{margin-left:0;margin-right:0}
 .answer{margin-left:0}.switch button{min-width:97px}dl div{grid-template-columns:92px 1fr}
 }
 @media(max-width:740px){
-header>div,main{width:92%}header>div{height:58px;padding:0}.brand{font-size:19px;gap:5px}.brand svg{width:32px}.status{font-size:11px;margin-right:0}#join{font-size:13px;padding:5px 9px;min-height:35px}
-.hero{padding:25px 0 21px;position:relative}.hero p{font-size:15px;max-width:95%;margin-top:9px}
-h1{font-size:clamp(26px,6.8vw,35px);max-width:70%}.art{width:29%;position:absolute;top:30px;right:0}
+header>div,main{width:92%}header>div{min-height:58px;height:auto;padding:0}.brand{font-size:19px;gap:5px}.brand svg{width:32px}#join{font-size:13px;padding:5px 9px;min-height:35px}
 .layout{display:block}aside{border:0;box-shadow:none;padding:0;margin-bottom:14px}aside h2{font-size:16px;margin:0 0 8px}
 .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .nav button{padding:8px 1px;gap:2px;flex-direction:column;font-size:13px;min-height:45px}
@@ -97,10 +90,10 @@ h1{font-size:clamp(26px,6.8vw,35px);max-width:70%}.art{width:29%;position:absolu
 #courses button{font-size:14px;justify-content:center;min-height:38px;padding:6px 3px}#courses [aria-pressed=true]:before{height:60%;width:3px}
 .chat{padding:14px 12px;font-size:15px}.switch button{font-size:14px;min-width:78px;min-height:36px}#reset{font-size:13px;padding:6px 9px;min-height:38px}
 #question{padding:10px 13px;margin:17px 0 13px auto}.answer{gap:7px;margin:0 0 12px}.message{padding:10px 12px}.star{width:29px;height:29px}.star svg{width:19px}
-.evidence>.bar{padding:9px 11px}.evidence h2{font-size:16px}dl,details{margin:0 9px;font-size:14px}dl div{grid-template-columns:70px 1fr;padding:8px 2px;gap:5px}
+dl,details{margin:0 9px;font-size:14px}dl div{grid-template-columns:70px 1fr;padding:8px 2px;gap:5px}
 .note{font-size:12px}.primary{margin-top:14px;font-size:16px}
 }
-@media(max-width:368px){.status{display:none}.nav button{font-size:12px}.switch button{min-width:69px}#reset{padding:5px}#courses button{font-size:12px}}
+@media(max-width:368px){.nav button{font-size:12px}.switch button{min-width:69px}#reset{padding:5px}#courses button{font-size:12px}}
 dialog{width:min(540px,94%);max-height:90dvh;padding:0;overscroll-behavior:contain}
 body:has(dialog[open]){overflow:hidden}
 dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:1}
@@ -123,8 +116,7 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
 #guide{font-size:15px;line-height:1.6;margin-bottom:14px}
 #reviewLink{border-top:0;text-decoration:none}
 #reviewLink:hover{background:#0e493f}
-#reviewTool{padding:10px 18px;min-height:44px;text-align:left;color:var(--accent);font-size:15px;font-weight:650;display:flex;align-items:center;gap:6px;width:100%;border-top:1px solid var(--line)}
-@media(max-width:540px){.review{padding:14px 16px}dialog>.bar{padding:10px 16px}.trust{font-size:14px}.review h2,dialog h2{font-size:18px}#reviewTool{font-size:14px}}
+@media(max-width:540px){.review{padding:14px 16px}dialog>.bar{padding:10px 16px}.trust{font-size:14px}.review h2,dialog h2{font-size:18px}}
 #findTool,.back{color:var(--accent);font-weight:650}
 #directory{width:min(610px,94%);font-size:15px;line-height:23px;background:#fdfdfb}
 #directory .review{padding-top:10px}
@@ -148,7 +140,8 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
 #directory .notice{border-left:4px solid #b76820;background:#fff5e6;padding:12px 14px;border-radius:6px}
 #lab .bar{margin:10px 0 4px}
 #stage{scroll-margin-top:100px}
-#log li:first-child{padding:12px;background:var(--tint);border-radius:10px;border-top:0}
+#latest:not(:empty){padding:12px;background:var(--tint);border-radius:10px;margin:12px 0}
+#directory #past{margin-top:16px}
 #log{margin:0;padding:0;list-style:none}
 #log li{padding:10px 0;border-top:1px solid var(--line)}
 #log b{display:block;color:var(--accent)}
@@ -156,8 +149,8 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
  header>div.bar{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}
  header .row{justify-self:end}.brand svg{width:94px}
  #findTool{justify-self:start;font-size:14px;border:0;padding:4px}
- .status{display:none}
- .hero p:after{content:" 합성 자료로 진행합니다."}
+ 
+ 
  #directory{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
  #directory .review{padding:6px 18px 26px}
  #directory>.bar{padding:10px 18px}
@@ -165,6 +158,33 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
 @media(min-width:741px){
  .brand{order:-1}.brand svg{width:126px}
  #findTool{margin-right:auto;margin-left:24px;border-color:transparent}
+}
+.intro{margin:22px auto 18px;flex-wrap:wrap}
+.chat>.bar,.switch{flex-wrap:wrap}
+#directory .review>.bar,dialog>.bar{flex-wrap:wrap}
+.intro h1{font-size:26px}
+.intro span{font-size:15px;color:var(--muted)}
+.pickMobile{display:none}
+.evidence{background:#f1f5f2;display:grid;grid-template-columns:1fr auto;align-items:start;padding:12px 18px 2px}
+#eTitle{grid-column:1/-1;font-size:15px;line-height:23px;gap:6px}
+#eTitle svg{color:var(--accent)}
+#proof{margin:0;border:0;padding:0;min-width:0}
+#proof[open]{grid-column:1/-1}
+#proof dl,#source{margin:0}
+#reviewTool,#proof>summary{font-size:15px;font-weight:650;color:var(--accent);padding:10px 0;min-height:44px}
+#reviewTool{text-align:left}
+#proof[open]+button{grid-column:1/-1}
+@media(max-width:740px){
+ header>div,main{width:calc(100% - 36px)}
+ .switch button,#reset,#join,#findTool{min-height:44px}
+ .intro{margin:16px 0 12px}.intro h1{font-size:20px}.intro span{font-size:13px}
+ aside h2,aside .nav,aside #courses{display:none}
+ .pickMobile{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600}
+ .pickMobile select{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:white;padding:8px;border:1px solid var(--line);border-radius:10px;min-height:44px}
+ .chat{border:none;padding:0;box-shadow:none;font-size:15px;line-height:1.55}
+ .evidence{padding:10px 12px 0}.note{font-size:14px}
+ #question{max-width:100%}
+ #check{margin:10px 0}
 }
 </style>
 </head>
@@ -176,29 +196,22 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
 <g transform="translate(79 0)"><rect x="4" y="10" width="31" height="28" rx="1"/><path d="M54 3V52M12 49V67H60"/></g>
 <g transform="translate(154 0)"><ellipse cx="23" cy="26" rx="17.5" ry="16.5"/><path d="M0 59Q26 59 48 55 M59 3V73"/></g>
 <g transform="translate(236 0)"><path stroke="none" fill="#202625" fill-rule="evenodd" d="M0 66L22 10H32L54 66H44L39 52H15L10 66ZM18 44H36L27 19Z M62 10H71V66H62Z"/></g></g></g></svg></div>
-<div class="row"><span class="status">합성 데이터 · 모의 응답</span><button class="btn" id="join" aria-haspopup="dialog">참여하기</button></div>
+<div class="row"><button class="btn" id="join" aria-haspopup="dialog">참여하기</button></div>
 </div></header>
 <main>
-<div class="hero bar"><div><h1>AI를 바꿔도 근거는 같을까요?</h1><p>무료 강좌를 고르고 두 가지 모의 답변을 비교해 보세요.</p></div>
-<svg class="art" viewBox="0 0 300 144" aria-hidden="true">
-<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#a7bd99"/><stop offset="1" stop-color="#8ea67c"/></linearGradient><linearGradient id="b" x2=".8" y2="1"><stop stop-color="#237b6c"/><stop offset="1" stop-color="#125d52"/></linearGradient></defs>
-<ellipse cx="146" cy="75" rx="88" ry="33" transform="rotate(-42 146 75)" fill="none" stroke="#d0e1d9" stroke-width="3"/>
-<path fill="url(#a)" d="M71 30H141a32 32 0 0 1 0 64H78L55 110l3-19a32 32 0 0 1 13-61"/>
-<path fill="url(#b)" d="M173 62h70a32 32 0 0 1 14 61l4 17-23-14h-65a32 32 0 0 1 0-64"/>
-<g fill="white"><circle cx="83" cy="62" r="6"/><circle cx="105" cy="62" r="6"/><circle cx="127" cy="62" r="6"/><circle cx="186" cy="94" r="6"/><circle cx="208" cy="94" r="6"/><circle cx="230" cy="94" r="6"/></g>
-<path fill="#8ea67c" d="M236 0q1 12 13 13-12 1-13 13-1-12-13-13Q235 12 236 0M14 98q1 11 12 12-11 1-12 12-1-11-12-12 11-1 12-12"/>
-<path d="M267 56l3-10m5 16 10-8m-5 17 10 1" stroke-linecap="round" stroke="#145e52" stroke-width="4"/></svg></div>
+<div class="bar intro"><h1>AI 답변 비교</h1><span>합성 자료 · 모의 응답</span></div>
 <div class="layout">
-<aside><h2>무엇을 알아볼까요?</h2><nav class="nav" id="topics" aria-label="사례 선택"></nav>
+<aside><div class="pickMobile"><label for="scene">사례</label><select id="scene"></select></div><h2>사례 선택</h2><nav class="nav" id="topics" aria-label="사례 선택"></nav>
 <div class="nav" role="group" id="courses" aria-label="무료 교육 후보"></div></aside>
 <section class="chat" aria-label="모의 답변 비교">
 <div class="bar"><div class="switch" role="group" aria-label="답변 선택"><button id="aBtn">모의 AI A</button><button id="bBtn">모의 AI B</button></div><button id="reset" class="btn">처음부터</button></div>
 <div aria-live="polite"><p id="question"></p><div id="answers"></div></div>
-<section class="evidence" aria-label="공통 근거"><div class="bar"><h2 class="row" id="eTitle">답변의 근거</h2><small>합성 예시</small></div>
-<dl id="fields"></dl><details id="source"><summary>근거 데이터 보기</summary><small>로컬 MCP 실행 결과를 저장한 예시입니다. 목록 주소는 개별 공고가 아닙니다.</small><pre id="raw"></pre></details><button id="reviewTool" aria-haspopup="dialog">도구 권한 확인 · 의견 쓰기</button></section>
+<section class="evidence" aria-label="답변 근거">
+<p class="row" id="eTitle">개별 공고 미확인 · 도구 검토 전</p>
+<details id="proof"><summary>근거 보기</summary><dl id="fields"></dl><details id="source"><summary>근거 데이터 보기</summary><small>로컬 MCP 실행 결과를 저장한 예시입니다. 목록 주소는 개별 공고가 아닙니다.</small><pre id="raw"></pre></details></details><button id="reviewTool" aria-haspopup="dialog">의견 쓰기</button></section>
 <div id="check" hidden><p id="verdict" role="status"></p><button id="fault"></button></div>
 <button class="btn primary" id="compare" aria-controls="check"></button>
-<p class="note row" id="note">실제 AI 호출이나 신청은 이루어지지 않습니다.</p>
+<p class="note row" id="note">실제 신청은 할 수 없습니다.</p>
 </section></div>
 <footer class="bar"><span>시민의 AI · 독립 오픈소스 프로젝트 · 개발 단계</span><a href="https://github.com/redsunjin/civic-ai-hub/blob/main/docs/project-direction.md" target="_blank" rel="noreferrer">프로젝트 방향 보기 ↗</a></footer>
 </main>
@@ -206,10 +219,10 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
 <div class="bar"><h2 id="joinTitle" tabindex="-1" autofocus>도구 함께 검토하기</h2><button id="close" class="btn">닫기</button></div>
 <div class="review">
 <div class="trust"><b>Community · 독립 검토 전</b>
-부산 청년지원 예시 도구는 파일에 담긴 합성 자료만 읽습니다. 신청이나 외부 전송 권한이 없습니다.
+합성 자료 읽기 전용 · 신청과 외부 전송 불가
 <small>버전 <span id="version"></span> · 기관 인증 없음</small>
-추천은 유용했다는 의견입니다. 검증 등급은 바뀌지 않습니다.</div>
-<p id="invite"></p><p id="prompt"></p>
+추천해도 등급은 바뀌지 않습니다.</div>
+<p id="invite"></p>
 <div id="compose">
 <label for="kind">어떤 의견인가요?</label>
 <select id="kind" autocomplete="off">
@@ -222,15 +235,15 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
 </select>
 <label for="reason">이유를 한 줄로 알려 주세요</label>
 <textarea id="reason" spellcheck="false" rows="3" maxlength="300" autocomplete="off" aria-describedby="caution" placeholder="어떤 부분이 도움이 됐거나 헷갈렸나요?"></textarea>
-<small id="caution">개인정보와 비밀값은 적지 마세요. 닫으면 이 창의 초안이 지워집니다.</small>
+<small id="caution">개인정보·비밀값 제외 · 닫으면 초안 삭제</small>
 <button id="preview" class="btn primary" disabled>의견 미리 보기</button>
-<small>여기까지는 로그인 없이 진행하며, 내용은 전송되지 않습니다.</small>
+<small>미리보기는 외부로 전송되지 않습니다.</small>
 </div>
 <div id="handoff" hidden>
 <p id="draft" tabindex="0" aria-label="복사할 의견"></p>
 <div class="bar"><button class="btn" id="edit">다시 쓰기</button><button class="btn" id="copy">의견 복사</button></div>
 <p role="status" id="copyStatus"></p>
-<p id="guide"><b>아직 제출되지 않았습니다.</b> GitHub에서 로그인한 뒤 제목을 쓰고 위와 같은 의견 종류와 사례를 선택하세요. 복사한 글을 마지막 칸에 붙여 넣고 제출하면 계정과 글이 공개됩니다.</p>
+<p id="guide"><b>아직 제출되지 않았습니다.</b> GitHub에 로그인하고 양식에 붙여 넣으세요. 제출하면 계정과 글이 공개됩니다.</p>
 <a id="reviewLink" class="btn primary" href="https://github.com/redsunjin/civic-ai-hub/issues/new?template=connector-feedback.yml" target="_blank" rel="noreferrer">GitHub 공개 양식 열기 ↗</a>
 <details id="nextSteps"><summary>제출 후에는 어떻게 검토하나요?</summary><p id="route"></p><small>처리 절차 예시입니다. 실제 결정과 사유는 해당 이슈에서 확인하세요.</small></details>
 </div>
@@ -250,24 +263,24 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
 <small id="count" role="status"></small>
 <div id="match">
 <div class="bar"><h3>부산 청년지원 예시 도구</h3><span class="badge">Community</span></div>
-<p>무료 교육을 찾고 신청 기간과 대상을 살펴봅니다. 합성 자료만 읽으며 실제로 신청할 수 없습니다.</p>
+<p>합성 자료에서 무료 교육의 기간과 대상을 확인합니다.</p>
 <button id="openWiki" class="btn primary">도구 설명과 검토 이력 보기</button>
 </div>
-<p id="none" hidden>이 파일에 담긴 도구 한 개에서 찾지 못했습니다. ‘부산’이나 ‘교육’으로 다시 검색해 보세요.</p>
+<p id="none" hidden>등록된 도구가 하나입니다. ‘부산’으로 찾아보세요.</p>
 </section>
 <section id="wiki" hidden>
 <button class="back" id="backSearch">← 검색 결과</button>
 <h3>부산 청년지원 예시 도구</h3>
 <small id="identity"></small>
-<div class="trust"><b>Community · 독립 운영 검토 전</b>추천은 사용자의 의견입니다. 이 버전은 검증 등급이나 기관 인증을 받지 않았습니다.</div>
+<div class="trust"><b>Community · 독립 운영 검토 전</b>기관 인증 없음 · 추천은 검증 등급에 영향을 주지 않습니다.</div>
 <dl>
 <div><dt>읽는 자료</dt><dd id="basis"></dd></div>
-<div><dt>허용 범위</dt><dd>로컬 파일 조회 한 가지 · 네트워크 전송, 로그인, 신청, 결제 없음</dd></div>
-<div><dt>원문 확인</dt><dd>부산광역시 데이터 목록은 출처 후보입니다. 개별 공고와 현재 접수 여부는 확인할 수 없습니다.</dd></div>
+<div><dt>허용 범위</dt><dd>파일 읽기만 허용 · 전송, 신청, 결제 불가</dd></div>
+<div><dt>원문 확인</dt><dd>개별 공고와 현재 접수 여부는 미확인입니다.</dd></div>
 </dl>
 <details><summary>기술 정보와 출처 후보</summary><p id="interface"></p><small id="retrieval"></small>
 <small>합성 자료와 코드의 라이선스는 각각 미확정입니다.</small>
-<a href="https://www.data.go.kr/data/15163604/openapi.do" target="_blank" rel="noreferrer">공공데이터포털 목록 ↗</a></details>
+<a href="https://www.data.go.kr/data/15163604/openapi.do" target="_blank" rel="noreferrer">부산광역시 데이터 목록 · 출처 후보 ↗</a></details>
 <details id="history"><summary>실제 변경 이력과 전후 비교</summary>
 <small>이 파일에 담긴 변경 두 건입니다. 도구 승인 이력은 없습니다.</small>
 <a href="https://github.com/redsunjin/civic-ai-hub/pull/13" target="_blank" rel="noreferrer">#13 · 시민 의견 작성 ↗</a>
@@ -280,12 +293,12 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
 </section>
 <section id="lab" hidden>
 <button class="back" id="backWiki">← 도구 설명</button>
-<div class="notice"><b>모의 검토 · 실제 등급은 Community</b><p>기록과 역할은 가상입니다. 닫으면 기록이 지워지고 공개되거나 실행기에 반영되지 않습니다.</p></div>
+<div class="notice"><b>모의 검토 · 실제 등급은 Community</b><p>공개되지 않으며 닫으면 초기화됩니다.</p></div>
 <div class="bar"><h3 id="stage" tabindex="-1"></h3><button id="restart" class="back">다시 시작</button></div>
 <p id="hint"></p>
 <div class="actions" id="choices"></div>
-<h4 id="logTitle"></h4>
-<ol id="log" aria-labelledby="logTitle" aria-live="polite"></ol>
+<p id="latest" role="status"></p>
+<details id="past"><summary id="logTitle"></summary><ol id="log" aria-labelledby="logTitle"></ol></details>
 </section>
 </div>
 </dialog>
@@ -307,7 +320,7 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
  "steps": {
   "pending": {
    "label": "검토 대기",
-   "hint": "자동 검사와 시민 확인 기록이 있습니다. 기술 검토 기록은 아직 없습니다.",
+   "hint": "자동 검사와 시민 확인 완료 · 기술 검토 필요",
    "actions": [
     "early",
     "complete",
@@ -316,7 +329,7 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
   },
   "ready": {
    "label": "판정 대기",
-   "hint": "세 가지 모의 근거를 갖췄습니다. 운영 담당자의 결정을 선택하세요.",
+   "hint": "세 가지 검토를 마쳤습니다. 판정을 선택하세요.",
    "actions": [
     "self",
     "approve",
@@ -325,7 +338,7 @@ dialog>.bar{padding:16px 22px;border-bottom:1px solid var(--line);position:stick
   },
   "mock-approved": {
    "label": "모의 승인",
-   "hint": "7일째에 만료됩니다. 기한이 지나거나 권한이 바뀌면 어떻게 될까요?",
+   "hint": "합성 조회만 허용 · 7일째 만료",
    "actions": [
     "expire",
     "hold",
@@ -429,7 +442,7 @@ const topicNames=["무료 교육","창업","일자리 상담","만료된 자료"
 const starts=[0,2,3,4]
 const courseNames=["진로 탐색 워크숍","주거 기초 교실"]
 let selected=0, model=0, comparing=false, simulate=false
-function pick(i){selected=i;comparing=false;simulate=false;$("source").open=false;draw()}
+function pick(i){selected=i;comparing=false;simulate=false;$("source").open=$("proof").open=false;draw()}
 function choose(m){model=m;comparing=simulate=false;draw()}
 function nav(id,labels){
  labels.forEach((label,i)=>{
@@ -442,6 +455,8 @@ function nav(id,labels){
 }
 nav("topics",topicNames)
 nav("courses",courseNames)
+for(const name of [...courseNames,...topicNames.slice(1)])$("scene").add(new Option(name))
+$("scene").onchange=()=>pick($("scene").selectedIndex)
 for(const [id,k] of [["reset","reset"],["eTitle","shield"],["note","info"]])$(id).insertAdjacentHTML("afterbegin",icon(k))
 function row(label,value){
  const div=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd")
@@ -464,12 +479,13 @@ function comparison(d){
  if(simulate)other.source=null
  $("check").classList.toggle("warn",!other.source)
  $("verdict").textContent=Object.keys(base).some(k=>base[k]!==other[k])
-   ?"차이 발견 · B의 근거에서 출처 주소를 지웠습니다. 답변 문장이 자연스러워도 근거 확인은 실패합니다."
-   :"두 문장은 같은 저장 자료를 사용합니다. 출처·기준 시각·조회 상태가 같습니다. "+(base.id?"정책 ID도 같습니다. 개별 공고가 없어 원문 일치는 검증할 수 없습니다.":"비교할 사업 ID와 개별 공고가 없습니다.")
+   ?"차이 발견 · B에서 출처를 빼니 근거를 확인할 수 없습니다."
+   :"출처·자료 시점·조회 상태가 같습니다. "+(base.id?"정책 ID도 같습니다.":"비교할 정책 ID는 없습니다.")
  $("fault").setAttribute("aria-pressed",String(simulate))
- $("fault").textContent=simulate?"B의 출처 복원하기":"B의 출처가 빠지면 어떻게 될까요?"
+ $("fault").textContent=simulate?"B의 출처 복원하기":"B의 출처 빼 보기"
 }
 function draw(){
+ $("scene").selectedIndex=selected
  const d=records[selected],item=d.items[0],topic=selected<2?0:selected-1
  const active=(el,on)=>el.setAttribute("aria-pressed",String(on))
  Array.from($("topics").children).forEach((b,i)=>active(b,i===topic))
@@ -489,7 +505,8 @@ function draw(){
   row("조회 결과",status[d.request_status])
   row("다음 행동",selected===2?"다른 분야로 검색해 보세요.":"갱신된 자료가 필요합니다.")
  }
- row("공고 원문","미확인 · 합성 자료에 개별 공고가 없습니다.")
+ row("자료 기준",d.data_as_of.slice(0,10)+" · 로컬 합성 자료")
+ row("도구","Community · 읽기 전용")
  $("raw").textContent=JSON.stringify(d,null,2)
  $("compare").setAttribute("aria-expanded",String(comparing))
  $("check").hidden=!comparing
@@ -513,7 +530,6 @@ const dialog=$("dialog")
 function review(){
  $("version").textContent=records[selected].connector_version
  $("invite").textContent="합성 사례 "+scenes[selected]
- $("prompt").textContent=questions[selected][0]
  dialog.showModal()
  dialog.scrollTop=0
 }
@@ -521,6 +537,7 @@ function validate(){
  $("preview").disabled=!$("kind").value||!$("reason").value.trim()
 }
 function compose(){
+ $("invite").hidden=false
  $("handoff").hidden=true
  $("compose").hidden=false
  $("joinTitle").textContent="도구 함께 검토하기"
@@ -528,7 +545,7 @@ function compose(){
  $("nextSteps").open=false
  validate()
 }
-$("reviewTool").insertAdjacentHTML("afterbegin",icon("shield"))
+
 $("join").onclick=$("reviewTool").onclick=review
 $("kind").onchange=validate
 $("reason").oninput=validate
@@ -538,6 +555,7 @@ $("preview").onclick=()=>{
  $("draft").textContent=[$("kind").selectedOptions[0].textContent,scenes[selected]+" · "+$("version").textContent,$("reason").value.trim()].join("\n")
  $("route").textContent=routes[$("kind").value]
  $("joinTitle").textContent="의견 미리 보기"
+ $("invite").hidden=true
  $("compose").hidden=true
  $("handoff").hidden=false
  $("draft").focus()
@@ -571,7 +589,7 @@ function filterTools(){
  const found=$("filter").value.trim().toLowerCase().split(/\s+/).every(term=>terms.some(name=>name.includes(term)))
  $("match").hidden=!found
  $("none").hidden=found
- $("count").textContent="이 파일에 등록된 도구 1개 · 검색 결과 "+(found?1:0)+"개"
+ $("count").textContent="검색 결과 "+(found?1:0)+"개"
 }
 function openSection(id,title){
  for(const name of ["lookup","wiki","lab"])$(name).hidden=name!==id
@@ -614,6 +632,8 @@ function displayStage(key){
   button.dataset.action=code
   button.onclick=()=>{
    logEvent(role,reason)
+   $("latest").textContent=role+" · "+reason
+   $("past").open=false
    displayStage(next)
    $("stage").focus()
   }
@@ -621,8 +641,10 @@ function displayStage(key){
  }
 }
 function resetLab(){
+ $("past").open=false
+ $("latest").textContent=""
  $("log").replaceChildren()
- $("logTitle").textContent="모의 기록 · "+profile.version+" · 최신순"
+ $("logTitle").textContent="검토 근거와 모의 기록 · "+profile.version
  logEvent("자동 검사","합성 응답과 읽기 권한 검사를 통과한 것으로 가정합니다.")
  logEvent("시민 검토자","사례 002의 수강료는 0원이고 접수는 종료됐습니다.")
  logEvent("시민 추천","종료된 강좌도 구별할 수 있어 유용했습니다. 검증에는 반영하지 않습니다.")
