@@ -104,12 +104,20 @@ async def exchange(case, reference, reader, writer, lookup=ai_lookup):
     return original, protocol
 
 
-async def run_case(case):
+async def baseline(case):
     policy_id = "SYNTH-BUSAN-YOUTH-" + case
     if policy_id not in IDS:
         raise Stop("unknown_case")
     reference = await query(policy_id)
     compare(reference, reference, policy_id)
+    if classification(reference) != CASES[case][0]:
+        raise Stop("fixture_mismatch")
+    return reference
+
+
+async def check_device(case, reference):
+    if case not in CASES or sys.platform != "darwin":
+        raise Stop("unavailable")
     proc = await asyncio.create_subprocess_exec(
         "/usr/bin/swift", str(ROOT / "experiments/on_device.swift"), case,
         env={"HOME": os.environ["HOME"], "PATH": "/usr/bin:/bin"},
@@ -117,11 +125,10 @@ async def run_case(case):
         stderr=asyncio.subprocess.DEVNULL, limit=1024,
     )
     try:
-        original, protocol = await exchange(case, reference, proc.stdout, proc.stdin)
+        result = await exchange(case, reference, proc.stdout, proc.stdin)
         if await proc.stdout.readline() or await proc.wait() != 0:
             raise Stop("unexpected_output")
-        note = "개별 원문 없음" if original == "original_missing" else "비교할 항목 없음"
-        return f"{case} · {CASES[case][1]} · {note} · MCP {protocol}"
+        return result
     finally:
         if proc.returncode is None:
             try:
@@ -129,6 +136,13 @@ async def run_case(case):
             except ProcessLookupError:
                 pass
             await proc.wait()
+
+
+async def run_case(case):
+    reference = await baseline(case)
+    original, protocol = await check_device(case, reference)
+    note = "개별 원문 없음" if original == "original_missing" else "비교할 항목 없음"
+    return f"{case} · {CASES[case][1]} · {note} · MCP {protocol}"
 
 
 async def run(cases):

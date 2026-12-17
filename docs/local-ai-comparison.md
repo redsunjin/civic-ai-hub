@@ -2,6 +2,8 @@
 
 **로컬 합성 자료로 도구 호출과 상태 전달을 확인했습니다. G3는 보류합니다.** 사용자가 고른 사례를 모델이 바꿔 요청하면 조회를 막습니다. 답변에 쓸 상태는 구조화된 자료에서 결정합니다.
 
+[브라우저에서 같은 검사를 실행](local-web.md)하거나 아래의 명령을 사용할 수 있습니다.
+
 ## 무엇을 확인했나요?
 
 모델 없이 먼저 조회하고, [기기 내장 모델](../experiments/on_device.swift)이 도구를 요청하면 [Python 중개 프로그램](../experiments/compare_local.py)이 같은 서버를 별도 MCP 세션으로 호출합니다. 두 경로가 같은 서버 코드와 SDK를 사용합니다. 모델이 직접 MCP에 연결하지는 않습니다.
@@ -38,7 +40,9 @@ uv run --offline --no-sync python -B -m experiments.compare_local
 - 환경은 macOS 27.2.1 arm64, Swift 6.4.4, Python 3.14.7, MCP SDK 2.3.0입니다. 도구는 `lookup_youth_program` 한 개, 전송은 로컬 stdio, 확인한 프로토콜은 `2026-07-28`입니다.
 - 모델은 [SystemLanguageModel.default](https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel)입니다. 내부 가중치 버전은 확인하지 못했습니다. [Apple의 기기 내장 모델 안내](https://www.apple.com/apple-intelligence/)에 따라 요청별 요금이 없는 기기 내장 경로만 사용했습니다. 모델 키나 별도 구독을 입력하지 않았습니다.
 - [기준 커밋](https://github.com/redsunjin/civic-ai-hub/commit/d147b5145b805d07f9a9a6bd54d8b327fc3921db)의 커넥터 `0.2.0.dev0`, 스키마 `0.2`, 합성 자료 기준 `2026-12-16T00:00:00Z`입니다. 실제 조회 시각은 경로별로 따로 생성됩니다. [카탈로그](../catalog.json)의 파일 해시와 [검토 대상 지문](../experiments/registry.py) `013adeed100599b11c39bedcb8bae02330ba0735107797ffbf02363c00af0d10`을 확인했습니다.
-- 최종 비교 프로그램의 SHA-256은 Python `ed0a8d3f20335f9beed63bff63a4f999ce0096996d8600540edb5920130bb298`, Swift `d626109ca615d7628506fd66ae5084de6a45438a5daabf0f60867583e15a9d5a`입니다.
+- [최초 반복 실험 커밋](https://github.com/redsunjin/civic-ai-hub/commit/7d77de8e05a543690e383da18bf20e63cf587923)의 SHA-256은 Python `ed0a8d3f20335f9beed63bff63a4f999ce0096996d8600540edb5920130bb298`, Swift `d626109ca615d7628506fd66ae5084de6a45438a5daabf0f60867583e15a9d5a`입니다.
+
+이후 화면과 명령줄이 같은 검사 코드를 사용하도록 기준 조회와 모델 호출을 분리했습니다. 위 지문은 최초 실험을 재현할 때 사용하세요.
 
 ## 남은 검증
 
