@@ -13,7 +13,7 @@
 | G1 출처·계약 | 합성 계약 사용 중, 실자료 채택 보류 | [부산·전국 자료 검토](source-review.md). 개별 원문·안정적인 ID·이용 조건이 확인되어야 채택 가능 |
 | G2 합성 기준 경로 | 로컬 검사 통과 | [검색과 상세 조회](local-preview.md), [CLI 오류 사례](https://github.com/redsunjin/civic-ai-hub/issues/4). 현재 모델 없는 실행기 한 경로만 확인 |
 | G3 첫 외부 AI 비교 | 미실행 | 같은 버전과 질의로 근거·누락·실패를 대조. 원문이 비어 있으면 부분 검증만 가능 |
-| G4 시민 검토·공개 | [오프라인 의견 작성](../demo/README.md#코드-없이-의견-작성하기) 구현, 참여자 검토 대기 | [시민 검토 #3](https://github.com/redsunjin/civic-ai-hub/issues/3). 독립 리뷰와 코드 라이선스 미확정 |
+| G4 시민 검토·공개 | [오프라인 의견 작성](../demo/README.md#코드-없이-의견-작성하기)과 [모의 검토](../demo/README.md#도구-찾기와-검토자-체험) 구현, 참여자 검토 대기 | [시민 검토 #3](https://github.com/redsunjin/civic-ai-hub/issues/3). 독립 리뷰와 코드 라이선스 미확정 |
 | G5 앱과 모델 교체 | 후속 설계 | 같은 앱에서 두 모델의 실제 도구 호출을 바꿔 검증. G3 결과와 별개로 기록 |
 
 ### 작업 순서
