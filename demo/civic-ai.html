@@ -535,6 +535,7 @@ const routes={
 const dialog=$("dialog")
 function review(){
  $("version").textContent=records[selected].connector_version
+ delete $("invite").dataset.topic
  $("invite").textContent="합성 사례 "+scenes[selected]
  dialog.showModal()
  dialog.scrollTop=0
@@ -558,7 +559,7 @@ $("reason").oninput=validate
 $("preview").onclick=()=>{
  validate()
  if($("preview").disabled)return
- $("draft").textContent=[$("kind").selectedOptions[0].textContent,scenes[selected]+" · "+$("version").textContent,$("reason").value.trim()].join("\n")
+ $("draft").textContent=[$("kind").selectedOptions[0].textContent,($("invite").dataset.topic || scenes[selected])+" · "+$("version").textContent,$("reason").value.trim()].join("\n")
  $("route").textContent=routes[$("kind").value]
  $("joinTitle").textContent="의견 미리 보기"
  $("invite").hidden=true

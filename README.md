@@ -18,6 +18,8 @@ AI를 새로 제공하기보다, 시민이 고른 AI에 공공정보를 연결�
 
 ## 1분 체험 · AI를 바꿔도 근거는 같을까요?
 
+**[휴대폰·태블릿에서 공개 프리뷰 열기](https://redsunjin.github.io/civic-ai-hub/)** · [홈 화면 추가와 시민 위키 이용법](docs/mobile-preview.md) · 합성 자료와 모의 답변만 제공합니다.
+
 [화면에서 비교해 보기](demo/README.md) · [HTML 데모 받기](https://github.com/redsunjin/civic-ai-hub/raw/refs/heads/main/demo/civic-ai.html) · [한 줄 의견 남기기](https://github.com/redsunjin/civic-ai-hub/issues/3)
 
 같은 강좌에 대한 두 모의 답변을 비교하고 한쪽에서 출처를 빼 보세요. 브라우저에서 열 수 있는 파일 한 개에 로컬 MCP의 합성 응답과 미리 쓴 답변이 들어 있습니다. 실제 모델이나 공공 API를 호출하지 않습니다.
