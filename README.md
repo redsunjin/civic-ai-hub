@@ -51,6 +51,8 @@ uv run --offline --no-sync python -B -m unittest discover -s tests -v
 
 [기기 내장 AI로 조회해 보기](docs/local-ai-comparison.md) · 선택 실험에서 같은 합성 도구를 호출하고 상태가 유지되는지 확인했습니다. 실제 공고 원문은 미확인입니다.
 
+[외부 AI와 모바일 대화 실험](docs/mobile-chat.md) · 별도 접근 권한이 필요한 프리뷰 코드입니다. 공개 Pages에서는 외부 모델에 질문을 전송하지 않습니다.
+
 ## 먼저 읽기
 
 1. [서비스 설계와 1차 MVP 기술 스택](docs/service-design.md): 시민의 문제, 사용 흐름, 근거 카드, 기능 경계
