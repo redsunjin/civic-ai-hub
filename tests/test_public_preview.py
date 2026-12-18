@@ -29,6 +29,19 @@ class PublicPreview(unittest.TestCase):
             self.assertEqual("%dx%d" % struct.unpack(">II", data[16:24]), icon["sizes"])
 
     @unittest.skipUnless((build.ROOT / ".git").exists(), "Full checkout required")
+    def test_optional_ai_is_gated_and_separate(self):
+        self.assertNotIn('id="openSearch"', build.render())
+        page = build.render(with_ai=True)
+        self.assertIn('id="openSearch"', page)
+        self.assertIn('처음 약 150MB', page)
+        self.assertIn("worker-src 'self'", page)
+        self.assertIn("connect-src 'self'", page)
+        self.assertIn('worker?.terminate()', page)
+        self.assertNotIn('/ai/', (build.HERE / 'worker.js').read_text())
+        self.assertNotIn("https://", (build.HERE / "ai/inference.mjs").read_text())
+        self.assertNotIn("fetch(", (build.HERE / "ai/panel.js").read_text())
+
+    @unittest.skipUnless((build.ROOT / ".git").exists(), "Full checkout required")
     def test_public_output_is_limited_and_tracks_the_document(self):
         with tempfile.TemporaryDirectory() as dest:
             directory = Path(dest)

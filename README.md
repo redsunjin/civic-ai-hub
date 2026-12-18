@@ -18,9 +18,11 @@ AI를 새로 제공하기보다, 시민이 고른 AI에 공공정보를 연결�
 
 ## 1분 체험 · AI를 바꿔도 근거는 같을까요?
 
-**[휴대폰·태블릿에서 공개 프리뷰 열기](https://redsunjin.github.io/civic-ai-hub/)** · [홈 화면 추가와 시민 위키 이용법](docs/mobile-preview.md) · 합성 자료와 모의 답변만 제공합니다.
+**[휴대폰·태블릿에서 공개 프리뷰 열기](https://redsunjin.github.io/civic-ai-hub/)** · [홈 화면 추가와 시민 위키 이용법](docs/mobile-preview.md) · 합성 자료 다섯 건을 실제 MiniLM으로 검색하거나 모의 답변을 비교할 수 있습니다.
 
 [화면에서 비교해 보기](demo/README.md) · [HTML 데모 받기](https://github.com/redsunjin/civic-ai-hub/raw/refs/heads/main/demo/civic-ai.html) · [한 줄 의견 남기기](https://github.com/redsunjin/civic-ai-hub/issues/3)
+
+**기기 AI로 질문하기**에서 모델을 불러온 뒤 “내 가게를 열고 싶어요”를 입력해 보세요. 첫 실행에 약 150MB를 받습니다. 질문은 기기에서 처리하며 생성형 대화나 실시간 공고 조회는 제공하지 않습니다.
 
 같은 강좌에 대한 두 모의 답변을 비교하고 한쪽에서 출처를 빼 보세요. 브라우저에서 열 수 있는 파일 한 개에 로컬 MCP의 합성 응답과 미리 쓴 답변이 들어 있습니다. 실제 모델이나 공공 API를 호출하지 않습니다.
 
