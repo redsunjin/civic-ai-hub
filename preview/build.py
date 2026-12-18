@@ -57,7 +57,7 @@ def timeline(log):
     return '<ol class="commits">' + "".join(events) + "</ol>"
 
 
-def render():
+def render(with_ai=False):
     if git("rev-parse", "--is-shallow-repository") != "false":
         raise ValueError("Full Git history required")
     log = git("log", "--first-parent", "-8", "--format=%H%x09%cs%x09%s", "--", DOCUMENT)
@@ -90,11 +90,15 @@ def render():
     start = '<section id="wiki" hidden>'
     page = replace_once(page, start, start + "<div>")
     page = replace_once(page, old, "</div><div>" + wiki + "</div>")
+    if with_ai:
+        intro = '<div class="bar intro">'
+        page = replace_once(page, intro, (HERE / "ai/panel.inc").read_text() + intro)
+        page = replace_once(page, "</body>", "<script>\n" + (HERE / "ai/panel.js").read_text() + "\n</script></body>")
     return replace_once(page, "</body>", "<script>\n" + (HERE / "mobile.js").read_text() + "\n</script></body>")
 
 
-def build(output):
-    page = render()
+def build(output, with_ai=False):
+    page = render(with_ai)
     files = {name: (HERE / name).read_bytes()
              for name in ("icon-192.png", "icon-512.png", "app.webmanifest")}
     files["index.html"] = page.encode()
@@ -109,4 +113,4 @@ def build(output):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]))
+    build(Path(sys.argv[1]), with_ai="--ai" in sys.argv[2:])

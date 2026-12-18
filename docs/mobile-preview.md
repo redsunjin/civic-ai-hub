@@ -1,6 +1,18 @@
 # 휴대폰과 태블릿에서 합성 체험 열기
 
-[시민의 AI 공개 프리뷰](https://redsunjin.github.io/civic-ai-hub/)에서 사례를 고르고 두 모의 답변의 근거를 비교하세요. 합성 예시 다섯 개만 사용합니다. 실제 AI, 개별 공고 조회, 신청은 지원하지 않습니다. [기기 내장 AI 실험](local-web.md)은 별도 맥에서만 실행합니다.
+[시민의 AI 공개 프리뷰](https://redsunjin.github.io/civic-ai-hub/)에서 **기기 AI로 질문하기**를 누르거나 두 모의 답변을 비교하세요. 두 방식 모두 실제 모집과 무관한 합성 사례 다섯 개를 사용합니다. [맥 내장 AI 실험](local-web.md)은 별도 경로입니다.
+
+## 기기에서 질문하기
+
+1. Wi-Fi 환경에서 **모델 불러오기**를 선택하세요. 첫 다운로드는 약 150MB입니다. 로그인과 API 키가 필요 없습니다. 기기 메모리와 브라우저의 WebAssembly SIMD 및 모듈 워커 지원이 필요합니다.
+2. 개인 정보 없이 “집 구하는 법도 배울 수 있나요?” 또는 “내 가게를 열고 싶어요”를 입력하세요. 숫자와 일부 특수문자를 제한하며 최대 80자입니다. 개인정보를 모두 감지할 수는 없습니다.
+3. **관련 사례 찾기**를 누르고 제안이 맞을 때만 선택하세요. 아래 **합성 근거 보기**에서 기록을 확인하세요. 비슷한 사례가 없다는 검색 안내와 ‘창업’ 사례의 합성 조회 결과 0건은 다른 의미입니다.
+
+다국어 [MiniLM 원본](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)의 [ONNX 변환본](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2/tree/2c4055b12046f11709e9df2c122e59ffbdc2f900)을 기기에서 실행합니다. 문장 끝을 통일해 질문과 사례별 검색 문장의 벡터를 만들고 유사도와 명시한 주제를 함께 사용해 최대 두 후보를 제시합니다. 짧은 질문에서 잘못 추천할 수 있습니다. 후보를 선택하면 저장된 합성 MCP 응답을 바탕으로 상태와 근거를 표시합니다. 생성형 채팅, 원격 MCP 호출, 실제 자격 확인과 신청은 제공하지 않습니다.
+
+브라우저가 GitHub Pages에서 정적 파일을 받습니다. 별도 외부 모델 서비스로 보내는 요청은 없습니다. 검색 모듈은 질문을 전송하거나 저장하지 않고 창을 닫으면 입력을 비우고 작업을 종료합니다. 브라우저와 운영체제의 키보드 설정 등은 별개입니다. 기기 캐시 상태에 따라 다시 다운로드할 수 있으며 AI의 오프라인 실행은 보장하지 않습니다. 실패하면 닫고 기존 모의 체험을 이용할 수 있습니다.
+
+## 홈 화면과 위키
 
 1. 첫 방문에는 인터넷이 필요합니다. 지원하는 환경에서는 Safari 공유 메뉴 또는 Chrome 메뉴에서 홈 화면에 추가할 수 있습니다.
 2. **시민 위키 · 변경 이력**에서 문서 변경을 누르면 해당 커밋으로 이동합니다. 넓은 화면에서는 도구 설명과 이력이 나란히 보입니다.
@@ -23,4 +35,14 @@ python3 -B preview/build.py _site
 python3 -m http.server 8080 --bind 127.0.0.1 --directory _site
 ```
 
-[빌드](../preview/build.py) 결과는 정적 페이지, 매니페스트, 아이콘 두 개와 서비스 워커뿐입니다. [게시 작업](../.github/workflows/pages.yml)은 원본 저장소의 main에서만 실행합니다. 배포 권한이 있는 작업은 저장소 코드를 체크아웃하지 않습니다.
+기본 [빌드](../preview/build.py)는 모의 체험용 파일 다섯 개만 만듭니다. AI를 포함하려면 별도의 빈 폴더를 사용합니다. 아래 명령은 고정된 외부 의존성과 모델 파일을 받습니다.
+
+```sh
+python3 -B preview/build.py _site_ai --ai
+npm ci --prefix preview/ai --ignore-scripts --no-audit --no-fund
+python3 -B preview/ai/assets.py _site_ai
+node tests/mobile-model.mjs _site_ai
+python3 -m http.server 8080 --bind 127.0.0.1 --directory _site_ai
+```
+
+[게시 작업](../.github/workflows/pages.yml)은 원본 저장소의 main에서만 실행합니다. 빌드 때 [파일 해시](../preview/ai/assets.py)를 대조하고 [실제 추론 검사](../tests/mobile-model.mjs)를 통과해야 게시합니다. 게시 권한이 있는 작업은 저장소 코드를 체크아웃하지 않습니다. [의존성 고지](../preview/ai/NOTICE.txt)와 프로젝트의 코드·합성 데이터 이용 조건은 별개입니다. 이 검사는 실제 휴대폰 설치나 시민 참여 검증을 대신하지 않습니다.

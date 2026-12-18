@@ -6,3 +6,6 @@ __pycache__/
 .env.*
 
 _site/
+
+preview/ai/node_modules/
+_site_ai/
