@@ -1,6 +1,6 @@
 # 시민의 AI 화면 설계 방향
 
-[선언문](../MANIFESTO.md)을 화면에 적용하기 위한 설계 기록이다. 다양한 연령대가 편하게 읽고 조작할 수 있는 방향을 우선한다. 모바일 V1과 CI A안 ‘시작’을 1차 MVP의 디자인 기준으로 정했다. [합성 데모](../demo/README.md)와 [현재 개발 단계](execution-plan.md)는 별도로 확인한다.
+[선언문](../MANIFESTO.md)을 화면에 적용하기 위한 설계 기록이다. 다양한 연령대가 편하게 읽고 조작할 수 있는 방향을 우선한다. 모바일 V1과 [CI 2.0 B안](design/ci-2.0/README.md)을 1차 MVP의 디자인 기준으로 정했다. [합성 데모](../demo/README.md)와 [현재 개발 단계](execution-plan.md)는 별도로 확인한다.
 
 ## MVP 화면 정보량 기준
 
@@ -19,13 +19,13 @@
 - 화면 변경 PR은 모바일 350 × 780px와 데스크톱에서 기본 상태와 펼친 상태를 확인한다. 작은 폭과 큰 글자에서도 결론·주의·다음 행동이 잘리지 않아야 한다.
 - 참여자에게 “무엇을 알게 됐나요?”, “무엇은 아직 모르나요?”, “다음에는 어디를 누르겠어요?”라고 묻는다. 힌트 없이 답한 과제와 막힌 지점을 구분한다. 화면 검사만으로 인지 부담이 줄었다고 판정하지 않는다.
 
-## 모바일 V1과 CI ‘시작’
+## 모바일 V1과 CI 2.0
 
-2026년 12월 17일 결정. ‘시민의 AI’와 ‘Civic AI Hub’는 가칭이다. 아래 화면은 MVP 제작과 검토에 사용할 정적 시안이다.
+2026년 12월 17일 모바일 V1을 확정하고 12월 19일 CI 2.0과 실행 인트로를 확정했다. ‘시민의 AI’와 ‘Civic AI Hub’는 가칭이다. 아래 화면은 MVP 제작과 검토에 사용할 정적 시안이다.
 
-<img src="design/mobile-v1/mobile.png" width="350" alt="모의 AI A의 부산 무료 강좌 비교. 진로 탐색 워크숍은 접수 확인 필요, 주거 기초 교실은 접수 종료. 근거 보기와 오류 제보, 다른 AI로 비교가 이어진다.">
+<img src="design/ci-2.0/static/mobile.png" width="350" alt="모의 AI A의 부산 무료 강좌 비교. 진로 탐색 워크숍은 접수 확인 필요, 주거 기초 교실은 접수 종료. 근거 보기와 오류 제보, 다른 AI로 비교가 이어진다.">
 
-[시안 원본](design/mobile-v1/mobile.png) · [합성 자료](../fixtures/busan.json) 중 SYNTH-BUSAN-YOUTH-001과 SYNTH-BUSAN-YOUTH-002를 사용했다. 화면의 ‘주거 기초 교실’은 ‘청년 주거 기초 교실’의 축약 표기다. 기준일은 2026년 12월 16일이다.
+[시안 원본](design/ci-2.0/static/mobile.png) · [합성 자료](../fixtures/busan.json) 중 SYNTH-BUSAN-YOUTH-001과 SYNTH-BUSAN-YOUTH-002를 사용했다. 화면의 ‘주거 기초 교실’은 ‘청년 주거 기초 교실’의 축약 표기다. 기준일은 2026년 12월 16일이다.
 
 | 항목 | 적용 기준 |
 | --- | --- |
@@ -36,14 +36,14 @@
 | 근거 | 기준일, 로컬 합성 자료, 개별 공고 미확인, 도구 검증 상태를 함께 표시한다. 근거 보기와 오류 제보를 묶고 답변 아래에 다른 AI로 비교를 둔다. |
 | UI 색상 | 바탕 `#FDFDFB`, 본문 `#202625`, 주요 동작 `#145E52`, 질문 `#E8F2EF`, 근거 영역 `#F1F5F2` |
 
-### 브랜드 원본
+### CI 2.0과 앱 실행
 
-<img src="design/mobile-v1/wordmark.svg" width="212" alt="시민의 AI 가로 로고">
+<img src="design/ci-2.0/static/wordmark-light.svg" width="360" alt="시민의 AI 디지털 픽셀 로고">
 
-‘시민’의 첫 자음 ㅅ과 오른쪽 위의 점으로 한 걸음을 표현한다. 심벌의 딥 틸은 `#125D52`, 세이지는 `#8EA67C`다. 앱 아이콘에는 딥 틸 바탕에 흰색과 `#B7D5A8`을 쓴다. 로고의 색과 형태는 인증이나 검증 완료를 뜻하지 않는다.
+점 하나는 한 사람을 뜻한다. 기본 B안에서는 시점이 바뀌면서 498개의 점이 로고를 이룬다. 모바일 상단에는 [94px용 축소 로고](design/ci-2.0/static/wordmark-small-light.svg)를 쓴다. 모여들기형 A안은 보관한다.
 
-- [가로 로고 SVG](design/mobile-v1/wordmark.svg) · [단독 심벌 SVG](design/mobile-v1/symbol.svg)
-- 앱 아이콘 [SVG](design/mobile-v1/app-icon.svg) · [1024 × 1024 PNG](design/mobile-v1/app-icon.png)
+- [CI 원본과 소개 문구](design/ci-2.0/README.md) · [앱 아이콘](design/ci-2.0/static/app-icon.png)
+- [무음 실행 인트로 1.5초](design/ci-2.0/motion/civic-launch-1.5s.mp4) · [대화 화면 전환 예시](design/ci-2.0/motion/civic-launch-preview.mp4)
 
 ## 한 가지 일을 끝내는 흐름
 
