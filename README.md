@@ -30,7 +30,7 @@ AI를 새로 제공하기보다, 시민이 고른 AI에 공공정보를 연결�
 
 답변 아래 **의견 쓰기**에서 추천이나 정정 의견을 작성하고 검토 절차를 살펴보세요. 의견 미리보기까지는 오프라인입니다. 공개 제출은 GitHub 로그인이 필요합니다.
 
-[모바일 V1 디자인 기준](docs/design-principles.md) · [이전 버전의 답변 비교 화면](demo/preview.png)
+[모바일 V1 디자인 기준](docs/design-principles.md) · [CI 2.0과 앱 실행 인트로](docs/design/ci-2.0/README.md) · [이전 버전의 답변 비교 화면](demo/preview.png)
 
 ## 바로 실행하기
 

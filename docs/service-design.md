@@ -3,7 +3,7 @@
 설계 기준일: 2026-12-16  
 설계 초안. 사용자 조사·실 API·외부 AI 클라이언트 실증 전입니다.
 
-[모바일 V1 시안과 CI 원본](design-principles.md)을 MVP 화면 제작과 검토의 기준으로 사용합니다.
+[모바일 V1 시안](design-principles.md)과 [CI 2.0 및 1.5초 실행 인트로](design/ci-2.0/README.md)를 MVP 화면 제작과 검토의 기준으로 사용합니다.
 
 ## 1. 서비스 개념
 

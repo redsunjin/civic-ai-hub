@@ -1,0 +1,94 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시민의 AI · CI 2.0 · 같은 점, 다른 시선</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071717;color:#dbebe6;font:15px system-ui}main{max-width:1460px;margin:auto;padding:28px 4vw}header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:19px;font-weight:550;letter-spacing:-.04em}button{font:inherit;color:#aec7bf;border:1px solid #34504a;border-radius:28px;padding:8px 15px;background:none;cursor:pointer}button[aria-pressed=true]{background:#c2edda;color:#0d3d33;border-color:transparent}nav{gap:6px}section{display:flex;position:relative;border-block:1px solid #24403b;margin:20px 0}figure{margin:0;flex:1;min-width:0;text-align:center;position:relative}figure+figure{border-left:1px solid #24403b}figcaption{position:absolute;top:6%;width:100%;font-size:15px;color:#b5d1c8}canvas{display:block;width:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}svg{position:absolute;bottom:8%;width:22%;left:39%;pointer-events:none}footer input{flex:1;min-width:100px;accent-color:#a0ecd0}p{color:#98b4aa;line-height:1.65;font-size:14px}section.single{justify-content:center}.single figure{max-width:min(70vh,100%);border:none}[hidden]{display:none}@media(max-width:740px){main{padding:10px}button{font-size:13px;padding:7px 10px}figcaption{font-size:12px}footer{gap:5px}h1{font-size:17px}}
+</style><main><header><h1>시민의 AI　·　CI 2.0 · 같은 점, 다른 시선</h1><nav><button>나란히</button><button>모여들기</button><button>시점 회전</button></nav></header>
+<section><figure><figcaption>A　모여들기 · 보관</figcaption><canvas width="1120" height="1120"></canvas><svg viewBox="0 0 317 84"><g transform="translate(5 3)"><g fill="none" stroke="#e1f4ed" stroke-width="8.4" stroke-linejoin="miter" stroke-linecap="butt">
+<path d="M24 7V17C24 35 17 47 4 57 M24 19C24 34 31 45 44 53M59 3V73"/>
+<g transform="translate(79 0)"><rect x="4" y="10" width="31" height="28" rx="1"/><path d="M54 3V52M12 49V67H60"/></g>
+<g transform="translate(154 0)"><ellipse cx="23" cy="26" rx="17.5" ry="16.5"/><path d="M0 59Q26 59 48 55 M59 3V73"/></g>
+<g transform="translate(236 0)"><path stroke="none" fill="#e1f4ed" fill-rule="evenodd" d="M0 66L22 10H32L54 66H44L39 52H15L10 66ZM18 44H36L27 19Z M62 10H71V66H62Z"/></g></g></g></svg></figure><figure><figcaption>B　시점 회전 · 기본</figcaption><canvas width="1120" height="1120"></canvas><svg viewBox="0 0 317 84"><g transform="translate(5 3)"><g fill="none" stroke="#e1f4ed" stroke-width="8.4" stroke-linejoin="miter" stroke-linecap="butt">
+<path d="M24 7V17C24 35 17 47 4 57 M24 19C24 34 31 45 44 53M59 3V73"/>
+<g transform="translate(79 0)"><rect x="4" y="10" width="31" height="28" rx="1"/><path d="M54 3V52M12 49V67H60"/></g>
+<g transform="translate(154 0)"><ellipse cx="23" cy="26" rx="17.5" ry="16.5"/><path d="M0 59Q26 59 48 55 M59 3V73"/></g>
+<g transform="translate(236 0)"><path stroke="none" fill="#e1f4ed" fill-rule="evenodd" d="M0 66L22 10H32L54 66H44L39 52H15L10 66ZM18 44H36L27 19Z M62 10H71V66H62Z"/></g></g></g></svg></figure></section>
+<footer><button id="play">일시 정지</button><input type="range" min="0" max="8000" value="0" aria-label="재생 위치"><button id="front">정면</button><button id="side">측면</button><button id="reset">다시 보기</button></footer>
+<p>심벌을 좌우로 드래그해 보세요. A는 점이 움직여 모이고, B는 고정된 점 사이로 시선을 돌리면 한 각도에서 두 획과 점이 나타납니다.</p></main>
+<script>
+const canvases=[...document.querySelectorAll('canvas')],contexts=canvases.map(el=>el.getContext('2d'))
+const shapes=[new Path2D('M36 9H56L29 64Q25 73 15 73H2L30 16Q32 11 36 9Z'),new Path2D('M50 33L78 73H62Q55 73 51 67L40 53Z'),new Path2D()]
+shapes[2].arc(71,16,9,0,2*Math.PI)
+let seed=901
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const particles=[]
+const perspective=240
+for(let row=0;row<37;row++){
+ for(let col=0;col<36;col++){
+ const x=col*2.36+(row%2)*1.18+.45,y=row*2.36*.866+1
+ const index=shapes.findIndex(shape=>contexts[0].isPointInPath(shape,x,y))
+ if(index===-1)continue
+ const z=(rand()-.5)*91,scale=(perspective-z)/perspective
+ const a=rand()*Math.PI*2,r=12+rand()*38,h=rand()
+ particles.push({x:(x-41)*scale,y:(y-40)*scale,z,scale,index,delay:h*.26,sx:r*Math.cos(a),sy:r*Math.sin(a)*.70,sz:rand()*90-45,phase:rand()*6.28,tone:Math.floor(rand()*4)})
+ }
+}
+const palettes=[['#79f0d6','#55cdbb','#44afab','#aceedd'],['#adce97','#dcf6c8','#bcdcb2','#a9e2c3'],['#d7fbcb','#f1ffda','#c5fba7','#d7ffc5']]
+const ease=t=>{t=Math.max(0,Math.min(t,1));return t*t*t*(t*(6*t-15)+10)}
+const mix=(a,b,t)=>a+(b-a)*t
+function paint(ctx,mode,t,manual){
+ const size=ctx.canvas.width
+ ctx.setTransform(size/140,0,0,size/140,size/2,size*.485)
+ const bg=ctx.createRadialGradient(0,0,0,0,0,68)
+ bg.addColorStop(0,'#0c302f');bg.addColorStop(1,'#071717')
+ ctx.fillStyle=bg;ctx.fillRect(-73,-72,146,146)
+ const arrive=ease((t-.05)/.49),depart=ease((t-.77)/.23)
+ const orbit=manual??(mode===1?1.44*(1-arrive)+1.44*depart:.4*(1-arrive)+.4*depart)
+ const pitch=manual==null?.24*Math.sin(orbit*1.8):0
+ const co=Math.cos(orbit),si=Math.sin(orbit),cp=Math.cos(pitch),sp=Math.sin(pitch)
+ const list=[]
+ for(const p of particles){
+ const k=mode===1||manual!=null?1:ease((t-.015-p.delay)/.32)*(1-ease((t-.765)/.235))
+ const twist=(1-k)*.24
+ const x=mix(p.sx*Math.cos(twist)-p.sy*Math.sin(twist),p.x,k)
+ const y=mix(p.sy*Math.cos(twist)+p.sx*Math.sin(twist),p.y,k)
+ const z=mix(p.sz,p.z,k)
+ const u=co*x+si*z,v=co*z-si*x
+ const depth=v*cp-y*sp,scale=perspective/(perspective-depth)
+ const clarity=Math.min(1,Math.abs(orbit)*2+1-k)
+ list.push({x:u*scale,y:(y*cp+v*sp)*scale,r:mix(.96*p.scale,.70+depth*.004,clarity)*scale,depth,color:palettes[p.index][p.tone],opacity:mix(1,Math.min(1,.68+depth*.007),clarity)})
+ }
+ list.sort((a,b)=>a.depth-b.depth)
+ for(const d of list){
+ ctx.globalAlpha=d.opacity;ctx.fillStyle=d.color;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill()
+ }
+ ctx.globalAlpha=1
+}
+let time=0,last=performance.now(),running=!matchMedia('(prefers-reduced-motion: reduce)').matches,manual=null
+if(!running)time=4800
+const slider=document.querySelector('input'),play=document.querySelector('#play')
+function render(){
+ contexts.forEach((ctx,i)=>paint(ctx,i,time/8000,manual))
+ slider.value=time;play.textContent=running?'일시 정지':'재생'
+}
+function show(i){
+ document.querySelector('section').classList.toggle('single',i!==0)
+ document.querySelectorAll('figure').forEach((el,j)=>el.hidden=i>0&&i!==j+1)
+ document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
+ render()
+}
+document.querySelectorAll('nav button').forEach((el,i)=>el.onclick=()=>show(i))
+function stopAt(a){running=false;time=4800;manual=a;render()}
+document.querySelector('#front').onclick=()=>stopAt(0)
+document.querySelector('#side').onclick=()=>stopAt(Math.PI/2)
+function restart(){running=true;time=0;manual=null;render()}
+document.querySelector('#reset').onclick=restart
+play.onclick=()=>{if(manual!==null)return restart();running=!running;render()}
+slider.oninput=()=>{manual=null;running=false;time=+slider.value;render()}
+for(const canvas of canvases){
+ let x0,a0
+ canvas.onpointerdown=e=>{x0=e.clientX;a0=manual??0;canvas.setPointerCapture(e.pointerId);stopAt(a0)}
+ canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))stopAt(a0+(e.clientX-x0)*Math.PI/canvas.clientWidth)}
+}
+function tick(now){if(running){time=(time+now-last)%8000;render()}last=now;requestAnimationFrame(tick)}
+show(2);requestAnimationFrame(tick)
+window.take=t=>{running=false;manual=null;time=t;render()}
+</script></html>
