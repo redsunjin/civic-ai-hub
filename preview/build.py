@@ -81,7 +81,10 @@ def render(with_ai=False):
 <details><summary>홈 화면에 추가</summary>
 <p>iPhone과 iPad는 Safari 공유 메뉴에서, Android는 Chrome 메뉴에서 ‘홈 화면에 추가’를 선택하세요.</p>
 <small id="cacheState">처음에는 인터넷 연결이 필요합니다.</small></details></nav>
-<footer class="bar">""")
+<footer class="bar">
+<a href="./about/">프로젝트 소개</a>
+<a href="./support/">지원</a>
+<a href="./privacy/">개인정보처리방침</a>""")
     old = page[page.index('<details id="history">'):page.index('<div class="actions">', page.index('<details id="history">'))]
     wiki = (HERE / "wiki.inc").read_text()
     wiki = replace_once(wiki, "{{revision}}", revision)
@@ -105,10 +108,19 @@ def build(output, with_ai=False):
     worker = (HERE / "worker.js").read_bytes()
     version = sha256(worker + b"".join(files.values())).hexdigest()[:16]
     files["worker.js"] = worker.replace(b"{{version}}", version.encode())
+    pages = HERE / "pages"
+    files["wordmark.svg"] = (ROOT / "docs/design/ci-2.0/static/wordmark-light.svg").read_bytes()
+    files["project.css"] = (pages / "project.css").read_bytes()
+    template = (pages / "base.html").read_text()
+    for slug, title in (("about", "프로젝트 소개"), ("support", "지원"), ("privacy", "개인정보처리방침")):
+        html = replace_once(template, "{{title}}", title)
+        html = replace_once(html, "{{content}}", (pages / f"{slug}.html").read_text())
+        files[f"{slug}/index.html"] = html.encode()
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
         raise ValueError("Choose an empty output directory")
     for name, content in files.items():
+        (output / name).parent.mkdir(exist_ok=True)
         (output / name).write_bytes(content)
 
 
