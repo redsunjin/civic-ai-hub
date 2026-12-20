@@ -2,6 +2,8 @@
 
 **AI는 내가 고르고, 도구는 우리가 검증한다.**
 
+[프로젝트 소개](https://redsunjin.github.io/civic-ai-hub/about/) · [웹 체험판](https://redsunjin.github.io/civic-ai-hub/) · [지원](https://redsunjin.github.io/civic-ai-hub/support/) · [개인정보처리방침](https://redsunjin.github.io/civic-ai-hub/privacy/)
+
 시민의 AI는 시민이 고른 AI가 공공·민간 서비스를 이용할 때 쓰는 도구를 함께 만들고 검증하는 독립 프로젝트입니다. 장기 목표는 AI를 바꿔도 같은 도구와 결과의 근거를 유지할 수 있는 범용 에이전트 앱입니다.
 
 [승인된 프로젝트 선언문](MANIFESTO.md) · [제품 방향과 코드 구조](docs/project-direction.md) · [개발 현황과 다음 검증](docs/progress.md) · [단계별 기준](docs/execution-plan.md) · [시민 참여](CONTRIBUTING.md)

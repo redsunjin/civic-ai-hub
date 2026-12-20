@@ -47,9 +47,18 @@ class PublicPreview(unittest.TestCase):
             directory = Path(dest)
             build.build(directory)
             self.assertEqual({p.name for p in directory.iterdir()},
-                             {"index.html", "app.webmanifest", "icon-192.png", "icon-512.png", "worker.js"})
+                             {"index.html", "app.webmanifest", "icon-192.png", "icon-512.png",
+                              "worker.js", "about", "support", "privacy", "project.css", "wordmark.svg"})
             page = (directory / "index.html").read_text()
             worker = (directory / "worker.js").read_text()
+            for slug in ("about", "support", "privacy"):
+                self.assertIn(f'href="./{slug}/"', page)
+                info = (directory / slug / "index.html").read_text()
+                self.assertIn('href="../"', info)
+                self.assertIn('href="../privacy/"', info)
+                self.assertNotIn("{{", info)
+                self.assertNotIn("<script", info)
+                self.assertNotIn(slug + "/", worker)
             rev = build.git("log", "--first-parent", "-1", "--format=%H", "--", build.DOCUMENT)
             self.assertIn("/commit/" + rev, page)
             self.assertIn(build.article(build.git("show", "HEAD:" + build.DOCUMENT)), page)

@@ -1,0 +1,59 @@
+* { box-sizing: border-box }
+body {
+  margin: 0; background: #fafbf8; color: #192e29;
+  font: 1rem/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere; letter-spacing: -.025em;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+main,header,footer { width: min(90%,1080px); margin: auto }
+header,nav,footer,.bar { display: flex; justify-content: space-between; align-items: center; gap: 8px 18px; flex-wrap: wrap }
+header { padding: 18px 0; border-bottom: 1px solid #d9e3dd }
+img { display: block; width: 132px; height: auto }
+a { color: #145e52; text-underline-offset: .22em }
+header a,footer a,.pair a,.go { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none }
+a:hover { text-decoration: underline }
+nav,footer,small { font-size: .875rem }
+small { color: #356c5d; font-weight: 600 }
+.hero,.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6%; align-items: center }
+.hero { padding: clamp(48px,8vw,110px) 0 }
+h1 { font-size: clamp(1.75rem,4.3vw,3.35rem); letter-spacing: -.065em; line-height: 1.27; margin: 20px 0 22px }
+h2 { font-size: 1.2rem; line-height: 1.45; margin: 24px 0 8px }
+p { color: #40564f; margin: 0 0 22px }
+.hero p,.pair p { max-width: 26em }
+.go { background: #10594e; color: white; padding: 12px 21px; border-radius: 28px; gap: 24px; font-weight: 600; font-size: .94rem }
+article { background: white; border: 1px solid #d7e3dd; border-radius: 24px; padding: clamp(18px,3.2vw,40px); box-shadow: 0 18px 48px #124e3910 }
+article p { margin: 16px 0 }
+.choices { display: flex }
+label { position: relative }
+input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer }
+label span { display: grid; place-items: center; width: 2.8rem; min-height: 44px; border-radius: 24px }
+input:checked + span { background: #e5f1eb; color: #11594c; font-weight: bold }
+a:focus-visible,summary:focus-visible,input:focus-visible + span { outline: 3px solid #267766; outline-offset: 3px }
+@supports selector(:has(*)) {
+  .b,article:has(#model-b:checked) .a { display: none }
+  article:has(#model-b:checked) .b { display: block }
+}
+@supports not selector(:has(*)) { .choices { display: none } }
+summary { cursor: pointer; color: #135e52; padding: 14px 0; font-size: 1rem }
+details { border-top: 1px solid #dee6e0; font-size: .9rem; line-height: 1.9; color: #415c54 }
+footer,.pair { border-top: 1px solid #d9e3dd; padding: 20px 0 40px }
+.pair { align-items: start }
+.pair p { margin-bottom: 4px }
+.reading { max-width: 42rem; margin: auto; padding: clamp(36px,6vw,80px) 0 }
+.reading h1 { font-size: clamp(1.65rem,4vw,2.5rem) }
+.reading h2 { margin: 36px 0 12px }
+.reading .go { margin-bottom: 22px }
+@media (max-width: 720px) {
+  .hero,.pair { grid-template-columns: 1fr; gap: 0 }
+  .hero { padding: 40px 0 32px }
+  article { margin-top: 36px }
+  main,header,footer { width: min(89%,520px) }
+  header { padding: 10px 0 }
+  img { width: 105px }
+  nav { gap: 4px 12px; font-size: .84rem }
+  h1 { font-size: clamp(1.6rem,7.6vw,2.25rem) }
+}
+@media (horizontal-viewport-segments: 2) {
+  .hero,.pair { grid-template-columns: repeat(2,minmax(0,1fr)); gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 40px) }
+  .reading { max-width: calc(50% - 24px); margin-left: 0 }
+}
