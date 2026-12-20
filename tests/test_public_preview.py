@@ -56,6 +56,8 @@ class PublicPreview(unittest.TestCase):
                 info = (directory / slug / "index.html").read_text()
                 self.assertIn('href="../"', info)
                 self.assertIn('href="../privacy/"', info)
+                if slug in ("support", "privacy"):
+                    self.assertIn('href="mailto:redsunjin@gmail.com"', info)
                 self.assertNotIn("{{", info)
                 self.assertNotIn("<script", info)
                 self.assertNotIn(slug + "/", worker)
