@@ -9,3 +9,5 @@ _site/
 
 preview/ai/node_modules/
 _site_ai/
+
+!preview/pages/*.html
