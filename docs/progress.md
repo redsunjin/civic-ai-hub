@@ -1,6 +1,6 @@
 # 시민의 AI 개발 현황
 
-**현재 P0 B** · [서비스 조건 조사](service-access.md)를 바탕으로 비용별 카탈로그를 만든다. · [PR 로드맵](roadmap/plan.json) · [오프라인 HTML](roadmap/index.html)
+**현재 P1 C** · [비용별 카탈로그](service-access.md)에서 마켓 상품의 공개 조건과 모의 통신을 검증한다. · [PR 로드맵](roadmap/plan.json) · [오프라인 HTML](roadmap/index.html)
 
 [개발 절차](../AGENTS.md) · [단계별 판정 기준](execution-plan.md) · [제품 방향](project-direction.md) · [시민 검토](citizen-review.md)
 
@@ -33,6 +33,12 @@ G3는 보류한다. 두 합성 경로에서 모두 빈 원문 URL은 일치의 �
 기존 전국 강좌 원천 검토, Claude 원격 MCP, Android 호환성은 후속 과제로 유지한다. 비용 설정이 불명확하면 구독 시험을 중단한다.
 
 ## 변경 기록
+
+### 2026-12-26 · G2 · P0 B 비용별 카탈로그
+- 변경: 8개 경로를 요금과 연결 방식으로 필터링한다.
+- 검증: 무료 Agent 한 건, 무료 개발자 API 0건, 미등록 조건과 실행 차단을 검사했다.
+- 미확인: 개인 잔여량과 실제 서비스 응답.
+- 다음: 키 없는 마켓 조회와 합성 MCP 검사를 분리한다.
 
 ### 2026-12-26 · G2 · P0 A 국내 서비스 연결 조건
 - 변경: 시민 서비스와 개발자 API, 상품 조회와 Agent 실행을 분리했다.
