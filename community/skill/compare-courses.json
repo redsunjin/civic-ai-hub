@@ -1,0 +1,16 @@
+{
+  "id": "compare-courses",
+  "version": "0.1.0",
+  "status": "Community",
+  "scope": "local-synthetic-only",
+  "withdrawn": false,
+  "purpose": "두 강좌의 비용과 접수 상태를 구분한다.",
+  "rules": [
+    "정책 ID 순으로 강좌를 구분한다.",
+    "접수 여부 확인 필요와 자료상 접수 종료를 나눠 표시한다."
+  ],
+  "kind": "skill",
+  "permissions": [],
+  "example": "두 강좌 모두 접수 중인가요?",
+  "expected": "상태를 개별 표시하고 신청 가능 여부는 단정하지 않음"
+}
