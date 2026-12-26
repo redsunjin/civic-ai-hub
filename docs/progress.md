@@ -1,6 +1,6 @@
 # 시민의 AI 개발 현황
 
-**현재 P1 E** · [마켓과 Solar 형식의 합성 검사](service-access.md)를 마쳤다. 실제 인증은 보류하고 네이버·카카오 경로를 대조한다. · [PR 로드맵](roadmap/plan.json) · [오프라인 HTML](roadmap/index.html)
+**현재 P1 실호출 보류** · [P0 카탈로그와 P1 C·D·E 합성 검증](service-access.md) 완료. 두 실제 AI와의 대조 전까지 P2 F는 보류한다. · [PR 로드맵](roadmap/plan.json) · [오프라인 HTML](roadmap/index.html)
 
 [개발 절차](../AGENTS.md) · [단계별 판정 기준](execution-plan.md) · [제품 방향](project-direction.md) · [시민 검토](citizen-review.md)
 
@@ -33,6 +33,12 @@ G3는 보류한다. 두 합성 경로에서 모두 빈 원문 URL은 일치의 �
 기존 전국 강좌 원천 검토, Claude 원격 MCP, Android 호환성은 후속 과제로 유지한다. 비용 설정이 불명확하면 구독 시험을 중단한다.
 
 ## 변경 기록
+
+### 2026-12-26 · G2 · P1 E 국내 서비스 경계
+- 변경: CLOVA 호환 형식과 카카오 계열 Agent 본문, 소비자 앱 이동을 분리했다.
+- 검증: 합성 요청으로 실제 로컬 MCP의 비교·후속·빈 결과를 확인했다. 외부 이동과 Agent 본문은 실행을 거부했다.
+- 미확인: 원격 모델과 실제 카카오 세션, 인증·비용·보관 조건.
+- 다음: 권한과 비용이 확인된 경로부터 실호출을 검토한다. 두 실제 AI가 없으면 F는 보류한다.
 
 ### 2026-12-26 · G2 · P1 D Solar 요청 형식
 - 변경: 단일 합성 요청을 사용자 선택과 대조해 로컬 MCP에 연결했다.

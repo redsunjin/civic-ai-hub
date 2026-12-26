@@ -21,8 +21,8 @@
       "fe945c0"
     ]
   },
-  "date": "2026.12.26 14:42",
-  "goal": "시민이 고른 AI에 검증 가능한 공공정보를 연결한다. 국내 서비스 조건과 비용을 먼저 확인한다. PR 상태는 생성 당시 기준이며 최신 판정은 docs/progress.md에서 확인한다.",
+  "date": "2026.12.26 14:44",
+  "goal": "P0 조사와 조회 도구 완료. P1은 합성 검사까지 진행. PR 병합과 실서비스 검증은 별개다. 최신 판정은 docs/progress.md에서 확인한다.",
   "groups": [
     [
       30,
@@ -114,7 +114,7 @@
       "deps": [
         "B"
       ],
-      "desc": "공개 상품과 모의 통신부터 확인한다. 키가 필요한 호출은 별도 승인 전 보류한다.",
+      "desc": "실호출 보류 · 공개 상품 표와 모의 MCP만 대조했다.",
       "id": "C",
       "pr": 33,
       "title": "P1 · Be My Agent"
@@ -123,16 +123,16 @@
       "deps": [
         "B"
       ],
-      "desc": "공개된 에이전트 호출 범위를 정리하고 허용된 서비스에서 합성 요청과 결과를 검증한다.",
+      "desc": "실호출 보류 · 합성 요청에서 실제 로컬 MCP까지 검사했다.",
       "id": "D",
-      "pr": 0,
+      "pr": 34,
       "title": "P1 · 업스테이지 Solar"
     },
     {
       "deps": [
         "B"
       ],
-      "desc": "외부 앱이 호출할 수 있는 범위를 확인한다. 공식 연결이 없는 경우 외부 이동을 구분한다.",
+      "desc": "실호출 보류 · CLOVA 호환 형식과 별도 Agent 예시만 검사했다.",
       "id": "E",
       "pr": 0,
       "title": "P1 · 네이버와 카카오"
@@ -169,6 +169,20 @@
     }
   ],
   "prs": [
+    {
+      "baseRefName": "main",
+      "headRefName": "test/solar-replay",
+      "headRefOid": "3611a6f5b8ea3a5912104865883a5355ffa88bf8",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "c8f1b2301ee22fc228b61d3db944c9fa7ca4435f"
+      },
+      "mergedAt": "2026-12-26T05:44:45Z",
+      "number": 34,
+      "state": "MERGED",
+      "title": "P1 D · Solar 도구 요청 형식으로 로컬 MCP 연속 조회 검증",
+      "updatedAt": "2026-12-26T05:44:45Z"
+    },
     {
       "baseRefName": "main",
       "headRefName": "test/market-readonly",
