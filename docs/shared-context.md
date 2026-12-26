@@ -2,7 +2,7 @@
 
 “무료 교육이면 준비물도 무료인가요?”라는 질문에서 출발합니다. 시민은 **수강료와 재료비를 나눠 설명하자**고 제안할 수 있습니다. 개발자는 어떤 도구가 그 구분을 지원하는지 확인하고, 다른 시민은 자료가 빠졌을 때도 답이 안전한지 검토합니다.
 
-[지침·도구 제안, 수정, 추천, 이의 제기](https://github.com/redsunjin/civic-ai-hub/issues/new?template=context-review.yml) · [공개 검토 목록](https://github.com/redsunjin/civic-ai-hub/issues?q=is%3Aissue+%22공동+검토%22+in%3Atitle) · [지침 변경 이력](https://github.com/redsunjin/civic-ai-hub/commits/main/contexts/youth-learning.json)
+[지침·도구 제안, 수정, 추천, 이의 제기](https://github.com/redsunjin/civic-ai-hub/issues/new?template=context-review.yml) · [공개 검토 목록](https://github.com/redsunjin/civic-ai-hub/issues?q=is%3Aissue+%22공동+검토%22+in%3Atitle) · [지침 변경 이력](https://github.com/redsunjin/civic-ai-hub/commits/main/community/context/youth-learning.json)
 
 ## 첫 검토 대상
 
