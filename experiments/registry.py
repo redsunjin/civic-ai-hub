@@ -65,3 +65,16 @@ def simulate(revision, history, day):
         return Trial("hold", len(votes), note)
     state = "community" if until is None else ("expired" if day >= until else "mock-approved")
     return Trial(state, len(votes), note)
+
+
+def service_revision(key):
+    """Scope mock reviews to a service, its documented terms and its adapters."""
+    from civic.services import candidates
+
+    row = next((item for item in candidates() if item["key"] == key), None)
+    if row is None:
+        raise ValueError("unknown service")
+    files = ("docs/service-access.md", "civic/services.py", "experiments/service_replay.py",
+             "experiments/market_probe.py", "experiments/registry.py")
+    hashes = {p: sha256((ROOT / p).read_bytes()).hexdigest() for p in files}
+    return sha256(json.dumps([row, hashes, snapshot()], sort_keys=True).encode()).hexdigest()
