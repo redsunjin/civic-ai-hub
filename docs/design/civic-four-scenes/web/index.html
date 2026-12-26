@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>시민의 AI · 홈페이지 화면 초안</title>
+<style>
+:root{--paper:#f6f6ee;--ink:#172d25;--pine:#15493a;--moss:#3d6254;--line:#d4ddd1;--mint:#e6eee4;--gold:#f4db92;--art:url("../art/story-web.jpg");color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:.23em}
+a:focus-visible{outline:3px solid #a06819;outline-offset:5px}
+.wrap{width:min(1200px,calc(100% - 112px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand,.brand img{display:block}
+.brand img{width:144px;height:auto}
+@media(max-width:730px){.brand img{width:108px}}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(12px,2.4vw,32px);font-size:14px;font-weight:750}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(28px,5vw,80px);padding-block:62px 72px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.3rem,4.6vw,4.5rem);line-height:1.13;letter-spacing:-.071em}
+h1 span{display:block;color:var(--pine)}
+.hero p{font-size:clamp(1.05rem,1.5vw,1.24rem);max-width:34ch;color:#3a554a;margin-top:23px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:13px 19px;border:1px solid var(--pine);border-radius:10px;background:var(--pine);color:white;text-decoration:none;font-weight:800;font-size:15px;transition:background .18s}
+.button:hover{background:#24654e}
+.button.secondary{background:transparent;color:var(--pine)}
+.button.secondary:hover{background:var(--mint)}
+figure{margin:0}
+.art{background-image:var(--art);background-size:200% 200%;background-repeat:no-repeat;aspect-ratio:3/2;background-color:#dce8d9}
+.frame1{background-position:0 0}.frame2{background-position:100% 0}.frame3{background-position:0 100%}.frame4{background-position:100% 100%}
+.hero figure{background:#143b30;border-radius:24px;overflow:hidden;color:#f5f3e8}
+.hero figcaption{padding:11px 19px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}
+button{font:inherit;cursor:pointer}
+#play{background:#f4db92;color:#183d31;border:0;border-radius:8px;padding:8px 13px}
+dialog{width:min(94vw,1080px);padding:0;background:#143b30;color:white;border:none;border-radius:14px}
+dialog::backdrop{background:rgba(5,24,19,.8)}
+dialog video{width:100%;display:block;aspect-ratio:16/9}
+dialog form{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:10px}
+dialog button{background:none;border:1px solid #fff;color:white;border-radius:7px;padding:5px 14px}
+section[id]{scroll-margin-top:24px}
+section.band{padding-block:72px}
+h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.2;letter-spacing:-.06em}
+h3{font-size:20px;letter-spacing:-.035em;line-height:1.35}
+.lead{margin-top:13px;color:var(--moss);font-size:17px}
+.story{background:var(--mint);border-block:1px solid var(--line)}
+.story-grid{margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;list-style:none;padding:0}
+.story-grid li{overflow:hidden;border-radius:15px;background:#fcfcf7;border:1px solid #cdd9cc}
+.story-grid .body{padding:16px 16px 20px}
+
+.story-grid p{margin-top:9px;color:#38534a;font-size:14px}
+.story-grid .dialog{margin-top:10px;color:#203e32;font-weight:760}
+.split{display:grid;grid-template-columns:.74fr 1.26fr;gap:clamp(25px,6vw,90px)}
+.text p{max-width:66ch;font-size:17px}
+.text p+p{margin-top:17px}
+.source{display:inline-block;margin-top:18px;color:var(--pine);font-size:14px;font-weight:750}
+.vision{background:#edf0e7;border-block:1px solid var(--line)}
+.vision .split{align-items:start}
+.list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.list li{padding:17px 0;border-bottom:1px solid #cbd8cd}
+.list li:first-child{padding-top:0}
+.list p{margin-top:6px;color:#385248}
+.join{background:#173f32;color:#f9faf1}
+.join .lead{color:#dbe8dd}
+.tasks{margin:28px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.task{background:#234c3e;border:1px solid #527166;border-radius:13px;padding:19px}
+.task p{font-size:15px;color:#eff4ea;margin-top:8px}
+.join .button{background:var(--gold);color:#1a3228;border-color:var(--gold)}
+.join .button:hover{background:#fbe5a3}
+.join .fine{margin-top:15px;color:#dee8db;font-size:14px}
+footer{padding-block:24px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:#3b5b4d}
+footer a{font-weight:750}
+@media(max-width:1050px){.wrap{width:calc(100% - 72px)}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){.wrap{width:calc(100% - 38px)}header .wrap{align-items:flex-start;flex-direction:column;gap:12px;padding-block:15px}nav{gap:12px 19px}.hero{grid-template-columns:1fr;padding-block:41px 44px;gap:27px}section.band{padding-block:48px}.split{grid-template-columns:1fr;gap:20px}.tasks{grid-template-columns:1fr}.story-grid{gap:12px}.story-grid .body{padding:12px}.story-grid h3{font-size:17px}}
+@media(max-width:370px){.story-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column}.button{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#roadmap{background:#f9faf4;color:#172d25;width:min(92vw,655px);max-height:86dvh;overflow:auto}
+#roadmap form{position:sticky;top:0;z-index:1;background:#15493a;color:white;padding:14px 22px}
+#roadmap h2{font-size:23px}
+#roadmap article{padding:18px 0;border-bottom:1px solid #ced8cc}
+#roadmap h3{font-size:18px}
+#roadmap small{color:#125d52;letter-spacing:0;font-size:14px;margin-right:12px}
+#roadmap p{font-size:15px;margin-top:7px}
+#roadmap summary{cursor:pointer;color:#125d52;font-size:14px;font-weight:bold;margin-top:8px}
+#roadmap ul{margin:8px 0;padding-left:22px;font-size:14px}
+#roadmap .contents{padding:12px 24px 24px}
+#roadmap .contents>p{color:#486556;font-size:14px}
+#road-open{margin-top:20px}
+body:has(dialog[open]){overflow:hidden}
+#roadmap details strong{display:block;margin-top:14px;font-size:15px}
+#roadmap details p,#roadmap details a,#roadmap details span{font-size:14px;color:#365649;display:block;margin:4px 0;overflow-wrap:anywhere}
+#roadmap summary{padding:5px 0}
+#roadmap #stamp{margin-top:20px;font-size:13px}
+#roadmap #refresh{color:#15493a;border-color:#15493a;margin-right:18px;font-size:14px}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><picture><source media="(max-width:730px)" srcset="../ci/wordmark-small-light.svg"><img alt="시민의 AI" src="../ci/wordmark-light.svg"></picture></a>
+<nav aria-label="본문 메뉴"><a href="#storyboard">네 장면으로 보기</a><a href="#founding">시작한 이야기</a><a href="#direction">서비스 계획</a><a href="#participate">참여 방법</a></nav>
+</div></header>
+<main>
+<div class="hero wrap">
+<div>
+<h1>AI는 내가 고르고, <span>도구는 우리가 검증한다.</span></h1>
+<p>AI가 공공정보를 찾거나 생활 서비스를 이용할 때는 그 서비스에 연결하는 도구가 필요합니다. 시민의 AI는 각자 쓸 AI를 고르고, 그 도구가 어디서 어떤 정보를 가져오는지 시민이 함께 검증하는 앱을 만들고자 합니다.</p>
+<div class="actions">
+<a class="button" href="#participate">함께할 일 살펴보기 <span aria-hidden="true">↘</span></a>
+<a class="button secondary" href="#direction">서비스 계획 보기</a>
+</div>
+</div>
+<figure>
+<div class="art frame1" role="img" aria-label="시민이 두 AI 중 하나를 고릅니다. 두 AI는 공통 문서 하나에 연결됩니다."></div>
+<figcaption><span>만들고 싶은 사용 경험</span><button id="play">▶ 소개 영상 보기</button></figcaption>
+</figure>
+</div>
+<section id="storyboard" class="story band"><div class="wrap">
+<h2>도구가 정보를 제대로 가져왔을까요?</h2>
+<p class="lead">가상의 생활 지원 공고를 예로 들어, 시민들이 조회 도구를 어떻게 검증할지 보여 드립니다.</p>
+<ol class="story-grid">
+<li><div class="art frame1" role="img" aria-label="두 AI와 공통 조회 도구"></div><div class="body"><h3>도구의 권한을 살펴요</h3><p>내가 고른 AI에 연결할 도구의 설명을 읽습니다. 이 도구는 공고를 읽을 수 있고, 신청 권한은 없습니다.</p></div></li>
+<li><div class="art frame2" role="img" aria-label="공고의 신청 지역에 밑줄이 그어져 있습니다."></div><div class="body"><h3>조회 결과를 원문과 대조해요</h3><p>공고에는 신청 지역이 ‘해솔동’으로 적혀 있습니다. 그런데 도구가 가져온 자료에는 지역이 빠져 있습니다.</p></div></li>
+<li><div class="art frame3" role="img" aria-label="두 시민이 같은 공고를 대조합니다."></div><div class="body"><h3>같은 오류가 나는지 확인해요</h3><p>다른 시민도 같은 버전의 도구로 같은 공고를 조회합니다. 지역이 또 빠지면 원문과 조회 결과를 첨부해 수정을 요청합니다.</p></div></li>
+<li><div class="art frame4" role="img" aria-label="새 버전에서 공고와 조회 결과가 일치합니다."></div><div class="body"><h3>새 버전으로 다시 확인해요</h3><p>수정한 도구로 다시 조회하니 ‘해솔동’이 표시됩니다. 어떤 버전에서 어느 항목을 확인했는지 기록합니다.</p></div></li>
+</ol>
+</div></section>
+<section id="founding" class="band"><div class="wrap split">
+<h2>시작한 이야기</h2>
+<div class="text">
+<p>‘모두의 AI’를 접하고 더 많은 사람이 AI를 쉽게 쓸 수 있게 하자는 취지에 공감했다. 다만 대기업이 주도하는 방식이 가장 좋을까 하는 의문이 들었다.</p>
+<p>나부터도 내가 쓸 AI는 직접 고르고 싶었다. 그런데 AI가 공고를 찾아준다고 하면, 그 공고는 어떤 도구로 어디서 가져오는 걸까. 단순히 공고를 읽는 데 내 정보까지 넘겨야 할까. 그런 걸 내가 직접 확인할 수 있으면 좋겠다고 생각했다.</p>
+<p>혼자서는 놓치는 게 있어도 같은 도구를 쓰는 사람들이 함께 살펴보면 찾을 수 있겠다 싶었다. 그래서 시민이 직접 도구를 만들고 검증하는 일을 시작해 보기로 했다.</p>
+<a class="source" href="https://eiec.kdi.re.kr/policy/materialView.do?num=285955">과학기술정보통신부 사업자 선정 발표 ↗</a>
+</div>
+</div></section>
+<section id="direction" class="band vision"><div class="wrap split">
+<div><h2>서비스 계획</h2><p class="lead">AI를 바꿔도 같은 도구를 쓰고, 그 도구를 누가 어떻게 검증했는지 볼 수 있는 앱을 만들고 싶습니다.</p><button class="button" id="road-open" aria-haspopup="dialog">로드맵 보기 →</button></div>
+<ul class="list">
+<li><h3>AI와 도구 고르기</h3><p>비용과 이용 조건을 비교해 AI를 고르고, 필요한 공공·민간 서비스에 연결할 도구를 선택합니다.</p></li>
+<li><h3>도구의 출처와 권한 살펴보기</h3><p>누가 만든 도구인지, 어떤 자료를 읽고 내 정보를 어디로 보내는지 실행 전에 확인합니다.</p></li>
+<li><h3>버전별 검증 기록 보기</h3><p>시민들이 원문과 대조한 항목, 아직 확인하지 못한 부분, 오류를 고친 뒤 다시 검토한 결과를 함께 봅니다.</p></li>
+</ul>
+</div></section>
+<section id="participate" class="band join"><div class="wrap">
+<h2>도구 하나를 함께 살펴봐요</h2>
+<p class="lead">코드를 몰라도 괜찮습니다. 아래 질문 중 하나를 골라 검토 의견을 남겨 주세요.</p>
+<div class="tasks">
+<article class="task"><h3>어떤 권한이 필요한가요?</h3><p>도구가 하는 일에 비해 요구하는 정보나 권한이 지나치다면 그 이유를 알려 주세요.</p></article>
+<article class="task"><h3>원문과 일치하나요?</h3><p>도구가 가져온 날짜와 조건을 원문과 대조해 보세요. 빠진 항목이 있다면 근거를 알려 주세요.</p></article>
+<article class="task"><h3>다시 해도 같은가요?</h3><p>같은 버전으로 예시를 따라 해 보세요. 어떤 결과가 나왔는지 사례 번호와 함께 남겨 주세요.</p></article>
+</div>
+<a class="button" href="https://github.com/redsunjin/civic-ai-hub/blob/main/docs/connector-review.md">도구 검토에 참여하기 <span aria-hidden="true">↗</span></a>
+<p class="fine">도구의 코드와 검증 방법을 공개해 시민이 함께 살펴보고 고칠 수 있도록 하려 합니다.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>시민의 AI · 비공개 화면 초안</span><a href="https://github.com/redsunjin/civic-ai-hub/blob/main/MANIFESTO.md">프로젝트 선언문 ↗</a></div></footer>
+<dialog aria-label="시민의 AI 소개 영상">
+<form method="dialog"><span>시민의 AI · 가상의 이용 장면</span><button>닫기</button></form>
+<video playsinline controls preload="none" aria-label="시민의 AI 소개 영상" aria-describedby="storyboard">
+<source src="../film/civic-ai.mp4" type="video/mp4">
+<source src="../film/civic-ai.webm" type="video/webm">
+</video>
+</dialog>
+<script>
+const dialog=document.querySelector('dialog');
+const video=document.querySelector('video');
+document.querySelector('#play').onclick=()=>{
+ dialog.showModal();
+ video.play().catch(()=>video.controls=true);
+};
+dialog.onclose=()=>video.pause();
+</script>
+<dialog id="roadmap" aria-labelledby="road-title">
+<form method="dialog"><h2 id="road-title">서비스 로드맵</h2><button autofocus>닫기</button></form>
+<div class="contents">
+<p>시민이 함께 검증할 대상은 AI와 서비스를 연결하는 도구입니다. 도구의 권한과 출처, 버전별 검토 이력을 확인할 수 있도록 다음 기능을 준비하려 합니다.</p>
+<div id="phases"></div>
+<p id="stamp" role="status"></p><button id="refresh">다시 확인</button>
+<a class="source" target="_blank" rel="noopener" href="https://github.com/redsunjin/civic-ai-hub/blob/main/docs/progress.md">개발 현황 보기 ↗</a>
+</div></dialog>
+<script id="initial-plan" type="application/json">{"base": {"23": [22, "fe945c0"]}, "date": "2026.12.26 15:36", "goal": "P0 조사와 조회 도구 완료. P1은 합성 검사까지 진행. PR 병합과 실서비스 검증은 별개다. 최신 판정은 docs/progress.md에서 확인한다.", "groups": [[30, "서비스 선택"], [27, "공개 안내·원천"], [24, "운영·기록"], [19, "모바일"], [17, "내장 AI"], [11, "시민 검토"], [1, "첫 실증"]], "name": "시민의 AI", "notes": {"23": "iPhone 실험 초안. 별도 시험 빌드와 구분한다."}, "plan": [{"deps": [], "desc": "모델 없이 조회 결과를 재현한다.", "id": "BASE", "pr": 2, "title": "합성 MCP"}, {"deps": ["BASE"], "desc": "추천과 승인·철회를 구분한다.", "id": "REVIEW", "pr": 15, "title": "시민 검토 체험"}, {"deps": ["BASE"], "desc": "기존 초안의 범위와 후속 개발본의 차이를 검토한다.", "id": "IOS", "pr": 23, "title": "iPhone 초안"}, {"deps": ["REVIEW"], "desc": "30개 조사 후보와 실제 연결 권한을 구분한다.", "id": "SOURCE", "pr": 29, "title": "원천 목록"}, {"deps": ["SOURCE"], "desc": "공식 문서에서 외부 호출, 인증, 요금, 보관 조건과 미확인 항목을 구분한다.", "id": "A", "pr": 31, "title": "P0 · 국내 서비스별 연결 조건"}, {"deps": ["A"], "desc": "무료·구독·유료·미확인과 API·외부 이동을 구분한다. 자동 호출은 차단한다.", "id": "B", "pr": 32, "title": "P0 · 서비스 선택 카탈로그"}, {"deps": ["B"], "desc": "실호출 보류 · 공개 상품 표와 모의 MCP만 대조했다.", "id": "C", "pr": 33, "title": "P1 · Be My Agent"}, {"deps": ["B"], "desc": "실호출 보류 · 합성 요청에서 실제 로컬 MCP까지 검사했다.", "id": "D", "pr": 34, "title": "P1 · 업스테이지 Solar"}, {"deps": ["B"], "desc": "실호출 보류 · CLOVA 호환 형식과 별도 Agent 예시만 검사했다.", "id": "E", "pr": 35, "title": "P1 · 네이버와 카카오"}, {"deps": ["C", "D", "E"], "desc": "모바일 전환과 근거 유지 검사를 준비했다. 실제 AI 서비스 두 곳에서 같은 근거와 부분 실패를 대조한다. MCP 상품 자체는 AI 수에 포함하지 않는다.", "id": "F", "pr": 0, "title": "P2 · 두 서비스에 작업 분배"}, {"deps": ["B", "REVIEW"], "desc": "모의 검토에서 독립 리뷰로 확장한다. 요금·권한 변경 시 보류 및 철회 이력을 남긴다.", "id": "G", "pr": 36, "title": "P2 · 시민 검증과 변경 관리"}, {"deps": ["IOS"], "desc": "실기기에서 갱신과 기기 내 추론을 별도 검증한다. 실패하면 수동 조회를 유지한다.", "id": "H", "pr": 0, "title": "P3 · 기기 내 모델 보조 경로"}], "prs": [{"baseRefName": "main", "headRefName": "test/agent-session-contract", "headRefOid": "93ba6dbc17d305baf299eba0b1b9fdf81974bcfa", "isDraft": false, "mergeCommit": {"oid": "397bb8f15305b645f3a4682f1d00219d9f1ce88a"}, "mergedAt": "2026-12-26T06:36:50Z", "number": 37, "state": "MERGED", "title": "P2 F 준비 · Agent 세션 전달과 합성 정책 근거 검사", "updatedAt": "2026-12-26T06:36:50Z"}, {"baseRefName": "main", "headRefName": "feat/service-review", "headRefOid": "83cd922c25066a6204a278bd1d506aa3fc2a0ebb", "isDraft": false, "mergeCommit": {"oid": "b6de55b04d5d5be749f99d0b3535adb7922086b6"}, "mergedAt": "2026-12-26T05:49:15Z", "number": 36, "state": "MERGED", "title": "P2 G · AI 서비스 조건 제보 및 버전별 재검토 절차", "updatedAt": "2026-12-26T05:49:15Z"}, {"baseRefName": "main", "headRefName": "test/naver-kakao-boundary", "headRefOid": "c5e10eab712ec24e451050ece4c8ad096a2975a0", "isDraft": false, "mergeCommit": {"oid": "9291c0ff0610b3f50e4ea3a9b43b86088d0bd89c"}, "mergedAt": "2026-12-26T05:47:06Z", "number": 35, "state": "MERGED", "title": "P1 E · 네이버 호환 도구 형식과 카카오 Agent 요청 경계 검사", "updatedAt": "2026-12-26T05:47:06Z"}, {"baseRefName": "main", "headRefName": "test/solar-replay", "headRefOid": "3611a6f5b8ea3a5912104865883a5355ffa88bf8", "isDraft": false, "mergeCommit": {"oid": "c8f1b2301ee22fc228b61d3db944c9fa7ca4435f"}, "mergedAt": "2026-12-26T05:44:45Z", "number": 34, "state": "MERGED", "title": "P1 D · Solar 도구 요청 형식으로 로컬 MCP 연속 조회 검증", "updatedAt": "2026-12-26T05:44:45Z"}, {"baseRefName": "main", "headRefName": "test/market-readonly", "headRefOid": "574f67baa0ce286937cdefa0c4ccac7366aeea5b", "isDraft": false, "mergeCommit": {"oid": "7a18102925eb71dec1b685a7defb072ad81c8dba"}, "mergedAt": "2026-12-26T05:42:41Z", "number": 33, "state": "MERGED", "title": "P1 C · 무료 마켓 상품 공개 목록과 모의 MCP 읽기 검사", "updatedAt": "2026-12-26T05:42:41Z"}, {"baseRefName": "main", "headRefName": "feat/service-directory", "headRefOid": "ea3c7a62a3a655aba48e22a2aaaaaa9839bed54e", "isDraft": false, "mergeCommit": {"oid": "dbddefe9e2bc27fe00bc703a703b2e8baee386ae"}, "mergedAt": "2026-12-26T05:40:33Z", "number": 32, "state": "MERGED", "title": "P0 B · 비용과 연결 방식으로 AI 서비스 후보 조회", "updatedAt": "2026-12-26T05:40:33Z"}, {"baseRefName": "main", "headRefName": "docs/service-access", "headRefOid": "02ff091a84ebc25c643d19245a0bff0ccad55c86", "isDraft": false, "mergeCommit": {"oid": "48122506ce30556fa51ec90784cee063f4421ea9"}, "mergedAt": "2026-12-26T05:37:58Z", "number": 31, "state": "MERGED", "title": "P0 A · 국내 에이전트와 개발자 API의 연결 조건 조사", "updatedAt": "2026-12-26T05:37:58Z"}, {"baseRefName": "main", "headRefName": "docs/agent-roadmap", "headRefOid": "3b23ff4a4f935f1318e555f53758cea19d738b60", "isDraft": false, "mergeCommit": {"oid": "86c6fad3fd00624324976499fb3110934be11d2c"}, "mergedAt": "2026-12-26T05:34:29Z", "number": 30, "state": "MERGED", "title": "국내 에이전트 서비스 선택을 P0로 조정하고 로드맵 일치 검사 추가", "updatedAt": "2026-12-26T05:34:47Z"}, {"baseRefName": "main", "headRefName": "feat/source-review-queue", "headRefOid": "39cb49c19d12fb1c8bad094ae222b71d3af01ca2", "isDraft": false, "mergeCommit": {"oid": "bcf9761f4703847b5c0dcc841f5b44ec5d0e29fc"}, "mergedAt": "2026-12-20T15:08:00Z", "number": 29, "state": "MERGED", "title": "공공정보 조사 후보 30개와 AI·도구 선택 검토 기준", "updatedAt": "2026-12-20T15:08:00Z"}, {"baseRefName": "main", "headRefName": "feat/public-support-contact", "headRefOid": "adaf24609c613eb1b0e77de32013b92c51196550", "isDraft": false, "mergeCommit": {"oid": "6f692f63faa2ec2e3d01731e06d0346d2a5fe62a"}, "mergedAt": "2026-12-20T06:31:31Z", "number": 28, "state": "MERGED", "title": "지원 및 개인정보 문의용 이메일과 보관 안내 추가", "updatedAt": "2026-12-20T06:31:32Z"}, {"baseRefName": "main", "headRefName": "feat/public-project-pages", "headRefOid": "71d9ac2d94dd19f861e2b15351a65d748acda4f8", "isDraft": false, "mergeCommit": {"oid": "1647fdff731725a87bdc867d1acec63e7c7756a3"}, "mergedAt": "2026-12-20T06:25:40Z", "number": 27, "state": "MERGED", "title": "체험판을 유지하고 반응형 소개·지원·개인정보처리방침 공개", "updatedAt": "2026-12-20T06:25:40Z"}, {"baseRefName": "main", "headRefName": "docs/iphone-p0-5", "headRefOid": "ef71c9c97da8b6929068e0e91a12b2f35059bf7d", "isDraft": false, "mergeCommit": {"oid": "8ab5b0570cc31c70f903133cfc915935945a44e6"}, "mergedAt": "2026-12-20T06:17:46Z", "number": 26, "state": "MERGED", "title": "빌드 5 내부 배정 및 P0 검증 상태 갱신", "updatedAt": "2026-12-20T06:17:47Z"}, {"baseRefName": "main", "headRefName": "research/public-sources", "headRefOid": "78c6e5a44e3cba8be00f457abbfa37dae48853e4", "isDraft": false, "mergeCommit": {"oid": "afe9512e588a9c1016a88cce0dd8bdd4c00a3b6a"}, "mergedAt": "2026-12-20T06:14:40Z", "number": 25, "state": "MERGED", "title": "중앙정부·지자체·공공기관 후보 10종과 목록 변경 검사", "updatedAt": "2026-12-20T06:14:40Z"}, {"baseRefName": "main", "headRefName": "docs/progress-checks", "headRefOid": "35cefb34e1e4c6f6a142b2db593f452f2ff24776", "isDraft": false, "mergeCommit": {"oid": "8ab84e6c5f3da68a84320daccf7aa6d3a172d7a9"}, "mergedAt": "2026-12-20T06:03:31Z", "number": 24, "state": "MERGED", "title": "개발 지침과 진행 기록을 통합하고 기능 PR에서 누락 검사", "updatedAt": "2026-12-20T06:03:31Z"}, {"baseRefName": "main", "headRefName": "verify/iphone-plan-mcp", "headRefOid": "506ed9dc82b5d9e6a7e7ca95888f5b4d90fe3e41", "isDraft": true, "mergeCommit": null, "mergedAt": null, "number": 23, "state": "OPEN", "title": "[G3 실험] iPhone 앱 내부 MCP 조회와 브라우저 복귀 검증", "updatedAt": "2026-12-19T14:07:43Z"}, {"baseRefName": "main", "headRefName": "docs/ci-2-launch", "headRefOid": "b633341fa13debb363bd644934a80024773dd9d4", "isDraft": false, "mergeCommit": {"oid": "fe945c0e4fb37031eac4fead732cc1ec3e6d5391"}, "mergedAt": "2026-12-19T13:13:44Z", "number": 22, "state": "MERGED", "title": "MVP 디자인 기준에 CI 2.0과 1.5초 앱 실행 인트로 반영", "updatedAt": "2026-12-19T13:13:50Z"}, {"baseRefName": "main", "headRefName": "feat/mobile-mcp-chat", "headRefOid": "de016369c39e010258e07c3481238e14190499ba", "isDraft": false, "mergeCommit": {"oid": "f0bec25c41d2478e708da252f4610dd4f2f48389"}, "mergedAt": "2026-12-18T10:22:13Z", "number": 21, "state": "MERGED", "title": "보호된 모바일 대화 실험과 외부 모델의 읽기 전용 MCP 호출 경로", "updatedAt": "2026-12-18T10:22:13Z"}, {"baseRefName": "main", "headRefName": "feat/mobile-ai", "headRefOid": "c963a2509c0298db906be5b02d790e15b4b6f13f", "isDraft": false, "mergeCommit": {"oid": "9d3630e012d62327714b2403d93724561db47986"}, "mergedAt": "2026-12-18T07:52:16Z", "number": 20, "state": "MERGED", "title": "모바일 프리뷰에서 실제 MiniLM으로 질문하고 합성 자료 근거 확인", "updatedAt": "2026-12-18T07:52:16Z"}, {"baseRefName": "main", "headRefName": "feat/mobile-wiki-preview", "headRefOid": "8fa610219b5f24fae3abf9e4962102a8e40fb633", "isDraft": false, "mergeCommit": {"oid": "74c0fe39c2654b39df8baf0006cd018bb45a99ef"}, "mergedAt": "2026-12-18T07:35:55Z", "number": 19, "state": "MERGED", "title": "모바일·태블릿 합성 프리뷰와 시민 위키의 Git 변경 이력 연결", "updatedAt": "2026-12-18T07:35:56Z"}, {"baseRefName": "main", "headRefName": "poc/local-ai-viewer", "headRefOid": "d410d58304199eda6f0eb042498792199be7ac73", "isDraft": false, "mergeCommit": {"oid": "8da9fc5e3fb331524b7c6041daa4509ec81774c3"}, "mergedAt": "2026-12-17T14:53:50Z", "number": 18, "state": "MERGED", "title": "합성 사례를 로컬 화면에서 실제 조회하고 기기 내장 AI와 대조", "updatedAt": "2026-12-17T14:54:34Z"}, {"baseRefName": "main", "headRefName": "poc/on-device-tool-comparison", "headRefOid": "ebbc9cab8aa16df9a9aecd959435808df65647db", "isDraft": false, "mergeCommit": {"oid": "7d77de8e05a543690e383da18bf20e63cf587923"}, "mergedAt": "2026-12-17T14:32:28Z", "number": 17, "state": "MERGED", "title": "기기 내장 모델로 MCP 조회 요청과 상태 보존 검증", "updatedAt": "2026-12-17T14:32:28Z"}, {"baseRefName": "main", "headRefName": "mvp/reading-priorities", "headRefOid": "dbd56adf518010643b0c492c05954230b33c5a6b", "isDraft": false, "mergeCommit": {"oid": "d147b5145b805d07f9a9a6bd54d8b327fc3921db"}, "mergedAt": "2026-12-17T12:52:59Z", "number": 16, "state": "MERGED", "title": "MVP에서 결론과 다음 행동 우선 표시, 근거와 이력은 필요할 때 펼치기", "updatedAt": "2026-12-17T12:53:15Z"}, {"baseRefName": "main", "headRefName": "poc/connector-directory-review", "headRefOid": "8a57ecafe89637823e43e576b1169e251f8ff010", "isDraft": false, "mergeCommit": {"oid": "21ef75d3fd4215f006e6040fd801bdbc21b51cc1"}, "mergedAt": "2026-12-17T12:47:22Z", "number": 15, "state": "MERGED", "title": "합성 커넥터 검색·이력과 승인·보류·철회 체험 추가", "updatedAt": "2026-12-17T12:47:39Z"}, {"baseRefName": "main", "headRefName": "docs/mobile-v1-ci-start", "headRefOid": "c3d60030957c09daec9b68e2146e7d30b2a69a2d", "isDraft": false, "mergeCommit": {"oid": "0d92c3fbdf98c5f3b92355151b7db68d289c6024"}, "mergedAt": "2026-12-16T23:35:18Z", "number": 14, "state": "MERGED", "title": "MVP 모바일 V1 디자인 기준과 ‘시작’ 로고 원본 등록", "updatedAt": "2026-12-16T23:35:23Z"}, {"baseRefName": "main", "headRefName": "poc/offline-citizen-feedback", "headRefOid": "f879bd99da54479a03f0ab50316c70593ac710da", "isDraft": false, "mergeCommit": {"oid": "153cf4b06d3ba4046c2f9397afed6e14e9b74590"}, "mergedAt": "2026-12-16T22:57:47Z", "number": 13, "state": "MERGED", "title": "합성 사례에서 권한을 확인하고 공개 전에 의견을 작성하는 체험 추가", "updatedAt": "2026-12-16T22:59:18Z"}, {"baseRefName": "main", "headRefName": "poc/community-connector-review", "headRefOid": "3086b31a5a1cdf293bdbe4c5ccb16b10efc69ee3", "isDraft": false, "mergeCommit": {"oid": "b5efa82a033ca0fc509f4a8ac07a8e47ccc34596"}, "mergedAt": "2026-12-16T14:58:18Z", "number": 12, "state": "MERGED", "title": "시민 추천과 승인 분리 실험 및 합성 커넥터 권한 불일치 차단", "updatedAt": "2026-12-16T14:58:19Z"}, {"baseRefName": "main", "headRefName": "docs/civic-manifesto-v1", "headRefOid": "11bf0c8825acd75ea45f483d9197b84a6ee482af", "isDraft": false, "mergeCommit": {"oid": "68d4288485cc84523c646169750a8b3a30ef3ec7"}, "mergedAt": "2026-12-16T14:28:50Z", "number": 11, "state": "MERGED", "title": "시민의 AI 선언문 1.0 채택과 공동 검증 기준 정리", "updatedAt": "2026-12-16T14:28:50Z"}, {"baseRefName": "main", "headRefName": "feat/offline-evidence-demo", "headRefOid": "f04d396d764e8c2ae502bfeb14dd31e02c8a1037", "isDraft": false, "mergeCommit": {"oid": "d3c4c22dec4b3ae35c6eb4891eba4a6b2bcc8287"}, "mergedAt": "2026-12-16T13:44:28Z", "number": 10, "state": "MERGED", "title": "참여자를 위한 1분 데모와 모의 AI 근거 비교 체험", "updatedAt": "2026-12-16T13:44:43Z"}, {"baseRefName": "main", "headRefName": "chore/verify-project-boundaries", "headRefOid": "7c535d3a5a03004eddc3ef01dde41adb51a20440", "isDraft": false, "mergeCommit": {"oid": "0c8d0cd874270e97494f194c44c53268d6f7c80f"}, "mergedAt": "2026-12-16T13:22:36Z", "number": 9, "state": "MERGED", "title": "제품 방향과 단계별 검증 기준 정리 및 합성 검사 자동화", "updatedAt": "2026-12-16T13:22:54Z"}, {"baseRefName": "main", "headRefName": "feat/course-source-and-citizen-review", "headRefOid": "96b09efa650486e814103d117f3dda300a8c73dc", "isDraft": false, "mergeCommit": {"oid": "6847ce8ca68d84963e750c8a86b5078a46046d2d"}, "mergedAt": "2026-12-16T07:53:32Z", "number": 8, "state": "MERGED", "title": "전국 강좌의 자료 범위를 기록하고 검색 결과를 시민 눈높이로 구분", "updatedAt": "2026-12-16T07:53:55Z"}, {"baseRefName": "main", "headRefName": "feat/accessible-course-search", "headRefOid": "6a0879fed7f6cf4e741be61c5dc967462741d262", "isDraft": false, "mergeCommit": {"oid": "2759683b12db522032fbd936b59593b41fbd5f30"}, "mergedAt": "2026-12-16T07:39:33Z", "number": 6, "state": "MERGED", "title": "무료 강좌 합성 검색과 후보 선택을 추가하고 원천 접근성 비교", "updatedAt": "2026-12-16T07:40:36Z"}, {"baseRefName": "main", "headRefName": "feat/synthetic-busan-reader", "headRefOid": "9ea6fc20719e0d1b431f8624978d2998d05456ca", "isDraft": false, "mergeCommit": {"oid": "a62cdd72eb3c2def04b862e33498cc3e2fc3710a"}, "mergedAt": "2026-12-16T04:07:20Z", "number": 2, "state": "MERGED", "title": "부산 청년지원사업 합성 조회 커넥터와 로컬 실행기 구현", "updatedAt": "2026-12-16T04:07:52Z"}], "repo": "redsunjin/civic-ai-hub", "titles": {"10": "1분 체험과 모의 AI 비교", "11": "선언문과 시민 공동 검증 원칙", "12": "추천과 승인을 분리한 모의 검사", "13": "권한 확인과 의견 초안", "14": "모바일 디자인과 로고", "15": "검색·승인·철회 체험", "16": "결론과 근거의 단계별 표시", "17": "내장 AI의 MCP 요청 검증", "18": "로컬 조회 결과 대조", "19": "모바일 체험과 Git 이력", "2": "읽기 전용 MCP와 로컬 실행기", "20": "MiniLM 합성 자료 검색", "21": "보호된 모바일 대화 실험", "22": "CI 2.0 인트로 기준", "23": "iPhone MCP와 로그인 복귀 실험", "24": "진행 기록 누락 검사", "25": "공공 원천 10종 조사", "26": "빌드 5 배정 기록", "27": "공개 소개와 지원 페이지", "28": "문의·개인정보 처리 안내", "29": "공공 원천 후보 30개와 선택 기준", "6": "합성 강좌 검색과 상세 선택", "8": "전국 강좌의 범위와 한계", "9": "제품 방향과 자동 검사"}}</script>
+<script src="roadmap.js"></script></body></html>
