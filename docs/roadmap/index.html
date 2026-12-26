@@ -21,9 +21,13 @@
       "fe945c0"
     ]
   },
-  "date": "2026.12.26 15:36",
-  "goal": "P0 조사와 조회 도구 완료. P1은 합성 검사까지 진행. PR 병합과 실서비스 검증은 별개다. 최신 판정은 docs/progress.md에서 확인한다.",
+  "date": "2026.12.27 02:00",
+  "goal": "AI는 내가 고르고, 도구는 우리가 검증한다. P0은 질문에서 근거까지 이어지는 실행 구조다. PR 병합과 실제 서비스 검증은 별도로 기록한다.",
   "groups": [
+    [
+      37,
+      "대화와 실행 구조"
+    ],
     [
       30,
       "서비스 선택"
@@ -97,45 +101,123 @@
         "SOURCE"
       ],
       "desc": "공식 문서에서 외부 호출, 인증, 요금, 보관 조건과 미확인 항목을 구분한다.",
-      "id": "A",
+      "id": "PRE_A",
       "pr": 31,
-      "title": "P0 · 국내 서비스별 연결 조건"
+      "title": "선행 · 국내 서비스별 연결 조건"
     },
     {
       "deps": [
-        "A"
+        "PRE_A"
       ],
       "desc": "무료·구독·유료·미확인과 API·외부 이동을 구분한다. 자동 호출은 차단한다.",
-      "id": "B",
+      "id": "PRE_B",
       "pr": 32,
-      "title": "P0 · 서비스 선택 카탈로그"
+      "title": "선행 · 서비스 선택 카탈로그"
     },
     {
       "deps": [
-        "B"
+        "PRE_B"
       ],
       "desc": "실호출 보류 · 공개 상품 표와 모의 MCP만 대조했다.",
-      "id": "C",
+      "id": "PRE_C",
       "pr": 33,
-      "title": "P1 · Be My Agent"
+      "title": "선행 · Be My Agent"
     },
     {
       "deps": [
-        "B"
+        "PRE_B"
       ],
       "desc": "실호출 보류 · 합성 요청에서 실제 로컬 MCP까지 검사했다.",
-      "id": "D",
+      "id": "PRE_D",
       "pr": 34,
-      "title": "P1 · 업스테이지 Solar"
+      "title": "선행 · 업스테이지 Solar"
     },
     {
       "deps": [
-        "B"
+        "PRE_B"
       ],
       "desc": "실호출 보류 · CLOVA 호환 형식과 별도 Agent 예시만 검사했다.",
-      "id": "E",
+      "id": "PRE_E",
       "pr": 35,
-      "title": "P1 · 네이버와 카카오"
+      "title": "선행 · 네이버와 카카오"
+    },
+    {
+      "deps": [
+        "PRE_B",
+        "REVIEW"
+      ],
+      "desc": "모의 검토에서 독립 리뷰로 확장한다. 요금·권한 변경 시 보류 및 철회 이력을 남긴다.",
+      "id": "PRE_G",
+      "pr": 36,
+      "title": "선행 · 시민 검증과 변경 관리"
+    },
+    {
+      "deps": [
+        "BASE"
+      ],
+      "desc": "제한된 주제의 전환과 근거 유지",
+      "id": "SWITCH",
+      "pr": 38,
+      "title": "합성 전환"
+    },
+    {
+      "deps": [
+        "BASE"
+      ],
+      "desc": "웹과 모의 전송 확인. API 실증 별도",
+      "id": "BENEFIT",
+      "pr": 40,
+      "title": "전문 에이전트 검사"
+    },
+    {
+      "deps": [
+        "BASE"
+      ],
+      "desc": "질문을 읽기 작업으로 나누고 허용 도구만 실행한다. 모호하면 멈추고 부분 실패와 근거를 보존한다.",
+      "id": "A",
+      "pr": 0,
+      "title": "P0 · 범용 에이전트 실행 구조"
+    },
+    {
+      "deps": [
+        "A",
+        "PRE_B"
+      ],
+      "desc": "사용자가 비용과 전송 범위를 확인해 경로를 고른다. 동의 없는 전송과 자동 유료 전환은 0건이다.",
+      "id": "B",
+      "pr": 0,
+      "title": "P0 · AI Connector 통합"
+    },
+    {
+      "deps": [
+        "A",
+        "B",
+        "SWITCH"
+      ],
+      "desc": "서비스 전환 후 같은 대상을 이어 묻고 출처·시점·누락과 삭제를 검증한다.",
+      "id": "C",
+      "pr": 0,
+      "title": "P0 · 대화·작업·근거 통합"
+    },
+    {
+      "deps": [
+        "A",
+        "SOURCE"
+      ],
+      "desc": "재사용 조건과 개별 공식 원문을 확인한다. 목록 URL만 있으면 보류한다.",
+      "id": "D",
+      "pr": 0,
+      "title": "P1 · 실제 공공정보 한 건"
+    },
+    {
+      "deps": [
+        "A",
+        "REVIEW"
+      ],
+      "desc": "검색·선택 전에 버전·권한·검증·철회를 확인한다.",
+      "id": "E",
+      "pr": 0,
+      "title": "P1 · 시민 도구 카탈로그"
     },
     {
       "deps": [
@@ -143,32 +225,83 @@
         "D",
         "E"
       ],
-      "desc": "모바일 전환과 근거 유지 검사를 준비했다. 실제 AI 서비스 두 곳에서 같은 근거와 부분 실패를 대조한다. MCP 상품 자체는 AI 수에 포함하지 않는다.",
+      "desc": "작은 화면에서 대화부터 근거 확인과 오류 복구까지 한 흐름으로 검증한다.",
       "id": "F",
       "pr": 0,
-      "title": "P2 · 두 서비스에 작업 분배"
+      "title": "P1 · 통합 모바일 MVP"
     },
     {
       "deps": [
-        "B",
-        "REVIEW"
+        "F"
       ],
-      "desc": "모의 검토에서 독립 리뷰로 확장한다. 요금·권한 변경 시 보류 및 철회 이력을 남긴다.",
+      "desc": "동의한 두 실제 AI에 분담하고 근거와 부분 실패를 대조한다. 전문 도구를 두 번째 AI로 세지 않는다.",
       "id": "G",
-      "pr": 36,
-      "title": "P2 · 시민 검증과 변경 관리"
+      "pr": 0,
+      "title": "P2 · 다중 AI 협업"
     },
     {
       "deps": [
-        "IOS"
+        "E",
+        "PRE_G"
       ],
-      "desc": "실기기에서 갱신과 기기 내 추론을 별도 검증한다. 실패하면 수동 조회를 유지한다.",
+      "desc": "등록·추천·수정과 독립 검토·승인·철회 기록을 분리한다.",
       "id": "H",
       "pr": 0,
-      "title": "P3 · 기기 내 모델 보조 경로"
+      "title": "P2 · 시민 참여 시스템"
+    },
+    {
+      "deps": [
+        "C"
+      ],
+      "desc": "국산 서비스·전문 도구·로컬 모델별로 비용과 권한을 다시 확인한다.",
+      "id": "I",
+      "pr": 0,
+      "title": "P3 · 외부 서비스 확대"
     }
   ],
   "prs": [
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/benefit-session-probe",
+      "headRefOid": "ee2a9b35cfebae258816858b6e15230d67b00355",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "e73821c28295fb996bbdc0e6551094a39d4e720f"
+      },
+      "mergedAt": "2026-12-26T17:00:41Z",
+      "number": 40,
+      "state": "MERGED",
+      "title": "무료 혜택 에이전트의 대화와 합성 MCP 근거 검사 추가",
+      "updatedAt": "2026-12-26T17:00:41Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "fix/chat-topic-resolution",
+      "headRefOid": "71945cafdf8884e90cc6bc8ee88ea75c837462b9",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "8c8192aa3c2d020c13457898237ae3c1d6601a42"
+      },
+      "mergedAt": "2026-12-26T07:56:24Z",
+      "number": 39,
+      "state": "MERGED",
+      "title": "서비스 전환 뒤 새로운 질문을 이전 주제로 고정하지 않기",
+      "updatedAt": "2026-12-26T07:56:24Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/context-switch",
+      "headRefOid": "c3e34a044affaf8e66d034928f601b801c0a27fe",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "8bb2e810a6661d02af4977fa058654b4df810166"
+      },
+      "mergedAt": "2026-12-26T07:48:35Z",
+      "number": 38,
+      "state": "MERGED",
+      "title": "P2 F · 서비스 전환 시 합성 대화 맥락과 MCP 근거 유지",
+      "updatedAt": "2026-12-26T07:48:35Z"
+    },
     {
       "baseRefName": "main",
       "headRefName": "test/agent-session-contract",

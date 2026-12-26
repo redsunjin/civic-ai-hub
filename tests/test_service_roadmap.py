@@ -15,17 +15,24 @@ class ServiceRoadmap(unittest.TestCase):
         for key, value in config.items():
             self.assertEqual(value, snapshot[key])
         progress = (DOCS / "progress.md").read_text().split("## 변경 기록")[0]
-        expected = ["P0 A", "P0 B", "P1 C", "P1 D", "P1 E", "P2 F", "P2 G", "P3 H"]
-        self.assertEqual(re.findall(r"^\| (P\d [A-H]) \|", progress, re.M), expected)
-        stages = config["plan"]
-        self.assertEqual([s["title"][:2] + " " + s["id"] for s in stages if len(s["id"]) == 1], expected)
+        expected = ["P0 A", "P0 B", "P0 C", "P1 D", "P1 E", "P1 F", "P2 G", "P2 H", "P3 I"]
+        self.assertEqual(re.findall(r"^\| (P\d [A-Z]) \|", progress, re.M), expected)
         seen = set()
-        for stage in stages:
-            self.assertNotIn(stage["id"], seen)
+        current = []
+        for stage in config["plan"]:
+            key = stage["id"]
+            self.assertNotIn(key, seen)
             self.assertTrue(set(stage["deps"]) <= seen)
-            seen.add(stage["id"])
-        deps = {s["id"]: set(s["deps"]) for s in stages}
-        self.assertIn("A", deps["B"])
-        for key in "CDE":
-            self.assertIn("B", deps[key])
-        self.assertTrue(set("CDE") <= deps["F"])
+            seen.add(key)
+            if len(key) == 1:
+                tier, title = stage["title"].split(" · ")
+                current.append(tier + " " + key)
+                self.assertIn(title + " | " + stage["desc"], progress)
+        self.assertEqual(current, expected)
+        deps = {s["id"]: set(s["deps"]) for s in config["plan"]}
+        self.assertEqual(deps["A"], {"BASE"})
+        self.assertEqual(deps["B"], {"A", "PRE_B"})
+        self.assertEqual(deps["C"], {"A", "B", "SWITCH"})
+        self.assertEqual(deps["F"], set("CDE"))
+        for path in (DOCS.parent / "AGENTS.md", DOCS.parent / "README.md", DOCS / "execution-plan.md"):
+            self.assertIn("실행 구조 → AI Connector 통합 → 대화·작업·근거 통합", path.read_text())
