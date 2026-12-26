@@ -84,3 +84,60 @@ class ChatTests(unittest.TestCase):
                      {"consent": True, "turns": ["주거"], "model": "other"}]:
             with self.assertRaises(chat.Blocked):
                 chat.transcript(body)
+
+
+class SwitchTests(unittest.IsolatedAsyncioTestCase):
+    async def test_switch_round_trip(self):
+        first = await chat.route({"service": "reference", "topic": "무료 교육", "context": None}, None)
+        before = json.dumps(first)
+        self.assertEqual(first["context"]["ids"], list(IDS[:2]))
+        seen = []
+        second = await chat.route({"service": "nemotron", "context": first["context"],
+                                   "turns": ["두 번째 강좌는?"], "consent": True}, "test",
+                                  transport=gateway("주거", seen))
+        self.assertEqual(json.dumps(first), before)
+        self.assertEqual(second["context"]["ids"], [IDS[1]])
+        self.assertEqual(second["context"]["asOf"], first["context"]["asOf"])
+        self.assertEqual([m["role"] for m in seen[0]["messages"]], ["system", "user"])
+        self.assertIn("직전 조회 주제는 무료 교육", seen[0]["messages"][0]["content"])
+        self.assertEqual(seen[0]["tool_choice"], "required")
+        self.assertNotIn("retrieved_at", json.dumps(seen[0]))
+        third = await chat.route({"service": "browser", "topic": "주거",
+                                  "context": second["context"]}, None)
+        self.assertEqual(second["context"], third["context"])
+        self.assertEqual(third["evidence"]["data"]["items"][0]["application_status"], "reported_closed")
+
+    async def test_reject_before_network(self):
+        seen = []
+        body = {"service": "nemotron", "context": None, "consent": True, "turns": ["그거는?"]}
+        current = (await chat.route({"service": "reference", "topic": "주거", "context": None}, None))
+        data = current["evidence"]["data"]
+        read = AsyncMock(return_value=data)
+        for patch in ({"ids": [IDS[0]]}, {"asOf": "old"}, {"version": "new"}, {"fixture": "changed"},
+                      {"session_id": "other"}, {"status": "empty"}):
+            with self.assertRaisesRegex(chat.Blocked, "context"):
+                await chat.route(dict(body, context=current["context"] | patch), "test",
+                                 read=read, transport=gateway("주거", seen))
+        for patch in ({"service": "other"}, {"consent": False}, {"service": "browser"},
+                      {"session_id": "other"}):
+            with self.assertRaises(chat.Blocked):
+                await chat.route(body | patch, "test", transport=gateway("주거", seen))
+        self.assertEqual(seen, [])
+
+    async def test_wrong_follow_up_cannot_replace_record(self):
+        first = await chat.route({"service": "browser", "topic": "무료 교육", "context": None}, None)
+        seen = []
+        with self.assertRaisesRegex(chat.Blocked, "context"):
+            await chat.route({"service": "nemotron", "context": first["context"],
+                              "consent": True, "turns": ["두 번째 강좌는?"]},
+                             "test", transport=gateway("진로", seen))
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(first["context"]["ids"], list(IDS[:2]))
+
+    def test_follow_up_resolution(self):
+        self.assertEqual(chat.follow_up_topic("두 번째는?", "무료 교육"), "주거")
+        self.assertEqual(chat.follow_up_topic("나머지 강좌는?", "주거"), "진로")
+        self.assertEqual(chat.follow_up_topic("그럼 수강료는?", "진로"), "진로")
+        self.assertEqual(chat.follow_up_topic("창업 교육도 있어?", "진로"), "창업")
+        with self.assertRaises(chat.Blocked):
+            chat.follow_up_topic("진로 주거 중 하나", "무료 교육")
