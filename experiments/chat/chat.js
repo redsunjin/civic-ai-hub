@@ -54,7 +54,7 @@ function resolveTopic(question) {
   }
   if (["진로","주거"].includes(context?.topic) && /다른하나|나머지|다른강좌/.test(q))
     return context.topic === "주거" ? "진로" : "주거"
-  if (context && /^(그중|그건|그거|그걸|그자료|그수업|그교실|그강좌|아까|방금|앞서|이전|직전)|^(그럼|그러면)?(기간|수강료|언제|신청|접수|대상|비용|날짜)/.test(q)) return context.topic
+  if (context && /^(그럼|그러면)?(그중|그건|그거|그걸|그자료|그수업|그교실|그강좌|아까|방금|앞서|이전|직전|기간|수강료|언제|신청|접수|대상|비용|날짜)/.test(q)) return context.topic
   return null
 }
 async function selectTopic(question,signal) {

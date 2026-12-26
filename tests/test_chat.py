@@ -142,6 +142,8 @@ class SwitchTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["context"]["ids"], [IDS[1]])
 
     def test_follow_up_resolution(self):
+        self.assertEqual(chat.follow_up_topic("그럼 그 강좌는 언제 시작하나요?", "주거"), "주거")
+        self.assertIsNone(chat.follow_up_topic("그러면 새로운 분야는?", "주거"))
         self.assertEqual(chat.follow_up_topic("집을 구하는 법을 배우고 싶어", "진로"), "주거")
         self.assertIsNone(chat.follow_up_topic("새로 배울 만한 게 있을까?", "진로"))
         self.assertEqual(chat.follow_up_topic("그 자료의 접수 상태는?", "주거"), "주거")

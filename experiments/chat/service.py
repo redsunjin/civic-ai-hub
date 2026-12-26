@@ -145,7 +145,7 @@ def follow_up_topic(question, current):
             return "주거"
         if re.search("첫번째|첫째|1번째", q):
             return "진로"
-    if re.search("^(그중|그건|그거|그걸|그자료|그수업|그교실|그강좌|아까|방금|앞서|이전|직전)|^(그럼|그러면)?(기간|수강료|언제|신청|접수|대상|비용|날짜)", q):
+    if re.search("^(그럼|그러면)?(그중|그건|그거|그걸|그자료|그수업|그교실|그강좌|아까|방금|앞서|이전|직전|기간|수강료|언제|신청|접수|대상|비용|날짜)", q):
         return current
     return None
 
