@@ -131,7 +131,7 @@ def answer(message, evidence):
 def follow_up_topic(question, current):
     """Resolve explicit changes and references within the fixed education pair."""
     q = re.sub(r"\s+", "", question)
-    patterns = {"무료 교육": "무료교육|비교|두강좌", "진로": "진로", "주거": "주거|집구",
+    patterns = {"무료 교육": "무료교육|비교|두강좌", "진로": "진로", "주거": "주거|집을?구",
                 "창업": "창업|가게", "일자리": "일자리|취업|상담", "만료": "만료"}
     explicit = [name for name, pattern in patterns.items() if re.search(pattern, q)]
     if len(explicit) > 1:
@@ -145,7 +145,9 @@ def follow_up_topic(question, current):
             return "주거"
         if re.search("첫번째|첫째|1번째", q):
             return "진로"
-    return current
+    if re.search("^(그중|그건|그거|그걸|그자료|그수업|그교실|그강좌|아까|방금|앞서|이전|직전)|^(그럼|그러면)?(기간|수강료|언제|신청|접수|대상|비용|날짜)", q):
+        return current
+    return None
 
 
 def focus(topic, data):
@@ -221,7 +223,8 @@ async def converse(body, credential, *, transport=None, read=query, previous=Non
                 raise Blocked("ungrounded")
             return {"reply": answer(first, None), "evidence": None}
         call_id, topic = requested(first)
-        if previous and topic != follow_up_topic(messages[-1]["content"], previous["topic"]):
+        expected = follow_up_topic(messages[-1]["content"], previous["topic"]) if previous else None
+        if expected is not None and topic != expected:
             raise Blocked("context")
         params = CASES[topic]
         data = await asyncio.wait_for(read(**params), timeout=12)

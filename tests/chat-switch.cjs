@@ -84,6 +84,12 @@ print(json.dumps(asyncio.run(route(body, "test", transport=gateway("주거", [])
    assert.equal(await cards.count(),0)
    assert.equal(await button("provider").inputValue(),"reference")
    assert.equal(await button("question").inputValue(),"")
+   for (const [question,topic] of [["진로","진로"],["집을 구하는 법을 배우고 싶어","주거"]]) {
+    await button("question").fill(question)
+    await send()
+    assert.equal(requests.at(-1).topic,topic)
+    assert.equal(await button("status").textContent(),"")
+   }
    assert.deepEqual(errors,[])
    console.log(width,"OK")
    await page.close()

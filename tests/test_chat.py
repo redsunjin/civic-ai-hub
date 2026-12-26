@@ -134,7 +134,17 @@ class SwitchTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(seen), 1)
         self.assertEqual(first["context"]["ids"], list(IDS[:2]))
 
+    async def test_new_question_after_switch(self):
+        first = await chat.route({"service": "reference", "topic": "진로", "context": None}, None)
+        result = await chat.route({"service": "nemotron", "context": first["context"],
+                                   "consent": True, "turns": ["살 곳을 찾는 법을 배우고 싶어"]},
+                                  "test", transport=gateway("주거", []))
+        self.assertEqual(result["context"]["ids"], [IDS[1]])
+
     def test_follow_up_resolution(self):
+        self.assertEqual(chat.follow_up_topic("집을 구하는 법을 배우고 싶어", "진로"), "주거")
+        self.assertIsNone(chat.follow_up_topic("새로 배울 만한 게 있을까?", "진로"))
+        self.assertEqual(chat.follow_up_topic("그 자료의 접수 상태는?", "주거"), "주거")
         self.assertEqual(chat.follow_up_topic("두 번째는?", "무료 교육"), "주거")
         self.assertEqual(chat.follow_up_topic("나머지 강좌는?", "주거"), "진로")
         self.assertEqual(chat.follow_up_topic("그럼 수강료는?", "진로"), "진로")

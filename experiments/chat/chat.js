@@ -44,7 +44,7 @@ el("allow").onclick = () => change("nemotron")
 const topics = ["무료 교육","진로","주거","창업","일자리","만료"]
 function resolveTopic(question) {
   const q = question.replace(/\s/g,"")
-  const matches = [/무료교육|두강좌|비교/,/진로/,/주거|집구/,/창업|가게/,/일자리|취업|상담/,/만료/]
+  const matches = [/무료교육|두강좌|비교/,/진로/,/주거|집을?구/,/창업|가게/,/일자리|취업|상담/,/만료/]
     .flatMap((re,i)=>re.test(q)?[topics[i]]:[])
   if (matches.length > 1) throw Error("tool")
   if (matches.length) return matches[0]
@@ -54,7 +54,7 @@ function resolveTopic(question) {
   }
   if (["진로","주거"].includes(context?.topic) && /다른하나|나머지|다른강좌/.test(q))
     return context.topic === "주거" ? "진로" : "주거"
-  if (context && /그|방금|앞서|기간|수강료|언제|신청|접수|대상|비용/.test(q)) return context.topic
+  if (context && /^(그중|그건|그거|그걸|그자료|그수업|그교실|그강좌|아까|방금|앞서|이전|직전)|^(그럼|그러면)?(기간|수강료|언제|신청|접수|대상|비용|날짜)/.test(q)) return context.topic
   return null
 }
 async function selectTopic(question,signal) {
