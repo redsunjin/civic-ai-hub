@@ -1,6 +1,6 @@
 # 시민의 AI 개발 현황
 
-**현재 P2 F 준비** · [서비스를 바꿔 이어 묻기](mobile-chat.md) 구현. Be My Agent 승인과 두 실제 AI의 전환 검증은 보류한다. · [PR 로드맵](roadmap/plan.json) · [오프라인 HTML](roadmap/index.html)
+**현재 P2 F 준비** · [서비스를 바꿔 이어 묻기](mobile-chat.md) 구현. Be My Agent 무료 사용 승인 및 웹 실행 확인. API와 두 실제 AI 전환은 미검증. · [PR 로드맵](roadmap/plan.json) · [오프라인 HTML](roadmap/index.html)
 
 [개발 절차](../AGENTS.md) · [단계별 판정 기준](execution-plan.md) · [제품 방향](project-direction.md) · [시민 검토](citizen-review.md)
 
@@ -33,6 +33,13 @@ G3는 보류한다. 두 합성 경로에서 모두 빈 원문 URL은 일치의 �
 기존 전국 강좌 원천 검토, Claude 원격 MCP, Android 호환성은 후속 과제로 유지한다. 비용 설정이 불명확하면 구독 시험을 중단한다.
 
 ## 변경 기록
+
+### 2026-12-27 · G2 · 무료 혜택 에이전트 세션 검사 준비
+
+- 변경: [상품별 로컬 검사](service-access.md#무료-혜택-에이전트-로컬-검사)를 추가했다. 전용 키는 터미널에서만 입력한다.
+- 검증: 승인된 상품의 웹 작업과 ChatGPT 무료 웹의 합성 질의 응답을 확인했다. ChatGPT는 후속 질문에서 지역·나이·가구 정보를 유지했다. API 전송은 모의 통신과 실제 로컬 MCP로 검사했다.
+- 미확인: 상품 API의 실제 세션, 두 서비스 간 앱 전환과 자율 도구 호출은 미확인이다.
+- 다음: 전용 키로 무료 조건을 재확인하고 실호출 결과와 근거 누락을 검토한다.
 
 ### 2026-12-26 · G2 · 전환 후 새 질문과 후속 질문 구분
 
