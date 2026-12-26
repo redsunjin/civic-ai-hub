@@ -69,7 +69,11 @@ def run(send, rows):
         return "missing_session"
     if session == initial_session:
         return "reused_session"
-    if set(evidence_gaps(rows, answer)) != {"원문"}:
+    if (set(evidence_gaps(rows, answer)) != {"원문"} or
+            not all(re.search(re.escape(i) + r"[^\n]{0,60}?" + status, answer)
+                    for i, status in zip(IDS[:2], ("unknown", "reported_closed"), strict=True))
+            or not re.search(r"원문.{0,12}(없|미제공)", answer)
+            or re.search(r"https?://", answer, re.I)):
         return "missing_markers"
     code, result = send({"input_value": "두 번째 강좌는? ID, 접수 상태, 기준 시각, 원문 유무만 답하세요.",
                          "session_id": session})

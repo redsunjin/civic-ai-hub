@@ -31,6 +31,12 @@ class BenefitCheck(unittest.TestCase):
         self.assertEqual(seen, [b.URL])
         self.assertEqual(result.status, "http_error")
 
+    def test_fabricated_url(self):
+        answer = b.summary(self.rows) + " https://example.invalid"
+        send = Mock(side_effect=[reply(), reply("부산 29세 1인"), reply(answer, "second")])
+        self.assertEqual(b.run(send, self.rows), "missing_markers")
+        self.assertEqual(send.call_count, 3)
+
     def test_reused_session(self):
         send = Mock(side_effect=[reply(), reply("부산 29세 1인"), reply(b.summary(self.rows))])
         self.assertEqual(b.run(send, self.rows), "reused_session")

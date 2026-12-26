@@ -59,7 +59,7 @@ footer textarea{padding:12px;min-height:76px}
 <option value="reference">MCP 직접 조회 · AI 미사용</option>
 <option value="browser" disabled>브라우저 AI · 지원 확인 중</option>
 <option value="nemotron">Nemotron · 외부 AI</option>
-<option disabled>Be My Agent · 승인 대기</option>
+<option disabled>Be My Agent · 앱 연동 준비 중</option>
 </select>
 <small id="context" aria-live="polite"></small>
 <div id="confirm" hidden>
