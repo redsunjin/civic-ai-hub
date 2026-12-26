@@ -45,3 +45,9 @@ python3 -m civic.services --cost 무료 --route '개발자 API'
 `python -m experiments.market_probe --listing`은 위에 연결된 공개 상품 페이지 한 곳만 읽는다. 리디렉션을 따르지 않는다. 도구 이름, 개수, 읽기 권한이나 무료 표시가 변하면 검토를 중단한다. 이 명령은 수동으로 실행하며 CI에서는 실행하지 않는다.
 
 `python -m unittest tests.test_market_probe`는 가짜 전송 계층에서 MCP 초기화, 도구 목록, 고정 상품 조회 한 번을 검증한다. 권한 변화, 다른 상품 응답, 인증 실패, 리디렉션, 호출 제한에서 멈춘다. 실제 키 입력과 운영 서버 호출 기능은 없다. 상품별 사용자 인증 후 실제 결과와 과금 확인은 보류한다.
+
+## P1 D · Solar 형식에서 로컬 도구까지
+
+[공식 도구 호출 안내](https://console.upstage.ai/docs/capabilities/generate/tool-calling)를 기준으로 모델 메시지만 합성했다. `python -B -m unittest tests.test_service_replay`에서 사용자 선택과 일치하는 단일 요청을 실제 로컬 MCP 서버로 보낸다. 무료 교육 두 건을 받은 후 사용자가 선택한 주거 교실 한 건을 다시 조회한다. 모델 본문은 버리고 도구의 근거를 유지한다.
+
+다중 요청, 쓰기, 중복 인자, 선택과 다른 ID는 도구 실행 전에 거절한다. 원문 URL이 비어 있어 확인 필요 상태다. Solar Chat 계정, 원격 API와 실제 모델의 자율 선택은 검증하지 않았다.
