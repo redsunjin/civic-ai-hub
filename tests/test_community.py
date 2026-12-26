@@ -18,6 +18,22 @@ class Community(unittest.TestCase):
                 self.assertEqual(simulate(revision(other), history, 1).state, "community")
         self.assertEqual(inventory(), cards)
 
+    def test_startup_changes_only_invalidate_the_tool(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        from civic.contract import ROOT
+        cards = inventory()
+        mcp = cards["mcp", "busan-youth-synthetic"]
+        context = cards["context", "youth-learning"]
+        tool_before, context_before = revision(mcp), revision(context)
+        original = Path.read_bytes
+        for name in ("civic/__init__.py", "pyproject.toml"):
+            def changed(path):
+                return original(path) + (b" " if path == ROOT / name else b"")
+            with patch.object(Path, "read_bytes", changed):
+                self.assertNotEqual(revision(mcp), tool_before)
+                self.assertEqual(revision(context), context_before)
+
     def test_proposals_cannot_grant_access(self):
         item = inventory()["skill", "compare-courses"]
         for patch in ({"status": "Verified"}, {"permissions": ["write"]}, {"command": "run"},

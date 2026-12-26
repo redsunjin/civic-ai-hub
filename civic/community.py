@@ -36,7 +36,8 @@ def revision(item):
                     or (not item["withdrawn"] and read_fixture(meta)[0])):
                 raise ValueError("catalog mismatch")
             parts.append(meta)
-            for name in ("civic/contract.py", "civic/server.py", "civic/run.py", "uv.lock"):
+            for name in ("civic/__init__.py", "civic/contract.py", "civic/server.py",
+                         "civic/run.py", "pyproject.toml", "uv.lock"):
                 parts.append(sha256((ROOT / name).read_bytes()).hexdigest())
     return sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
 
