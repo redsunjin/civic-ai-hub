@@ -19,9 +19,13 @@
     "23": [
       22,
       "fe945c0"
+    ],
+    "42": [
+      41,
+      "0e8e845"
     ]
   },
-  "date": "2026.12.27 02:00",
+  "date": "2026.12.27 02:40",
   "goal": "AI는 내가 고르고, 도구는 우리가 검증한다. P0은 질문에서 근거까지 이어지는 실행 구조다. PR 병합과 실제 서비스 검증은 별도로 기록한다.",
   "groups": [
     [
@@ -175,7 +179,7 @@
       ],
       "desc": "질문을 읽기 작업으로 나누고 허용 도구만 실행한다. 모호하면 멈추고 부분 실패와 근거를 보존한다.",
       "id": "A",
-      "pr": 0,
+      "pr": 42,
       "title": "P0 · 범용 에이전트 실행 구조"
     },
     {
@@ -260,6 +264,32 @@
     }
   ],
   "prs": [
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/agent-runtime",
+      "headRefOid": "a95e0c2c1856dab568af024fc92f972f94cd4e3d",
+      "isDraft": false,
+      "mergeCommit": null,
+      "mergedAt": null,
+      "number": 42,
+      "state": "OPEN",
+      "title": "P0 A · 질문을 읽기 작업으로 나누고 MCP 근거와 실패 보존",
+      "updatedAt": "2026-12-26T17:40:56Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "roadmap/agent-first",
+      "headRefOid": "82ae3f59e8109f0041b66cfaddf78da2da0a76e9",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "0e8e845eaed8fcd6229aae408aae201b37a66a6d"
+      },
+      "mergedAt": "2026-12-26T17:38:56Z",
+      "number": 41,
+      "state": "MERGED",
+      "title": "에이전트 실행을 P0으로 올리고 로드맵과 하네스 동기화",
+      "updatedAt": "2026-12-26T17:38:56Z"
+    },
     {
       "baseRefName": "main",
       "headRefName": "feat/benefit-session-probe",

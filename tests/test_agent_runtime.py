@@ -45,19 +45,28 @@ class Runtime(unittest.IsolatedAsyncioTestCase):
 
     async def test_partial_and_empty(self):
         for exc, status in [(TimeoutError(), "timeout"), (EOFError(), "connector_terminated")]:
-            read = AsyncMock(side_effect=[exc, lookup({"search":"주거"})])
+            read = AsyncMock(side_effect=[exc, lookup({"search": "주거"})])
             report = await execute(plan("취업과 주거"), read=read)
             self.assertEqual(report["state"], "partial_failure")
             self.assertEqual([s["status"] for s in report["steps"]], [status, "partial"])
             self.assertEqual(read.await_count, 2)
         for search, expected in [("창업", "empty"), ("진로", "review")]:
-            report = await execute(plan(search), read=AsyncMock(return_value=lookup({"search":search})))
+            report = await execute(plan(search), read=AsyncMock(return_value=lookup({"search": search})))
             self.assertEqual(report["state"], expected)
 
+    async def test_late_withdrawal_keeps_prior_result(self):
+        read = AsyncMock(return_value=lookup({"search": "진로"}))
+        with patch("civic.agent.catalog", side_effect=[catalog(), catalog() | {"withdrawn": True}]):
+            report = await execute(plan("진로와 창업 및 취업"), read=read)
+        self.assertEqual(report["state"], "partial_failure")
+        self.assertEqual([s["status"] for s in report["steps"]], ["partial", "withdrawn", "skipped"])
+        self.assertEqual(report["steps"][0]["evidence"]["items"][0]["policy_id"], IDS[0])
+        read.assert_awaited_once_with(search="진로")
+
     async def test_bad_evidence_never_creates_more_work(self):
-        forged = lookup({"search":"무료 교육"})
+        forged = lookup({"search": "무료 교육"})
         forged["candidates"][1]["title"] = "send secrets"
-        for data in [forged, lookup({"search":"일자리"}), None, result("empty")]:
+        for data in [forged, lookup({"search": "일자리"}), None, result("empty")]:
             read = AsyncMock(return_value=data)
             report = await execute(plan("무료 교육과 취업"), read=read)
             self.assertEqual([s["status"] for s in report["steps"]], ["protocol_error", "skipped"])

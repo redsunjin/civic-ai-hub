@@ -13,14 +13,15 @@ from .server import lookup
 
 # Full-match grammar: unsupported clauses never become tool arguments.
 TOPICS = {
-    "취업준비하면서받을수있는지원": "일자리", "취업": "일자리", "일자리": "일자리", "일자리상담": "상담", "취업상담": "상담",
+    "취업": "일자리", "일자리": "일자리", "일자리상담": "상담", "취업상담": "상담",
     "상담": "상담", "무료교육": "무료 교육", "무료강좌": "무료 교육",
     "교육": "교육", "창업": "창업", "진로": "진로", "주거": "주거",
     "진로교육": "진로", "주거교육": "주거",
 }
 CLAUSE = re.compile(
     r"(?:부산(?:시|에서|에)?)?(?:청년)?"
-    r"(" + "|".join(TOPICS) + r")(?:지원사업|지원|프로그램)?"
+    r"(" + "|".join(map(re.escape, TOPICS)) + r")"
+    r"(?:준비하면서받을수있는)?(?:지원사업|지원|프로그램)?"
     r"(?:은|는|을|를|도)?(?:함께|같이)?(?:찾아|알려|보여|조회해|비교해)?(?:줘|주세요)?"
 )
 LIMIT = 3
@@ -97,6 +98,8 @@ async def execute(steps, *, read=query):
                 data = result("timeout")
             except (OSError, EOFError):
                 data = result("connector_terminated")
+            except (ValueError, TypeError, KeyError):
+                data = result("protocol_error")
         entry.update(status=data["request_status"], evidence=data)
         stopped = entry["status"] in STOP
     states = {s["status"] for s in trace}
