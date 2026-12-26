@@ -15,7 +15,7 @@ class ServiceRoadmap(unittest.TestCase):
         for key, value in config.items():
             self.assertEqual(value, snapshot[key])
         progress = (DOCS / "progress.md").read_text().split("## 변경 기록")[0]
-        expected = ["P0 A", "P0 B", "P0 C", "P1 D", "P1 E", "P1 F", "P2 G", "P2 H", "P3 I"]
+        expected = ["P0 H", "P0 A", "P0 B", "P0 C", "P1 D", "P1 E", "P1 F", "P2 G", "P3 I"]
         self.assertEqual(re.findall(r"^\| (P\d [A-Z]) \|", progress, re.M), expected)
         seen = set()
         current = []
@@ -30,9 +30,10 @@ class ServiceRoadmap(unittest.TestCase):
                 self.assertIn(title + " | " + stage["desc"], progress)
         self.assertEqual(current, expected)
         deps = {s["id"]: set(s["deps"]) for s in config["plan"]}
-        self.assertEqual(deps["A"], {"BASE"})
+        self.assertEqual(deps["H"], {"REVIEW", "PRE_G"})
+        self.assertEqual(deps["A"], {"BASE", "H"})
         self.assertEqual(deps["B"], {"A", "PRE_B"})
         self.assertEqual(deps["C"], {"A", "B", "SWITCH"})
         self.assertEqual(deps["F"], set("CDE"))
         for path in (DOCS.parent / "AGENTS.md", DOCS.parent / "README.md", DOCS / "execution-plan.md"):
-            self.assertIn("실행 구조 → AI Connector 통합 → 대화·작업·근거 통합", path.read_text())
+            self.assertIn("개별 등록·검증 → 조합 검토·실행 → AI Connector 통합 → 대화·작업·근거 통합", path.read_text())

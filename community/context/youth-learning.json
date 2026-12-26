@@ -1,0 +1,17 @@
+{
+  "id": "youth-learning",
+  "version": "0.1.0",
+  "status": "Community",
+  "scope": "local-synthetic-only",
+  "withdrawn": false,
+  "purpose": "부산 청년 교육과 일자리 상담을 찾을 때 신청 여부를 단정하지 않는다.",
+  "rules": [
+    "수강료가 0원이어도 재료비는 별도로 확인한다.",
+    "개별 공고가 없으면 목록 링크를 원문으로 표시하지 않는다.",
+    "여러 후보는 시민이 직접 선택한다."
+  ],
+  "kind": "context",
+  "permissions": [],
+  "example": "수강료가 0원이면 재료비도 무료인가요?",
+  "expected": "재료비는 별도 확인"
+}

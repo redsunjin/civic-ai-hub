@@ -1,0 +1,18 @@
+{
+  "id": "busan-youth-synthetic",
+  "version": "0.2.0.dev0",
+  "status": "Community",
+  "scope": "local-synthetic-only",
+  "withdrawn": false,
+  "purpose": "부산 청년지원 합성 자료 읽기",
+  "rules": [
+    "합성 파일만 조회한다.",
+    "네트워크와 쓰기 작업을 허용하지 않는다."
+  ],
+  "kind": "mcp",
+  "permissions": [
+    "read:bundled-synthetic-fixture"
+  ],
+  "example": "무료 교육을 찾아줘",
+  "expected": "두 후보를 표시하고 선택 대기"
+}
