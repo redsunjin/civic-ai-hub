@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>개발 로드맵</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172e47;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}button,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer}button{background:white;border:1px solid #d6dfe9;border-radius:9px;padding:8px 14px;font-weight:600}button:hover{border-color:#5280d3;background:#edf4ff}button:focus-visible,a:focus-visible{outline:3px solid #648cfa}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1240px;margin:auto;padding:0 30px}header{background:#102940;color:white;padding:24px 0 27px}[hidden]{display:none!important}.flex,.actions,.label,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flex{justify-content:space-between}.brand{letter-spacing:2px;font:bold 14px monospace;color:#8de7cf}.brand svg{vertical-align:middle;margin-right:9px}h1{font-size:31px;letter-spacing:-1.1px;margin:13px 0 4px}p{margin:0}header p{color:#c7d9eb;font-size:16px}.meta{font:13px monospace;color:#b6cbe1}.stats{display:flex;gap:32px;margin-top:16px}.stats b{display:block;font:700 33px monospace}.stats span{font-size:14px;color:#dae7f3}.stats div:first-child b{color:#78e3c3}.stats div:nth-child(2) b{color:#97baff}.stats div:last-child b{color:#ffcd81}.toolbar{padding:17px 0}.legend{gap:18px;color:#53697e;font-weight:600;font-size:14px}.legend a:hover{color:#1f54ae}.primary{background:#205bc1;color:white;border-color:#205bc1}.primary:hover{background:#164995}.sheet{background:white;border:1px solid #dce4ed;border-radius:17px;padding:20px 25px 28px;position:relative;isolation:isolate;overflow:hidden}.over{font-size:12px;letter-spacing:1.2px;font-weight:bold}.muted,small{color:#63758a}small{font-size:13px}h2{font-size:19px;margin:0;letter-spacing:-.4px}.amber{color:#97540a}.blue{color:#225bbf}.green{color:#00775f}#edges{position:absolute;inset:0;z-index:-1;pointer-events:none}.level{display:flex;justify-content:center;gap:16px;margin-top:29px}.level:first-child{margin-top:12px}.plan{background:#fffbf2;border:1px dashed #dfa44e;border-radius:12px;width:100%;max-width:41%;padding:13px 16px;text-align:left;display:flex;flex-direction:column;align-items:stretch;justify-content:center}.plan:hover{border-color:#b27112;background:#fff3d7}.plan b{font-size:17px}.plan small{font-weight:400}.plan .over{display:flex;justify-content:space-between;gap:4px}.plan .over span:last-child{letter-spacing:0}.plan:only-child{max-width:560px}.open{padding:15px 17px;border:1px solid #b2ccef;background:#eff6ff;border-radius:12px;position:relative;min-width:0}.open b{font-size:18px;display:block;margin:5px 0}.open small{display:block}.open code{display:block;color:#3a60a1;font-size:12px;margin-top:8px}.open .over{letter-spacing:.3px}.now{width:60%;margin:37px 0 28px auto;background:#e8f1ff;border:1.5px solid #6398e6;box-shadow:0 5px 15px #2c5db812}.now b{font-size:20px}.log{position:relative}.row{display:grid;grid-template-columns:15% 53% 32%;align-items:center;min-height:62px;position:relative}.row .phase{font-size:14px;color:#59728a;font-weight:650;padding-right:13px}.node{position:absolute;left:15%;transform:translateX(-50%);width:17px;height:17px;background:#fff;border:3px solid #09846b;border-radius:100%}.node:after{content:"";display:block;width:5px;height:5px;background:#09846b;border-radius:100%;margin:3px}.merge{display:grid;grid-template-columns:48px 1fr 62px 73px;align-items:center;gap:6px;padding:14px 10px 14px 22px;margin-right:18px;border-bottom:1px solid #e8edf3;background:white;min-width:0;font-weight:600}.merge:hover{background:#f3faf8;border-radius:7px;text-decoration:none}.merge code,.hash,time{font:13px monospace;color:#62778d}.merge code{color:#00775f;font-size:15px;font-weight:bold}.row .open{margin:14px 0 14px 20px}.row.split{padding-top:12px}.row.split .phase{color:#142e4b}.root{font-size:13px;color:#617487}.root .node{border-color:#748899}.root .node:after{background:#748899}.section{margin:22px 0 4px}.tip{font-size:13px;color:#586f88}.chip{border-radius:5px;padding:3px 7px;background:#d9e8ff;font-size:12px}.done{background:#dbf6ec;color:#066a53}.chip:hover{color:#174983}.tiny{padding:4px 7px;font-size:12px}.actions{gap:7px}footer{padding:20px 0 40px;color:#576d83;font-size:13px}dialog{border:0;border-radius:18px;width:min(520px,94vw);padding:23px;color:#17304c}dialog::backdrop{background:#071e3790}label{display:block;margin:14px 0 5px;font-weight:600}input,textarea,select{width:100%;border:1px solid #becbd9;border-radius:7px;background:white;padding:9px}textarea{min-height:82px;resize:vertical}dialog .flex{margin-top:18px}dialog .flex:first-child{margin-top:0}dialog .actions{margin-top:16px}.bad{color:#b03232}.list{max-height:40vh;overflow:auto}.list button{display:block;width:100%;text-align:left;margin:5px 0}.deps{display:flex;gap:9px;flex-wrap:wrap}.deps label{font-size:13px;font-weight:500;margin:0}.deps input{width:auto}#change{color:#a65309;font-size:13px}.pad{margin-top:15px}.active{border-color:#bbd0e9;padding:8px 12px;color:#124f99}#up{position:fixed;right:16px;bottom:16px;font-size:20px;box-shadow:0 2px 10px #26466420}.click{color:#255aba}.arrow{font:700 18px monospace}
+@media(max-width:860px){.wrap{padding:0 14px}.sheet{padding:16px}.row{grid-template-columns:12% 56% 32%}.node{left:12%}.merge{grid-template-columns:40px 1fr;gap:3px;margin-right:8px}.merge time{font-size:11px}.now{width:75%}.stats{gap:25px}.stats b{font-size:26px}.plan{max-width:55%;padding:10px}.level{gap:9px}.row .open{margin-left:13px;padding:11px}.open b,.plan b{font-size:15px}.phase{line-height:1.3}}
+@media(max-width:620px){h1{font-size:24px}header p{font-size:14px}.meta{font-size:11px}.sheet{padding:13px}.toolbar{gap:11px}.actions button{font-size:13px;padding:7px 9px}.legend{font-size:13px;gap:12px}.level{flex-direction:column;gap:8px;align-items:flex-end}.plan,.plan:only-child{max-width:94%}.plan small{font-size:12px}.now{width:92%;margin-top:35px}.now b{font-size:17px}.row{display:flex;flex-direction:column;align-items:stretch;padding-left:22px}.row .phase{padding:8px 0 0 12px}.row .phase:empty{display:none}.node{left:7px;top:32px}.merge{padding:10px 5px 10px 12px;margin:0;font-size:14px}.row .open{margin:10px 0 13px 37px}.root{padding-top:21px}.root .phase{display:none}.section{padding-left:21px}.section .tip{font-size:11px}.stats{margin-top:9px}.stats span{font-size:12px}.open code{font-size:11px}header{padding:15px 0}.over{font-size:11px}.flex{gap:7px}}
+@media print{.actions,#up,#change,button.tiny{display:none}.sheet{border:none}body{print-color-adjust:exact}.wrap{padding:0}.row,.level{break-inside:avoid}}
+</style>
+<header id="top"><div class="wrap"><div class="flex"><div class="brand"><svg width="28" height="27" viewBox="0 0 28 27" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 22V5M6 19Q22 19 22 7"/><circle cx="6" cy="22" r="3" fill="#102940"/><circle cx="6" cy="5" r="3" fill="#102940"/><circle cx="22" cy="6" r="3" fill="#102940"/></svg><span id="brand"></span></div><div class="meta" id="date"></div></div><div class="flex"><div><h1>개발 로드맵</h1><p id="goal"></p></div><div id="stats" class="stats"></div></div></div></header>
+<div class="wrap"><div class="flex toolbar"><nav class="legend"><a href="#future" class="amber">┄ 예정</a><a href="#current" class="blue">⑂ 열린 브랜치</a><a href="#history" class="green">● 병합 완료</a><a href="#start">시작점 ↓</a></nav><div class="actions"><span id="change"></span><button onclick="manage()">로드맵 관리</button><button onclick="update()">계획 JSON ↓</button><button class="primary" onclick="save()">HTML 저장 ↓</button></div></div>
+<main class="sheet" id="sheet"><svg id="edges" aria-hidden="true"></svg>
+<div class="flex" id="future"><h2>예정 작업 <span class="amber arrow">↑</span></h2><span class="tip">가상 PR을 선택해 편집 · 점선은 선행 조건</span></div>
+<div id="plans"></div><div id="current"></div>
+<div id="history" class="log"></div></main>
+<footer class="flex"><span>아래에서 위로 읽습니다. 병합 이력은 main 기준이며 출시 여부와 별개입니다.</span><a href="#top" class="click">최신 단계로 ↑</a></footer></div>
+<dialog id="modal"></dialog>
+<script id="data" type="application/json">{
+  "base": {
+    "23": [
+      22,
+      "fe945c0"
+    ]
+  },
+  "date": "2026.12.21 00:08",
+  "goal": "시민이 고른 AI에 검증 가능한 공공정보를 연결한다. 국내 서비스 조건과 비용을 먼저 확인한다. PR 상태는 생성 당시 기준이며 최신 판정은 docs/progress.md에서 확인한다.",
+  "groups": [
+    [
+      27,
+      "공개 안내·원천"
+    ],
+    [
+      24,
+      "운영·기록"
+    ],
+    [
+      19,
+      "모바일"
+    ],
+    [
+      17,
+      "내장 AI"
+    ],
+    [
+      11,
+      "시민 검토"
+    ],
+    [
+      1,
+      "첫 실증"
+    ]
+  ],
+  "name": "시민의 AI",
+  "notes": {
+    "23": "iPhone 실험 초안. 별도 시험 빌드와 구분한다."
+  },
+  "plan": [
+    {
+      "deps": [],
+      "desc": "모델 없이 조회 결과를 재현한다.",
+      "id": "BASE",
+      "pr": 2,
+      "title": "합성 MCP"
+    },
+    {
+      "deps": [
+        "BASE"
+      ],
+      "desc": "추천과 승인·철회를 구분한다.",
+      "id": "REVIEW",
+      "pr": 15,
+      "title": "시민 검토 체험"
+    },
+    {
+      "deps": [
+        "BASE"
+      ],
+      "desc": "기존 초안의 범위와 후속 개발본의 차이를 검토한다.",
+      "id": "IOS",
+      "pr": 23,
+      "title": "iPhone 초안"
+    },
+    {
+      "deps": [
+        "REVIEW"
+      ],
+      "desc": "30개 조사 후보와 실제 연결 권한을 구분한다.",
+      "id": "SOURCE",
+      "pr": 29,
+      "title": "원천 목록"
+    },
+    {
+      "deps": [
+        "SOURCE"
+      ],
+      "desc": "공식 문서에서 외부 호출, 인증, 요금, 보관 조건과 미확인 항목을 구분한다.",
+      "id": "A",
+      "pr": 0,
+      "title": "P0 · 국내 서비스별 연결 조건"
+    },
+    {
+      "deps": [
+        "A"
+      ],
+      "desc": "무료·구독·유료·미확인과 API·외부 이동을 구분한다. 자동 호출은 차단한다.",
+      "id": "B",
+      "pr": 0,
+      "title": "P0 · 서비스 선택 카탈로그"
+    },
+    {
+      "deps": [
+        "B"
+      ],
+      "desc": "공개 상품과 모의 통신부터 확인한다. 키가 필요한 호출은 별도 승인 전 보류한다.",
+      "id": "C",
+      "pr": 0,
+      "title": "P1 · Be My Agent"
+    },
+    {
+      "deps": [
+        "B"
+      ],
+      "desc": "공개된 에이전트 호출 범위를 정리하고 허용된 서비스에서 합성 요청과 결과를 검증한다.",
+      "id": "D",
+      "pr": 0,
+      "title": "P1 · 업스테이지 Solar"
+    },
+    {
+      "deps": [
+        "B"
+      ],
+      "desc": "외부 앱이 호출할 수 있는 범위를 확인한다. 공식 연결이 없는 경우 외부 이동을 구분한다.",
+      "id": "E",
+      "pr": 0,
+      "title": "P1 · 네이버와 카카오"
+    },
+    {
+      "deps": [
+        "C",
+        "D",
+        "E"
+      ],
+      "desc": "후보 검토 후 실제 AI 서비스 두 곳에서 같은 근거와 부분 실패를 대조한다. MCP 상품 자체는 AI 수에 포함하지 않는다.",
+      "id": "F",
+      "pr": 0,
+      "title": "P2 · 두 서비스에 작업 분배"
+    },
+    {
+      "deps": [
+        "B",
+        "REVIEW"
+      ],
+      "desc": "모의 검토에서 독립 리뷰로 확장한다. 요금·권한 변경 시 보류 및 철회 이력을 남긴다.",
+      "id": "G",
+      "pr": 0,
+      "title": "P2 · 시민 검증과 변경 관리"
+    },
+    {
+      "deps": [
+        "IOS"
+      ],
+      "desc": "실기기에서 갱신과 기기 내 추론을 별도 검증한다. 실패하면 수동 조회를 유지한다.",
+      "id": "H",
+      "pr": 0,
+      "title": "P3 · 기기 내 모델 보조 경로"
+    }
+  ],
+  "prs": [
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/source-review-queue",
+      "headRefOid": "39cb49c19d12fb1c8bad094ae222b71d3af01ca2",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "bcf9761f4703847b5c0dcc841f5b44ec5d0e29fc"
+      },
+      "mergedAt": "2026-12-20T15:08:00Z",
+      "number": 29,
+      "state": "MERGED",
+      "title": "공공정보 조사 후보 30개와 AI·도구 선택 검토 기준",
+      "updatedAt": "2026-12-20T15:08:00Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/public-support-contact",
+      "headRefOid": "adaf24609c613eb1b0e77de32013b92c51196550",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "6f692f63faa2ec2e3d01731e06d0346d2a5fe62a"
+      },
+      "mergedAt": "2026-12-20T06:31:31Z",
+      "number": 28,
+      "state": "MERGED",
+      "title": "지원 및 개인정보 문의용 이메일과 보관 안내 추가",
+      "updatedAt": "2026-12-20T06:31:32Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/public-project-pages",
+      "headRefOid": "71d9ac2d94dd19f861e2b15351a65d748acda4f8",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "1647fdff731725a87bdc867d1acec63e7c7756a3"
+      },
+      "mergedAt": "2026-12-20T06:25:40Z",
+      "number": 27,
+      "state": "MERGED",
+      "title": "체험판을 유지하고 반응형 소개·지원·개인정보처리방침 공개",
+      "updatedAt": "2026-12-20T06:25:40Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/iphone-p0-5",
+      "headRefOid": "ef71c9c97da8b6929068e0e91a12b2f35059bf7d",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "8ab5b0570cc31c70f903133cfc915935945a44e6"
+      },
+      "mergedAt": "2026-12-20T06:17:46Z",
+      "number": 26,
+      "state": "MERGED",
+      "title": "빌드 5 내부 배정 및 P0 검증 상태 갱신",
+      "updatedAt": "2026-12-20T06:17:47Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "research/public-sources",
+      "headRefOid": "78c6e5a44e3cba8be00f457abbfa37dae48853e4",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "afe9512e588a9c1016a88cce0dd8bdd4c00a3b6a"
+      },
+      "mergedAt": "2026-12-20T06:14:40Z",
+      "number": 25,
+      "state": "MERGED",
+      "title": "중앙정부·지자체·공공기관 후보 10종과 목록 변경 검사",
+      "updatedAt": "2026-12-20T06:14:40Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/progress-checks",
+      "headRefOid": "35cefb34e1e4c6f6a142b2db593f452f2ff24776",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "8ab84e6c5f3da68a84320daccf7aa6d3a172d7a9"
+      },
+      "mergedAt": "2026-12-20T06:03:31Z",
+      "number": 24,
+      "state": "MERGED",
+      "title": "개발 지침과 진행 기록을 통합하고 기능 PR에서 누락 검사",
+      "updatedAt": "2026-12-20T06:03:31Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "verify/iphone-plan-mcp",
+      "headRefOid": "506ed9dc82b5d9e6a7e7ca95888f5b4d90fe3e41",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergedAt": null,
+      "number": 23,
+      "state": "OPEN",
+      "title": "[G3 실험] iPhone 앱 내부 MCP 조회와 브라우저 복귀 검증",
+      "updatedAt": "2026-12-19T14:07:43Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/ci-2-launch",
+      "headRefOid": "b633341fa13debb363bd644934a80024773dd9d4",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "fe945c0e4fb37031eac4fead732cc1ec3e6d5391"
+      },
+      "mergedAt": "2026-12-19T13:13:44Z",
+      "number": 22,
+      "state": "MERGED",
+      "title": "MVP 디자인 기준에 CI 2.0과 1.5초 앱 실행 인트로 반영",
+      "updatedAt": "2026-12-19T13:13:50Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/mobile-mcp-chat",
+      "headRefOid": "de016369c39e010258e07c3481238e14190499ba",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "f0bec25c41d2478e708da252f4610dd4f2f48389"
+      },
+      "mergedAt": "2026-12-18T10:22:13Z",
+      "number": 21,
+      "state": "MERGED",
+      "title": "보호된 모바일 대화 실험과 외부 모델의 읽기 전용 MCP 호출 경로",
+      "updatedAt": "2026-12-18T10:22:13Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/mobile-ai",
+      "headRefOid": "c963a2509c0298db906be5b02d790e15b4b6f13f",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "9d3630e012d62327714b2403d93724561db47986"
+      },
+      "mergedAt": "2026-12-18T07:52:16Z",
+      "number": 20,
+      "state": "MERGED",
+      "title": "모바일 프리뷰에서 실제 MiniLM으로 질문하고 합성 자료 근거 확인",
+      "updatedAt": "2026-12-18T07:52:16Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/mobile-wiki-preview",
+      "headRefOid": "8fa610219b5f24fae3abf9e4962102a8e40fb633",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "74c0fe39c2654b39df8baf0006cd018bb45a99ef"
+      },
+      "mergedAt": "2026-12-18T07:35:55Z",
+      "number": 19,
+      "state": "MERGED",
+      "title": "모바일·태블릿 합성 프리뷰와 시민 위키의 Git 변경 이력 연결",
+      "updatedAt": "2026-12-18T07:35:56Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "poc/local-ai-viewer",
+      "headRefOid": "d410d58304199eda6f0eb042498792199be7ac73",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "8da9fc5e3fb331524b7c6041daa4509ec81774c3"
+      },
+      "mergedAt": "2026-12-17T14:53:50Z",
+      "number": 18,
+      "state": "MERGED",
+      "title": "합성 사례를 로컬 화면에서 실제 조회하고 기기 내장 AI와 대조",
+      "updatedAt": "2026-12-17T14:54:34Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "poc/on-device-tool-comparison",
+      "headRefOid": "ebbc9cab8aa16df9a9aecd959435808df65647db",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "7d77de8e05a543690e383da18bf20e63cf587923"
+      },
+      "mergedAt": "2026-12-17T14:32:28Z",
+      "number": 17,
+      "state": "MERGED",
+      "title": "기기 내장 모델로 MCP 조회 요청과 상태 보존 검증",
+      "updatedAt": "2026-12-17T14:32:28Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "mvp/reading-priorities",
+      "headRefOid": "dbd56adf518010643b0c492c05954230b33c5a6b",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "d147b5145b805d07f9a9a6bd54d8b327fc3921db"
+      },
+      "mergedAt": "2026-12-17T12:52:59Z",
+      "number": 16,
+      "state": "MERGED",
+      "title": "MVP에서 결론과 다음 행동 우선 표시, 근거와 이력은 필요할 때 펼치기",
+      "updatedAt": "2026-12-17T12:53:15Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "poc/connector-directory-review",
+      "headRefOid": "8a57ecafe89637823e43e576b1169e251f8ff010",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "21ef75d3fd4215f006e6040fd801bdbc21b51cc1"
+      },
+      "mergedAt": "2026-12-17T12:47:22Z",
+      "number": 15,
+      "state": "MERGED",
+      "title": "합성 커넥터 검색·이력과 승인·보류·철회 체험 추가",
+      "updatedAt": "2026-12-17T12:47:39Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/mobile-v1-ci-start",
+      "headRefOid": "c3d60030957c09daec9b68e2146e7d30b2a69a2d",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "0d92c3fbdf98c5f3b92355151b7db68d289c6024"
+      },
+      "mergedAt": "2026-12-16T23:35:18Z",
+      "number": 14,
+      "state": "MERGED",
+      "title": "MVP 모바일 V1 디자인 기준과 ‘시작’ 로고 원본 등록",
+      "updatedAt": "2026-12-16T23:35:23Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "poc/offline-citizen-feedback",
+      "headRefOid": "f879bd99da54479a03f0ab50316c70593ac710da",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "153cf4b06d3ba4046c2f9397afed6e14e9b74590"
+      },
+      "mergedAt": "2026-12-16T22:57:47Z",
+      "number": 13,
+      "state": "MERGED",
+      "title": "합성 사례에서 권한을 확인하고 공개 전에 의견을 작성하는 체험 추가",
+      "updatedAt": "2026-12-16T22:59:18Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "poc/community-connector-review",
+      "headRefOid": "3086b31a5a1cdf293bdbe4c5ccb16b10efc69ee3",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "b5efa82a033ca0fc509f4a8ac07a8e47ccc34596"
+      },
+      "mergedAt": "2026-12-16T14:58:18Z",
+      "number": 12,
+      "state": "MERGED",
+      "title": "시민 추천과 승인 분리 실험 및 합성 커넥터 권한 불일치 차단",
+      "updatedAt": "2026-12-16T14:58:19Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/civic-manifesto-v1",
+      "headRefOid": "11bf0c8825acd75ea45f483d9197b84a6ee482af",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "68d4288485cc84523c646169750a8b3a30ef3ec7"
+      },
+      "mergedAt": "2026-12-16T14:28:50Z",
+      "number": 11,
+      "state": "MERGED",
+      "title": "시민의 AI 선언문 1.0 채택과 공동 검증 기준 정리",
+      "updatedAt": "2026-12-16T14:28:50Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/offline-evidence-demo",
+      "headRefOid": "f04d396d764e8c2ae502bfeb14dd31e02c8a1037",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "d3c4c22dec4b3ae35c6eb4891eba4a6b2bcc8287"
+      },
+      "mergedAt": "2026-12-16T13:44:28Z",
+      "number": 10,
+      "state": "MERGED",
+      "title": "참여자를 위한 1분 데모와 모의 AI 근거 비교 체험",
+      "updatedAt": "2026-12-16T13:44:43Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "chore/verify-project-boundaries",
+      "headRefOid": "7c535d3a5a03004eddc3ef01dde41adb51a20440",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "0c8d0cd874270e97494f194c44c53268d6f7c80f"
+      },
+      "mergedAt": "2026-12-16T13:22:36Z",
+      "number": 9,
+      "state": "MERGED",
+      "title": "제품 방향과 단계별 검증 기준 정리 및 합성 검사 자동화",
+      "updatedAt": "2026-12-16T13:22:54Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/course-source-and-citizen-review",
+      "headRefOid": "96b09efa650486e814103d117f3dda300a8c73dc",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "6847ce8ca68d84963e750c8a86b5078a46046d2d"
+      },
+      "mergedAt": "2026-12-16T07:53:32Z",
+      "number": 8,
+      "state": "MERGED",
+      "title": "전국 강좌의 자료 범위를 기록하고 검색 결과를 시민 눈높이로 구분",
+      "updatedAt": "2026-12-16T07:53:55Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/accessible-course-search",
+      "headRefOid": "6a0879fed7f6cf4e741be61c5dc967462741d262",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "2759683b12db522032fbd936b59593b41fbd5f30"
+      },
+      "mergedAt": "2026-12-16T07:39:33Z",
+      "number": 6,
+      "state": "MERGED",
+      "title": "무료 강좌 합성 검색과 후보 선택을 추가하고 원천 접근성 비교",
+      "updatedAt": "2026-12-16T07:40:36Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/synthetic-busan-reader",
+      "headRefOid": "9ea6fc20719e0d1b431f8624978d2998d05456ca",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "a62cdd72eb3c2def04b862e33498cc3e2fc3710a"
+      },
+      "mergedAt": "2026-12-16T04:07:20Z",
+      "number": 2,
+      "state": "MERGED",
+      "title": "부산 청년지원사업 합성 조회 커넥터와 로컬 실행기 구현",
+      "updatedAt": "2026-12-16T04:07:52Z"
+    }
+  ],
+  "repo": "redsunjin/civic-ai-hub",
+  "titles": {
+    "10": "1분 체험과 모의 AI 비교",
+    "11": "선언문과 시민 공동 검증 원칙",
+    "12": "추천과 승인을 분리한 모의 검사",
+    "13": "권한 확인과 의견 초안",
+    "14": "모바일 디자인과 로고",
+    "15": "검색·승인·철회 체험",
+    "16": "결론과 근거의 단계별 표시",
+    "17": "내장 AI의 MCP 요청 검증",
+    "18": "로컬 조회 결과 대조",
+    "19": "모바일 체험과 Git 이력",
+    "2": "읽기 전용 MCP와 로컬 실행기",
+    "20": "MiniLM 합성 자료 검색",
+    "21": "보호된 모바일 대화 실험",
+    "22": "CI 2.0 인트로 기준",
+    "23": "iPhone MCP와 로그인 복귀 실험",
+    "24": "진행 기록 누락 검사",
+    "25": "공공 원천 10종 조사",
+    "26": "빌드 5 배정 기록",
+    "27": "공개 소개와 지원 페이지",
+    "28": "문의·개인정보 처리 안내",
+    "29": "공공 원천 후보 30개와 선택 기준",
+    "6": "합성 강좌 검색과 상세 선택",
+    "8": "전국 강좌의 범위와 한계",
+    "9": "제품 방향과 자동 검사"
+  }
+}</script>
+<script>
+const $=id=>document.getElementById(id),M=JSON.parse($('data').textContent),modal=$('modal'),repo='https://github.com/'+M.repo,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),find=n=>M.prs.find(p=>p.number===n),short=s=>(s||'').slice(0,7),when=s=>new Date(Date.parse(s)+32400000).toISOString().slice(0,10).replaceAll('-','.'),status=p=>p.state==='MERGED'?'병합 완료':p.state==='CLOSED'?'미병합 종료':p.isDraft?'초안':'검토 중',group=n=>M.groups.find(([start])=>n>=start)?.[1]||'기타';
+let dirty=false,connections=[];
+function changed(){dirty=true;$('change').textContent='저장 전';render()}
+function linked(p){return M.plan.filter(a=>a.pr===p.number).map(a=>'<button class="tiny chip '+(p.mergedAt?'done':'')+'" onclick="edit(\''+a.id+'\')">'+a.id+' · '+esc(a.title)+'</button>').join(' ')}
+function branch(p,now=false){
+let n=p.number,b=M.base[n],hash=b?.[1],x=linked(p);
+return '<article class="open '+(now?'now':'')+'" id="b'+n+'"><a target="_blank" rel="noopener" href="'+repo+'/pull/'+n+'"><div class="flex blue over"><span>'+(now?'현재 작업　':'')+'#'+n+'　'+status(p)+'</span><span>↗</span></div><b>'+esc(M.titles[n]||p.title)+'</b></a><small>'+esc(p.headRefName)+'</small><code>'+(hash?esc(hash)+' → ':'분기점 미확인 · ')+esc(short(p.headRefOid))+'</code>'+(M.notes?.[n]?'<p class="tip pad">'+esc(M.notes[n])+'</p>':'')+x+'</article>'
+}
+function levels(plan){
+let done=new Map(),vis=new Set();
+function calc(a){if(vis.has(a.id))throw Error('작업 간 순환 연결을 해제하세요.');if(done.has(a.id))return done.get(a.id);vis.add(a.id);let d=Math.max(0,...a.deps.map(i=>{let b=plan.find(v=>v.id===i);if(!b)throw Error('선행 작업이 없습니다.');return calc(b)+1}));vis.delete(a.id);done.set(a.id,d);return d}
+plan.forEach(calc);return done}
+function render(){
+connections=[];let merged=M.prs.filter(p=>p.state==='MERGED'&&p.baseRefName==='main').sort((a,b)=>Date.parse(b.mergedAt)-Date.parse(a.mergedAt)||b.number-a.number),opened=M.prs.filter(p=>p.state==='OPEN').sort((a,b)=>b.number-a.number),future=M.plan.filter(a=>!a.pr),depth=levels(M.plan);
+$('brand').textContent=M.name;document.title=M.name+' · 개발 로드맵';$('goal').textContent=M.goal;$('date').textContent='최근 PR 변경 · '+M.date+' KST';$('stats').innerHTML=[[merged.length,'병합 완료'],[opened.length,'열린 PR'],[future.length,'가상 PR']].map(([n,k])=>'<div><b>'+String(n).padStart(2,'0')+'</b><span>'+k+'</span></div>').join('');
+$('plans').innerHTML=[...new Set(future.map(a=>depth.get(a.id)))].sort((a,b)=>b-a).map(d=>'<div class="level">'+future.filter(a=>depth.get(a.id)===d).map(a=>'<button class="plan" id="p'+a.id+'" onclick="edit(\''+a.id+'\')"><span class="over amber"><span>가상 PR '+a.id+'</span><span>'+(a.deps.length?'선행 '+a.deps.join(' · '):'우선 작업')+'</span></span><b>'+esc(a.title)+'</b><small>'+esc(a.desc)+'</small></button>').join('')+'</div>').join('');
+$('future').hidden=!future.length;let first=merged[0]?.number,by={},current=[];
+for(let p of opened){let base=M.base[p.number]?.[0];if(base===first||base==null||base!==0&&!merged.some(a=>a.number===base))current.push(p);else (by[base]??=[]).push(p)}
+$('current').innerHTML=current.map(p=>branch(p,true)).join('')+'<div class="flex section"><h2 class="green">main ↑</h2><span class="tip">병합 완료　·　병합일 / 커밋　·　PR 열기 ↗</span></div>';
+let before='',prev='';
+$('history').innerHTML=[...merged,{number:0}].map(p=>{let n=p.number,g=n?group(n):'',split=g!==before;before=g;
+if(prev)connections.push(['m'+n,prev,'main']);prev='m'+n;
+return '<div class="row '+(split?'split ':'')+(!n?'root':'')+'" '+(!n?'id="start"':'')+'><span class="phase">'+(split?g:'')+'</span><span class="node" id="m'+n+'"></span><div>'+(n?'<a class="merge" href="'+repo+'/pull/'+n+'" title="'+esc(p.title)+' · '+when(p.mergedAt)+'" target="_blank" rel="noopener"><code>#'+n+'</code><span>'+esc(M.titles[n]||p.title)+'</span><time>'+when(p.mergedAt).slice(5)+'</time><span class="hash">'+esc(short(p.mergeCommit.oid))+'</span></a>'+linked(p):'<span style="padding-left:20px">기록 시작 · main</span>')+'</div><div>'+(by[n]||[]).map(p=>branch(p)).join('')+'</div></div>'}).join('');
+for(let p of opened){let base=M.base[p.number]?.[0];if(base!=null&&$('m'+base))connections.push(['m'+base,'b'+p.number,'branch'])}
+let defaultFrom=M.anchor && $('b'+M.anchor)?'b'+M.anchor:'m'+(first||0);
+for(let a of future){let from=a.deps.map(i=>{let k=M.plan.find(x=>x.id===i);return k.pr?(find(k.pr)?.mergedAt?'m':'b')+k.pr:'p'+i}).filter(i=>$(i));if(!from.length)from=[defaultFrom];for(let id of from)connections.push([id,'p'+a.id,'plan'])}
+requestAnimationFrame(draw)
+}
+function draw(){
+let r=$('sheet').getBoundingClientRect(),svg=$('edges'),mobile=innerWidth<=620;
+svg.setAttribute('width',r.width);svg.setAttribute('height',r.height);
+function pos(id){let b=$(id).getBoundingClientRect();return {x:b.left-r.left+b.width/2-1,y:b.top-r.top+b.height/2-1,l:b.left-r.left-1,t:b.top-r.top-1,b:b.bottom-r.top-1}}
+svg.innerHTML=connections.map(([s,e,k])=>{let a=pos(s),b=pos(e),d='',c='#078368';
+if(k==='main')d='M'+a.x+' '+a.y+'V'+b.y;
+if(k==='branch'){c='#4178cd';let y=b.t+24;if($(e).classList.contains('now')&&mobile)d='M'+a.x+' '+a.y+'V'+(b.b+13)+'H'+b.x+'V'+b.b;else if($(e).classList.contains('now'))d='M'+a.x+' '+a.y+'V'+(b.b+11)+'Q'+a.x+' '+b.b+' '+(a.x+11)+' '+b.b+'H'+b.l+'V'+y;else if(mobile)d='M'+a.x+' '+a.y+'V'+(y-12)+'Q'+a.x+' '+y+' '+(a.x+12)+' '+y+'H'+b.l;else d='M'+a.x+' '+a.y+'V'+(a.t-22)+'H'+(b.l-15)+'V'+b.y+'H'+b.l}
+if(k==='plan'){c='#c78b36';let mid=b.b+14;if(s[0]==='m'||a.t-b.b>100)d='M'+a.x+' '+a.y+'H9V'+b.y+'H'+b.l;else if(mobile&&a.t-b.b<80&&a.t-b.b>20)d='M'+a.x+' '+a.t+'V'+b.b;else if(mobile||a.t-b.b>100)d='M'+a.x+' '+a.t+'V'+(a.t-8)+'H19V'+b.y+'H'+b.l;else d='M'+a.x+' '+a.t+'V'+mid+'H'+b.x+'V'+b.b}
+return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(k==='main'?3:2)+'" stroke-linejoin="round" '+(k==='plan'?'stroke-dasharray="5 5"':'')+'/>'}).join('')}
+function show(html){modal.innerHTML=html;if(!modal.open)modal.showModal()}
+function heading(s){return '<div class="flex"><h2>'+s+'</h2><button onclick="modal.close()">닫기</button></div>'}
+function manage(){show(heading('로드맵 관리')+'<label>제품 목표</label><textarea id="goalText" maxlength="200">'+esc(M.goal)+'</textarea><button class="tiny" onclick="M.goal=$(\'goalText\').value.trim()||M.goal;changed();modal.close()">목표 반영</button><div class="flex"><b>로드맵 단계</b><button onclick="edit()">＋ 작업 추가</button></div><div class="list">'+M.plan.map(a=>'<button onclick="edit(\''+a.id+'\')">'+a.id+' · '+esc(a.title)+' <small>'+(a.pr?'#'+a.pr+' '+status(find(a.pr)):'가상 PR')+'</small></button>').join('')+'</div><p class="tip pad">실제 PR을 연결하면 해당 가지나 병합 이력에 단계가 표시됩니다. 변경 후 계획 JSON을 내려받아 저장소의 docs/roadmap/plan.json에 반영하세요. HTML 저장은 개인용 사본입니다.</p>')}
+function edit(id){
+let old=M.plan.find(a=>a.id===id),i=0;while(M.plan.some(a=>a.id===String.fromCharCode(65+i))&&i<26)i++;
+let key=id||(i<26?String.fromCharCode(65+i):'T'+Date.now()),a=old||{id:key,title:'',desc:'',deps:[],pr:0};
+show(heading('로드맵 단계 '+key)+'<label>작업명</label><input id="title" maxlength="90" value="'+esc(a.title)+'"><label>완료 조건</label><textarea id="desc" maxlength="350">'+esc(a.desc)+'</textarea><label>먼저 끝나야 하는 작업</label><div class="deps">'+M.plan.filter(k=>k.id!==key).map(k=>'<label><input type="checkbox" value="'+k.id+'" '+(a.deps.includes(k.id)?'checked':'')+'> '+k.id+' '+esc(k.title)+'</label>').join('')+'</div><label>실제 PR 연결</label><select id="pr"><option value="0">미등록 · 가상 PR</option>'+M.prs.filter(p=>p.state!=='CLOSED'||p.number===a.pr).map(p=>'<option value="'+p.number+'" '+(a.pr===p.number?'selected':'')+'>#'+p.number+' '+esc(M.titles[p.number]||p.title)+'</option>').join('')+'</select><p id="err" class="bad"></p><div class="flex"><button id="delete" class="bad" '+(!old?'hidden':'')+'>단계 삭제</button><button id="apply" class="primary">변경 반영</button></div><small>GitHub에는 영향을 주지 않습니다. 저장소에 반영하려면 계획 JSON을 저장하세요.</small>');
+$('apply').onclick=()=>{let item={id:key,title:$('title').value.trim(),desc:$('desc').value.trim(),deps:[...modal.querySelectorAll('input:checked')].map(x=>x.value),pr:+$('pr').value};if(!item.title)return $('err').textContent='작업명을 입력하세요.';let plan=old?M.plan.map(k=>k.id===key?item:k):[...M.plan,item];try{levels(plan)}catch(e){return $('err').textContent=e.message}M.plan=plan;changed();modal.close()};
+$('delete').onclick=()=>{if(M.plan.some(k=>k.deps.includes(key)))return $('err').textContent='다른 단계에서 이 작업의 선행 연결을 먼저 해제하세요.';if(confirm('이 로드맵 단계를 삭제할까요?')){M.plan=M.plan.filter(k=>k.id!==key);changed();modal.close()}}}
+function update(){
+const {prs,date,base,...plan}=M;
+const a=document.createElement('a');
+a.download='plan.json';
+a.href=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)+'\n'],{type:'application/json'}));
+a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+$('change').textContent='docs/roadmap/plan.json에 반영하세요';
+}
+function save(){
+let doc=document.documentElement.cloneNode(true);for(let id of ['edges','plans','history','current','modal','stats','change','goal','date'])doc.querySelector('#'+id).textContent='';doc.querySelector('#modal').removeAttribute('open');doc.querySelector('#data').textContent=JSON.stringify(M).replaceAll('<','\\u003c');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='PR-Roadmap.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dirty=false;$('change').textContent='저장 파일 생성됨'}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+render();new ResizeObserver(draw).observe($('sheet'));window.addEventListener('resize',draw);document.fonts.ready.then(draw)
+</script></html>

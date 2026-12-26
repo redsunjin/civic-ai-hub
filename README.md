@@ -1,5 +1,7 @@
 # 시민의 AI · Civic AI Hub
 
+[서비스 우선 로드맵](docs/progress.md#작업-순서와-다음-판정) · P0에서 연결 조건과 비용을 확인하고 P1에서 서비스별 연동을 검토한다. 기기 시험은 P3에 둔다.
+
 **AI는 내가 고르고, 도구는 우리가 검증한다.**
 
 [프로젝트 소개](https://redsunjin.github.io/civic-ai-hub/about/) · [웹 체험판](https://redsunjin.github.io/civic-ai-hub/) · [지원](https://redsunjin.github.io/civic-ai-hub/support/) · [개인정보처리방침](https://redsunjin.github.io/civic-ai-hub/privacy/)
