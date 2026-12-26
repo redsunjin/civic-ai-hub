@@ -34,3 +34,7 @@ uv run --offline --no-sync python -B -m unittest discover -s tests -p test_chat.
 ## 전환 검사
 
 Playwright와 Chromium이 설치된 환경에서 저장소 루트의 Python 가상 환경을 활성화하고 `node tests/chat-switch.cjs`를 실행합니다. 필요하면 CIVIC_PYTHON과 CIVIC_CHROME에 실행 파일을 지정합니다. 390px와 820px에서 브라우저 모델과 게이트웨이를 대체하고 실제 로컬 MCP를 실행합니다. 외부 연동, 실제 기기 호환, Be My Agent 세션은 별도 검증이 필요합니다.
+
+### 새 주제와 후속 질문 구분
+
+진로 조회 뒤 “집을 구하는 법을 배우고 싶어”는 주거로 바꾼다. 이어서 “그 자료의 접수 상태는?”은 주거 근거를 다시 확인한다. 주제가 불분명하면 직접 조회에서는 주제를 다시 묻고, AI 경로에서는 허용 목록 내 도구 선택을 검증한다.
