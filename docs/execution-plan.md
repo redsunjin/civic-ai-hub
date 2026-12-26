@@ -1,5 +1,7 @@
 # 시민의 AI: 1주 공개 프리뷰 실행계획
 
+[서비스 우선 로드맵](progress.md#작업-순서와-다음-판정) · P0에서 연결 조건과 비용을 확인하고 P1에서 서비스별 연동을 검토한다. 기기 시험은 P3에 둔다.
+
 초기 계획 2026-12-16 · [개발 현황과 우선순위](progress.md)
 [제품 방향과 코드 구조](project-direction.md) · [서비스 설계](service-design.md) · [로컬 검증 방법](local-preview.md)
 
