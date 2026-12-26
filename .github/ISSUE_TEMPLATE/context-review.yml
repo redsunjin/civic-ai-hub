@@ -13,7 +13,10 @@ body:
       label: 어떤 참여인가요?
       options:
         - 공통 지침 제안·수정
-        - MCP 또는 스킬 제안
+        - MCP 제안·수정
+        - 스킬 제안·수정
+        - 개별 항목 추천
+        - 조합 제안·수정
         - 조합 추천
         - 검증 결과와 반례
         - 보류·철회·재검토 요청
@@ -24,7 +27,7 @@ body:
     attributes:
       label: 어떤 지침이나 도구인가요?
       description: 이름과 버전을 적어 주세요. 처음 제안하면 새 제안이라고 적으세요.
-      placeholder: youth-learning 0.1.0 / busan-youth-synthetic 0.2.0.dev0
+      placeholder: youth-learning 0.1.0
     validations:
       required: true
   - type: textarea

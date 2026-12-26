@@ -14,6 +14,10 @@ echo '취업과 무료 교육을 찾아줘' | .venv/bin/python -B -m civic.agent
 .venv/bin/python -B -m civic.run --search '무료 교육' --pick 2
 ```
 
+## 공유와 사용의 경계
+
+[개별 항목](shared-context.md)을 검토한 후 [조합](../combinations/busan-learning.json)을 별도로 살펴본다. 세 버전, 각 검토 대상 식별값과 실행기 코드를 기준으로 조합의 검토 범위를 나눈다. JSON 출력에서 각 단계의 combination에 포함된 revision과 members를 확인할 수 있다. 등록 내용은 설명 자료이며 실행 코드로 해석하지 않는다. 이 조합은 Community 상태로 로컬 합성 시험만 가능하다. 독립 승인이나 사용자의 외부 전송 동의를 대신하지 않는다.
+
 ## 실행 경계
 
 1. `plan`은 지원하는 표현을 정해진 검색어로 바꾼다. 취업, 일자리, 무료 교육, 무료 강좌, 진로, 주거, 창업, 상담 등을 ‘과’, ‘와’, ‘및’, 쉼표로 연결한다. 중복 검색은 합치고 최대 세 개까지 처리한다. 미지원 문구가 섞이면 전체 요청을 보류한다.

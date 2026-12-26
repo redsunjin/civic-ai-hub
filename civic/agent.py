@@ -3,6 +3,7 @@ import asyncio
 from dataclasses import dataclass
 from datetime import datetime
 from hashlib import sha256
+from pathlib import Path
 import json
 import logging
 import re
@@ -11,22 +12,37 @@ import sys
 from .contract import INPUT_CHECK, OUTPUT_CHECK, OK, ROOT, TOOL, catalog, read_fixture, result
 from .run import APPLICATION, STATUS, query
 from .server import lookup
+from .community import revision
 
-# Pins the example for offline testing, never grants a verification badge.
-CONTEXT = ROOT / "contexts/youth-learning.json"
-PIN = "6397734d00d0c6d36d1764cc3009dcb3aa199f52daa40bf28a93b7ed5e64cd66"
+# One pinned local example. Public proposals have no execution authority.
+BUNDLE = ROOT / "combinations/busan-learning.json"
+PIN = "592529b7c129fd1e807516272c4ca29f10a1d4f26e9380d11f577e98a6423e1e"
 
 
 def shared_context(meta):
-    raw = CONTEXT.read_bytes()
+    raw = BUNDLE.read_bytes()
     if sha256(raw).hexdigest() != PIN:
-        raise ValueError("context_changed")
-    item = json.loads(raw)
-    if (item["withdrawn"] or item["scope"] != "local-synthetic-only" or
-            item["tool"] != {"id": meta["id"], "version": meta["version"],
-                             "name": TOOL, "permissions": meta["permissions"]}):
-        raise ValueError("context_scope")
-    return item
+        raise ValueError("combination_changed")
+    bundle = json.loads(raw)
+    if bundle["withdrawn"] or bundle["scope"] != "local-synthetic-only":
+        raise ValueError("combination_scope")
+    selected = {}
+    for ref in bundle["members"]:
+        path = ROOT / "community" / ref["kind"] / (ref["id"] + ".json")
+        if path.is_symlink() or path.parent.is_symlink():
+            raise ValueError("unexpected link")
+        item = json.loads(path.read_bytes())
+        if (item["withdrawn"] or revision(item) != ref["revision"]
+                or any(item[k] != ref[k] for k in ("kind", "id", "version"))):
+            raise ValueError("member_changed")
+        selected[ref["kind"]] = item
+    tool = selected["mcp"]
+    if any(meta[k] != tool[k] for k in ("id", "version", "permissions")):
+        raise ValueError("tool_changed")
+    fingerprint = sha256(raw + Path(__file__).read_bytes()
+                         + (ROOT / "civic/community.py").read_bytes()).hexdigest()
+    return bundle | {"rules": selected["context"]["rules"], "skill": selected["skill"]["id"],
+                     "revision": fingerprint}
 
 
 # Full-match grammar: unsupported clauses never become tool arguments.
@@ -108,7 +124,7 @@ async def execute(steps, *, read=query):
             blocked, _ = read_fixture(meta)
             if not blocked:
                 context = shared_context(meta)
-                entry["context"] = {k: context[k] for k in ("id", "version", "status", "rules", "tool")}
+                entry["combination"] = context
         except (OSError, KeyError, TypeError, ValueError):
             blocked = "source_error"
         if blocked:
@@ -122,6 +138,13 @@ async def execute(steps, *, read=query):
                 data = result("connector_terminated")
             except (ValueError, TypeError, KeyError):
                 data = result("protocol_error")
+        if (data["request_status"] == "choose" and step.search == "무료 교육"
+                and entry["combination"]["skill"] == "compare-courses"):
+            entry["comparison"] = [
+                {"policy_id": item["policy_id"], "status": item["application_status"],
+                 "fee_won": 0, "materials_fee_won": None}
+                for item in sorted(data["candidates"], key=lambda row: row["policy_id"])
+            ]
         entry.update(status=data["request_status"], evidence=data)
         stopped = entry["status"] in STOP
     states = {s["status"] for s in trace}
@@ -141,9 +164,9 @@ def describe(report):
     if not report["steps"]:
         yield "조회하지 않았습니다. 예시 — 취업과 무료 교육을 찾아줘"
         return
-    context = report["steps"][0].get("context")
+    context = report["steps"][0].get("combination")
     if context:
-        yield f'공동 지침 {context["id"]} {context["version"]} · Community · 읽기 전용'
+        yield f'공유 조합 {context["id"]} {context["version"]} · Community · 읽기 전용'
         yield from context["rules"]
     for step in report["steps"]:
         data = step["evidence"]
@@ -154,6 +177,8 @@ def describe(report):
         yield label + " · " + STATUS[step["status"]]
         for index, item in enumerate(data["items"] + data["candidates"], 1):
             yield f'  {index}. {item["title"]} · {APPLICATION[item["application_status"]]}'
+        if step.get("comparison"):
+            yield "  수강료 0원 · 재료비 확인 필요"
         if data["candidates"]:
             yield f'  상세 조회 — python -m civic.run --search "{label}" --pick 번호'
         yield f'  기준 {data["data_as_of"] or "미확인"} · 조회 {data["retrieved_at"]}'

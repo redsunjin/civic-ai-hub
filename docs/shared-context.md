@@ -2,18 +2,31 @@
 
 “무료 교육이면 준비물도 무료인가요?”라는 질문에서 출발합니다. 시민은 **수강료와 재료비를 나눠 설명하자**고 제안할 수 있습니다. 개발자는 어떤 도구가 그 구분을 지원하는지 확인하고, 다른 시민은 자료가 빠졌을 때도 답이 안전한지 검토합니다.
 
-[지침·도구 제안, 수정, 추천, 이의 제기](https://github.com/redsunjin/civic-ai-hub/issues/new?template=context-review.yml) · [공개 검토 목록](https://github.com/redsunjin/civic-ai-hub/issues?q=is%3Aissue+%22공동+검토%22+in%3Atitle) · [지침 변경 이력](https://github.com/redsunjin/civic-ai-hub/commits/main/contexts/youth-learning.json)
+[지침·도구 제안, 수정, 추천, 이의 제기](https://github.com/redsunjin/civic-ai-hub/issues/new?template=context-review.yml) · [공개 검토 목록](https://github.com/redsunjin/civic-ai-hub/issues?q=is%3Aissue+%22공동+검토%22+in%3Atitle) · [지침 변경 이력](https://github.com/redsunjin/civic-ai-hub/commits/main/community/context/youth-learning.json)
 
 ## 첫 검토 대상
 
 | 무엇을 공유하나요? | 이번 예시 |
 | --- | --- |
-| [공통 맥락](../contexts/youth-learning.json) | youth-learning 0.1.0 · 비용 구분, 원문 누락 표시, 후보 직접 선택 |
-| [연결할 MCP](../catalog.json) | busan-youth-synthetic 0.2.0.dev0 · 합성 예시만 읽음 · 외부 전송과 결제 없음 |
+| [공통 맥락](../community/context/youth-learning.json) | youth-learning 0.1.0 · 비용 구분, 원문 누락 표시, 후보 직접 선택 |
+| [MCP](../community/mcp/busan-youth-synthetic.json) | busan-youth-synthetic 0.2.0.dev0 · 합성 예시만 읽음 · 외부 전송과 결제 없음 |
+| [스킬](../community/skill/compare-courses.json) | compare-courses 0.1.0 · 두 강좌의 상태와 비용을 나란히 설명하는 절차 |
 | 시민이 시험할 반례 | 수강료 0원, 재료비 미상일 때 전체 비용을 0원으로 단정하면 실패 |
-| 현재 결정 | Community · 독립 검토 전 · [로컬 합성 실험](agent-runtime.md)만 가능 |
+| 현재 결정 | Community · 독립 검토 전 · 로컬 합성 실험만 가능 |
 
 공통 맥락은 공개할 수 있는 판단 기준과 출처입니다. 개인 사정, 대화, 계정, 키는 공유하지 않습니다. 공개 제출에는 GitHub 로그인이 필요합니다. [다섯 사례](citizen-review.md)는 로그인 없이 읽을 수 있습니다.
+
+## 하나만 제안해도 됩니다
+
+맥락은 판단 기준, MCP는 자료를 읽는 도구, 스킬은 작업 순서입니다. 각각 따로 수정·추천·검토합니다. 제안 양식에서 한 종류를 고르고 가상 질문과 기대 결과를 적어 주세요. 검토자는 [등록 목록](../community)에서 해당 종류의 JSON 파일 하나를 PR로 추가하거나 수정합니다. 새 버전은 기존 파일을 갱신하고 Git 이력으로 이전 판을 보존합니다.
+
+개발 환경에서 `.venv/bin/python -B -m civic.community`로 각 항목의 검토 대상 식별값을 확인합니다. 내용이 바뀌면 같은 버전 표기라도 재검토합니다. 개별 승인으로 조합을 승인할 수 없습니다. 공유한 텍스트는 실행 명령이 아닙니다.
+
+## 함께 써 보고 싶은 조합이 있나요?
+
+[부산 청년 교육 조합 0.1.0](../combinations/busan-learning.json)은 위 세 항목의 버전과 검토 대상 식별값을 고정한 예시입니다. [로컬 실행](agent-runtime.md)에서 확인할 수 있습니다. 구성 하나라도 바뀌거나 철회되면 실행을 중단합니다. 조합 자체도 별도 검토합니다. 개인이 임의 코드를 설치하거나 실행하는 기능은 제공하지 않습니다.
+
+제안 양식에서 조합 제안·수정을 선택하고 각 항목의 이름과 버전, 같이 쓸 때 생기는 위험이나 기대 결과를 적습니다. 이미 등록된 개별 항목은 다시 만들 필요가 없습니다.
 
 ## 누가 승인하나요?
 

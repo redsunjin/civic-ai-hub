@@ -10,11 +10,8 @@
     "개별 공고가 없으면 목록 링크를 원문으로 표시하지 않는다.",
     "여러 후보는 시민이 직접 선택한다."
   ],
-  "tool": {
-    "id": "busan-youth-synthetic",
-    "version": "0.2.0.dev0",
-    "name": "lookup_youth_program",
-    "permissions": ["read:bundled-synthetic-fixture"]
-  },
-  "review": null
+  "kind": "context",
+  "permissions": [],
+  "example": "수강료가 0원이면 재료비도 무료인가요?",
+  "expected": "재료비는 별도 확인"
 }

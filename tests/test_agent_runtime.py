@@ -14,34 +14,53 @@ class Runtime(unittest.IsolatedAsyncioTestCase):
         report = await execute(steps)
         self.assertEqual(report["state"], "choose")
         one, two = report["steps"]
+        self.assertEqual([x["status"] for x in two["comparison"]], ["unknown", "reported_closed"])
+        self.assertTrue(all(x["materials_fee_won"] is None for x in two["comparison"]))
         self.assertEqual(one["evidence"]["items"][0]["policy_id"], IDS[3])
         self.assertEqual([r["policy_id"] for r in two["evidence"]["candidates"]], IDS[:2])
         self.assertIn("official_original_url", one["evidence"]["missing_fields"])
         for step in report["steps"]:
             self.assertEqual(step["tool"], TOOL)
-            self.assertEqual(step["context"]["status"], "Community")
-            self.assertEqual(step["context"]["tool"]["name"], TOOL)
+            self.assertEqual(step["combination"]["status"], "Community")
+            self.assertEqual({x["kind"] for x in step["combination"]["members"]}, {"mcp", "skill", "context"})
             self.assertEqual(step["evidence"]["source_url"], SOURCE)
             self.assertTrue(step["evidence"]["retrieved_at"])
             self.assertTrue(step["evidence"]["data_as_of"])
         self.assertNotIn(question, repr(report))
         self.assertIn("종료", " ".join(describe(report)))
 
-    async def test_changed_context_blocks_reads_and_invalidates_mock_review(self):
-        from experiments.registry import snapshot
-        from civic.agent import CONTEXT
+    async def test_changed_or_withdrawn_member_blocks_combination(self):
+        import json
+        from civic.agent import BUNDLE
+        from civic.contract import ROOT
         from pathlib import Path
-        before = snapshot()
         original = Path.read_bytes
-        def changed(path):
-            data = original(path)
-            return data + b" " if path == CONTEXT else data
-        read = AsyncMock()
-        with patch.object(Path, "read_bytes", changed):
-            self.assertNotEqual(before, snapshot())
-            report = await execute(plan("취업과 무료 교육"), read=read)
-        read.assert_not_awaited()
-        self.assertEqual(report["state"], "failed")
+        members = json.loads(BUNDLE.read_text())["members"]
+        paths = [ROOT / "community" / m["kind"] / (m["id"] + ".json") for m in members]
+        for target in [BUNDLE, *paths]:
+            for patch_data in ({"withdrawn": True}, {"version": "9.9.9"}):
+                def changed(path):
+                    data = original(path)
+                    if path == target:
+                        return json.dumps(json.loads(data) | patch_data).encode()
+                    return data
+                read = AsyncMock()
+                with patch.object(Path, "read_bytes", changed):
+                    report = await execute(plan("취업과 무료 교육"), read=read)
+                read.assert_not_awaited()
+                self.assertEqual(report["state"], "failed")
+
+    async def test_individual_reviews_do_not_approve_combination(self):
+        from experiments.registry import Entry, simulate
+        from civic.agent import shared_context
+        bundle = shared_context(catalog())
+        history = [Entry(ref["revision"], action, actor, "검토", 7)
+                   for ref in bundle["members"]
+                   for action, actor in (("checks", "ci"), ("citizen", "reader"),
+                                         ("technical", "reviewer"), ("decide", "operator"))]
+        for ref in bundle["members"]:
+            self.assertEqual(simulate(ref["revision"], history, 1).state, "mock-approved")
+        self.assertEqual(simulate(bundle["revision"], history, 1).state, "community")
 
     async def test_preflight(self):
         read = AsyncMock()
