@@ -65,3 +65,30 @@ class RegistryTrial(unittest.TestCase):
             history = self.steps + [stop, vote] + self.steps
             self.assertEqual(self.trial(history).state, action)
         self.assertEqual(catalog()["status"], "Community")
+
+
+class ServiceReview(unittest.TestCase):
+    def test_review_is_bound_to_terms(self):
+        from unittest.mock import patch
+        from experiments.registry import service_revision
+        from civic.services import candidates
+
+        row = candidates(route="도구")[0]
+        rev = service_revision(row["key"])
+        vote = Entry(rev, "recommend", "reader", "목록 확인")
+        history = [vote, Entry(rev, "checks", "ci", "합성 검사"),
+                   Entry(rev, "citizen", "reader", "근거 확인"),
+                   Entry(rev, "technical", "reviewer", "권한 대조"),
+                   Entry(rev, "decide", "operator", "모의 판정", 5)]
+        self.assertEqual(simulate(rev, [vote], 1).state, "community")
+        self.assertEqual(simulate(rev, history, 1).state, "mock-approved")
+        for change in ({"cost": "유료"}, {"route": "Agent API"}, {"condition": "권한 추가"}):
+            with patch("civic.services.candidates", return_value=[dict(row, **change)]):
+                new = simulate(service_revision(row["key"]), history, 1)
+                self.assertEqual((new.state, new.recommendations), ("community", 0))
+        for action in ("hold", "withdraw"):
+            event = Entry(rev, action, "operator", "범위 변경")
+            self.assertEqual(simulate(rev, history + [event], 2).state, action)
+        self.assertFalse(candidates(route="도구")[0]["executable"])
+        with self.assertRaises(ValueError):
+            service_revision("unknown")

@@ -1,0 +1,34 @@
+name: AI 서비스 조건 검토
+description: 요금, 권한, 근거 변경과 추천·보류·철회 의견을 남깁니다.
+title: "[서비스 검토] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [서비스 비교표](https://github.com/redsunjin/civic-ai-hub/blob/main/docs/service-access.md)를 읽고 공개 정보만 작성해 주세요.
+        계정, 개인 정보, 질문, 키, 로그, 개인 서버 주소는 제외해 주세요. 보안 문제는 SECURITY.md를 따릅니다.
+        추천은 승인이나 실행 권한을 부여하지 않습니다.
+  - type: input
+    id: service
+    attributes:
+      label: 서비스 이름과 확인한 버전 또는 날짜
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: 검토 요청
+      options:
+        - 추천
+        - 조건 정정
+        - 보류 또는 재검토
+        - 철회
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 공식 공개 링크와 판단 근거
+      description: 요금·인증·전송·보관 범위 중 달라진 부분이나 추천 이유를 적어 주세요.
+    validations:
+      required: true
