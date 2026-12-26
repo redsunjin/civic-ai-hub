@@ -1,4 +1,4 @@
-# 시민의 AI · 비공개 디자인 자산 v1
+# 시민의 AI · 비공개 디자인 자산 v2
 
 - ci/ 폴더는 프로젝트 CI 2.0 일반형 및 축소형 워드마크 원본입니다. [원본과 사용 기준](https://github.com/redsunjin/civic-ai-hub/tree/main/docs/design/ci-2.0/static). 비율과 색상을 유지하세요.
 - art/story.png는 이번 시안용으로 생성한 1536×1024 로우폴리 원화입니다. 왼쪽 위부터 가로 순서대로 네 장면입니다. story-web.jpg는 웹용 사본입니다.
@@ -13,4 +13,5 @@ macOS에서 Apple SD Gothic Neo, Node.js, Playwright Chromium, FFmpeg가 필요�
 
 SHA256.txt는 이 버전의 원본 확인용입니다. 수정판은 새 버전으로 보관합니다.
 
-web/plan.json은 [저장소의 개발 계획](https://github.com/redsunjin/civic-ai-hub/blob/main/docs/roadmap/plan.json) 사본입니다. 모달은 A~H를 P0~P3으로 묶은 시민용 요약입니다. 원본 변경 시 문구와 PR 연결을 다시 검토하세요.
+
+web/roadmap.js는 로드맵을 열 때와 열어 둔 동안 5분마다 GitHub main의 docs/roadmap/index.html에서 data JSON을 읽습니다. 실패 시 브라우저 저장본 또는 내장본을 사용합니다. 개발 상세는 원본 기준입니다. 시민용 문구는 단계별 작업 ID에 연결되어 있습니다. 작업의 의미가 달라지면 copy를 검토하세요. 새 항목은 citizenTitle과 citizenDesc가 있으면 우선 사용하며 없으면 작업 제목을 사용합니다.
