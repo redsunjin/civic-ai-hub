@@ -51,3 +51,11 @@ python3 -m civic.services --cost 무료 --route '개발자 API'
 [공식 도구 호출 안내](https://console.upstage.ai/docs/capabilities/generate/tool-calling)를 기준으로 모델 메시지만 합성했다. `python -B -m unittest tests.test_service_replay`에서 사용자 선택과 일치하는 단일 요청을 실제 로컬 MCP 서버로 보낸다. 무료 교육 두 건을 받은 후 사용자가 선택한 주거 교실 한 건을 다시 조회한다. 모델 본문은 버리고 도구의 근거를 유지한다.
 
 다중 요청, 쓰기, 중복 인자, 선택과 다른 ID는 도구 실행 전에 거절한다. 원문 URL이 비어 있어 확인 필요 상태다. Solar Chat 계정, 원격 API와 실제 모델의 자율 선택은 검증하지 않았다.
+
+## P1 E · 네이버와 카카오의 경계
+
+[CLOVA Studio 호환 API](https://api.ncloud-docs.com/docs/en/clovastudio-openaicompatibility)의 도구 요청 형식을 가정해 로컬 MCP에서 비교·후속 조회·빈 결과를 검사한다. 단일 요청만 수용한다. 실제 모델별 도구 지원과 응답은 미확인이다. 네이버 AI탭과 카카오톡 톡톡박사에는 이 경로를 적용하지 않는다.
+
+[Be My Agent 외부 호출](https://docs.be-myagent.ai/user-guide/agent/external-call)은 대화 입력을 보내는 별도 인터페이스다. 첫 질문과 후속 질문의 예시 본문만 만들고 가짜 세션 식별자를 두 번째에만 넣었다. 특정 상품이 교육 질의를 처리한다는 뜻은 아니다. 이 본문을 도구 요청으로 넘기면 거절한다. 두 실험은 위와 같은 단위 검사로 재현한다.
+
+다음 판정에는 사용자가 승인한 두 실제 서비스의 호출 기록이 필요하다. 보관·과금 범위, 인증 및 전송 동의가 확인될 때까지 원격 실행과 자동 대체를 보류한다.

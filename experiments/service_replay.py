@@ -4,7 +4,7 @@ import json
 from civic.contract import INPUT_CHECK, TOOL
 from civic.run import query
 
-SUPPORTED = {"solar-api"}
+SUPPORTED = {"solar-api", "clova"}
 
 
 def unique_fields(pairs):
@@ -43,3 +43,12 @@ def parse_call(service, message, selected):
 
 async def replay(service, message, selected):
     return await query(**parse_call(service, message, selected))
+
+
+def agent_example(follow_up=False):
+    """Synthetic Be My Agent payload only. Never reuse a real session or send it."""
+    body = {"input_type": "chat", "output_type": "chat",
+            "input_value": "[합성] 무료 교육 두 개를 비교해 줘"}
+    if follow_up:
+        body.update(session_id="synthetic-session", input_value="[합성] 그중 주거 교실은?")
+    return body
