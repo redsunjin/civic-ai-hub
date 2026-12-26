@@ -23,3 +23,12 @@ class DirectoryTests(unittest.TestCase):
             self.assertEqual(candidates(cost, "개발자 API"), [])
         self.assertEqual(candidates("무료", "외부 이동"), [])
         self.assertEqual(candidates("무료", "unknown"), [])
+
+    def test_text_source_on_own_line(self):
+        from io import StringIO
+        from unittest.mock import patch
+        from civic.services import main
+
+        with patch("sys.argv", ["services", "--route", "도구"]), patch("sys.stdout", new_callable=StringIO) as output:
+            main()
+        self.assertEqual(output.getvalue().splitlines()[-1], "  " + candidates(route="도구")[0]["source"])

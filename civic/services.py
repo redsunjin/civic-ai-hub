@@ -54,7 +54,7 @@ def main():
         return
     print("2026-12-26 상품 표시 기준 · 실행 보류 · 외부 전송 없음")
     for row in rows:
-        print("{cost} | {name} · {route} | {condition}\\n  {source}".format(**row))
+        print("{cost} | {name} · {route} | {condition}\n  {source}".format(**row))
     if not rows:
         print("조건에 맞는 후보 없음")
 
