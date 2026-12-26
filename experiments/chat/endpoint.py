@@ -7,7 +7,7 @@ import os
 
 import httpx2 as httpx
 
-from experiments.chat.service import Blocked, converse
+from experiments.chat.service import Blocked, route
 
 
 class handler(BaseHTTPRequestHandler):
@@ -36,7 +36,7 @@ class handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(n))
             logging.disable(logging.CRITICAL)
             result = asyncio.run(asyncio.wait_for(
-                converse(body, self.headers.get("x-vercel-oidc-token")), timeout=70))
+                route(body, self.headers.get("x-vercel-oidc-token")), timeout=70))
         except Blocked as exc:
             return self.send_json(400, {"error": str(exc)})
         except (TimeoutError, httpx.TimeoutException):
