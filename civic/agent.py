@@ -2,14 +2,32 @@
 import asyncio
 from dataclasses import dataclass
 from datetime import datetime
+from hashlib import sha256
 import json
 import logging
 import re
 import sys
 
-from .contract import INPUT_CHECK, OUTPUT_CHECK, OK, TOOL, catalog, read_fixture, result
+from .contract import INPUT_CHECK, OUTPUT_CHECK, OK, ROOT, TOOL, catalog, read_fixture, result
 from .run import APPLICATION, STATUS, query
 from .server import lookup
+
+# Pins the example for offline testing, never grants a verification badge.
+CONTEXT = ROOT / "contexts/youth-learning.json"
+PIN = "6397734d00d0c6d36d1764cc3009dcb3aa199f52daa40bf28a93b7ed5e64cd66"
+
+
+def shared_context(meta):
+    raw = CONTEXT.read_bytes()
+    if sha256(raw).hexdigest() != PIN:
+        raise ValueError("context_changed")
+    item = json.loads(raw)
+    if (item["withdrawn"] or item["scope"] != "local-synthetic-only" or
+            item["tool"] != {"id": meta["id"], "version": meta["version"],
+                             "name": TOOL, "permissions": meta["permissions"]}):
+        raise ValueError("context_scope")
+    return item
+
 
 # Full-match grammar: unsupported clauses never become tool arguments.
 TOPICS = {
@@ -86,7 +104,11 @@ async def execute(steps, *, read=query):
         if stopped:
             continue
         try:
-            blocked, _ = read_fixture(catalog())
+            meta = catalog()
+            blocked, _ = read_fixture(meta)
+            if not blocked:
+                context = shared_context(meta)
+                entry["context"] = {k: context[k] for k in ("id", "version", "status", "rules", "tool")}
         except (OSError, KeyError, TypeError, ValueError):
             blocked = "source_error"
         if blocked:
@@ -119,7 +141,10 @@ def describe(report):
     if not report["steps"]:
         yield "조회하지 않았습니다. 예시 — 취업과 무료 교육을 찾아줘"
         return
-    yield "읽기 전용 · Community · " + TOOL
+    context = report["steps"][0].get("context")
+    if context:
+        yield f'공동 지침 {context["id"]} {context["version"]} · Community · 읽기 전용'
+        yield from context["rules"]
     for step in report["steps"]:
         data = step["evidence"]
         label = step["arguments"]["search"]

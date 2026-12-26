@@ -16,7 +16,7 @@ def snapshot():
     blocked, _ = read_fixture(meta)
     if blocked:
         raise ValueError(blocked)
-    files = ("civic/__init__.py", "civic/contract.py", "civic/server.py", "civic/run.py",
+    files = ("contexts/youth-learning.json", "civic/agent.py", "civic/__init__.py", "civic/contract.py", "civic/server.py", "civic/run.py",
              "pyproject.toml", "uv.lock")
     hashes = {p: sha256((ROOT / p).read_bytes()).hexdigest() for p in files}
     # The catalog already contains the validated fixture and schema hashes.

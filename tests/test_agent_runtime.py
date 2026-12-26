@@ -19,11 +19,29 @@ class Runtime(unittest.IsolatedAsyncioTestCase):
         self.assertIn("official_original_url", one["evidence"]["missing_fields"])
         for step in report["steps"]:
             self.assertEqual(step["tool"], TOOL)
+            self.assertEqual(step["context"]["status"], "Community")
+            self.assertEqual(step["context"]["tool"]["name"], TOOL)
             self.assertEqual(step["evidence"]["source_url"], SOURCE)
             self.assertTrue(step["evidence"]["retrieved_at"])
             self.assertTrue(step["evidence"]["data_as_of"])
         self.assertNotIn(question, repr(report))
         self.assertIn("종료", " ".join(describe(report)))
+
+    async def test_changed_context_blocks_reads_and_invalidates_mock_review(self):
+        from experiments.registry import snapshot
+        from civic.agent import CONTEXT
+        from pathlib import Path
+        before = snapshot()
+        original = Path.read_bytes
+        def changed(path):
+            data = original(path)
+            return data + b" " if path == CONTEXT else data
+        read = AsyncMock()
+        with patch.object(Path, "read_bytes", changed):
+            self.assertNotEqual(before, snapshot())
+            report = await execute(plan("취업과 무료 교육"), read=read)
+        read.assert_not_awaited()
+        self.assertEqual(report["state"], "failed")
 
     async def test_preflight(self):
         read = AsyncMock()

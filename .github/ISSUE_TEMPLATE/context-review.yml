@@ -1,0 +1,41 @@
+name: 시민이 함께 만드는 AI 지침과 도구
+description: 공통 지침이나 MCP를 제안하고 조합에 대한 검토·수정·철회를 요청합니다.
+title: "[공동 검토] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [첫 사례와 검토 기준](https://github.com/redsunjin/civic-ai-hub/blob/main/docs/shared-context.md)
+        공개 글입니다. 개인 대화, 개인정보, 키, 원본 로그를 올리지 마세요. 글이나 추천만으로 실행되거나 승인되지 않습니다.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 어떤 참여인가요?
+      options:
+        - 공통 지침 제안·수정
+        - MCP 또는 스킬 제안
+        - 조합 추천
+        - 검증 결과와 반례
+        - 보류·철회·재검토 요청
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: 어떤 지침이나 도구인가요?
+      description: 이름과 버전을 적어 주세요. 처음 제안하면 새 제안이라고 적으세요.
+      placeholder: youth-learning 0.1.0 / busan-youth-synthetic 0.2.0.dev0
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: AI가 무엇을 확인하고 어디에서 멈춰야 하나요?
+      description: 가상의 질문과 기대 결과 또는 잘못된 결과를 한 가지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 확인할 출처나 권한이 있나요?
+      description: 공식 공개 주소, 읽어야 하는 범위, 비용이나 정보 전송 우려를 적어 주세요.
