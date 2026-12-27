@@ -1,6 +1,6 @@
 # 시민의 AI 개발 현황
 
-**P0 B · AI Connector 통합 진행** · [개별 등록](shared-context.md)과 [조합 실행](agent-runtime.md)은 로컬 합성 단계 · [PR 로드맵](roadmap/plan.json) · [오프라인 HTML](roadmap/index.html)
+**P0 B · [로컬 경로 선택과 1회 승인](connector.md) 확인** · 다음 P0 C 대화·작업·근거 통합 · [개별 등록](shared-context.md)과 [조합 실행](agent-runtime.md)은 로컬 합성 단계 · [PR 로드맵](roadmap/plan.json) · [오프라인 HTML](roadmap/index.html)
 
 [개발 절차](../AGENTS.md) · [단계별 판정 기준](execution-plan.md) · [제품 방향](project-direction.md) · [시민 검토](citizen-review.md)
 
@@ -34,6 +34,13 @@ G3는 보류한다. 두 합성 경로에서 모두 빈 원문 URL은 일치의 �
 기존 전국 강좌 원천 검토, Claude 원격 MCP, Android 호환성은 후속 과제로 유지한다. 비용 설정이 불명확하면 구독 시험을 중단한다.
 
 ## 변경 기록
+
+### 2026-12-27 · G2 · 로컬 AI Connector 선택과 1회 실행
+
+- 변경: 직접 조회와 Mac 기기 AI를 선택한다. 공개 지침은 선택한 경우에만 모델 입력에 포함한다.
+- 검증: 실제 기기 모델로 지침 포함·제외 및 모델 없는 경로를 비교했다. 로컬 MCP에서 일자리 상담 한 건과 무료 교육 두 후보가 조회 시각 외에 일치했다. 터미널 취소와 승인도 확인했다.
+- 미확인: 공용 Python 패키지 직접 연결과 외부 AI, iPhone, 실제 공고 원문과 독립 운영 승인은 보류한다.
+- 다음: P0 C에서 같은 후보를 이어 묻고 전환 시 재동의와 삭제 후 맥락 제거를 확인한다.
 
 ### 2026-12-27 · G2 · 시민 검토 이후의 연결 조건
 

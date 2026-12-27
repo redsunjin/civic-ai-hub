@@ -24,6 +24,8 @@ AI를 새로 제공하기보다, 시민이 고른 AI에 공공정보를 연결�
 
 [공유 조합으로 취업과 무료 교육을 한 번에 조회하기](docs/agent-runtime.md) · 로컬 합성 실험
 
+[AI 없이 조회하거나 Mac 내장 AI에 전달할 내용 고르기](docs/connector.md) · 실행 전 1회 확인
+
 ## 1분 체험 · AI를 바꿔도 근거는 같을까요?
 
 **[휴대폰·태블릿에서 공개 프리뷰 열기](https://redsunjin.github.io/civic-ai-hub/)** · [홈 화면 추가와 시민 위키 이용법](docs/mobile-preview.md) · 합성 자료 다섯 건을 실제 MiniLM으로 검색하거나 모의 답변을 비교할 수 있습니다.
