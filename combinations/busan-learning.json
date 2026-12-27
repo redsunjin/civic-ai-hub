@@ -1,0 +1,27 @@
+{
+  "id": "busan-learning",
+  "version": "0.1.0",
+  "scope": "local-synthetic-only",
+  "status": "Community",
+  "withdrawn": false,
+  "members": [
+    {
+      "kind": "context",
+      "id": "youth-learning",
+      "version": "0.1.0",
+      "revision": "7f094c54aeb8f679cc3aa5f88eab2838a36d5d184ba857287e63f9de7c3521f2"
+    },
+    {
+      "kind": "mcp",
+      "id": "busan-youth-synthetic",
+      "version": "0.2.0.dev0",
+      "revision": "b6cedafb8b1caeb4a68a947286b7f2d42158433bd3b8feec687c99053bc05fd0"
+    },
+    {
+      "kind": "skill",
+      "id": "compare-courses",
+      "version": "0.1.0",
+      "revision": "01a5b468d4af86eb6d5af8adda236c00b7f4b0f7348760a4cade42f70899f032"
+    }
+  ]
+}

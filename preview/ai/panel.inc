@@ -26,6 +26,7 @@
 <p id="aiFact"></p>
 <details><summary>합성 근거 보기</summary><dl id="aiFields"></dl></details>
 <small>개별 공고 미확인 · 신청과 자격 판단은 할 수 없습니다.</small>
+<button id="continueCase" class="btn">이 사례로 모의 대화 이어가기</button>
 </section>
 </div>
 </dialog>

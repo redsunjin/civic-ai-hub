@@ -1,0 +1,37 @@
+{
+  "youth-learning": {
+    "version": "0.1.0",
+    "withdrawn": false,
+    "files": {
+      "community/context/youth-learning.json": "7559051badfffb02c8c7f2a1e3bba827afc39775bc30d4a18eb9a3e7194bb7fc"
+    }
+  },
+  "busan-youth-synthetic": {
+    "version": "0.2.0.dev0",
+    "withdrawn": false,
+    "files": {
+      "community/mcp/busan-youth-synthetic.json": "ae8cddbb641c0bc0687f592830473b80717fe102c7d59089fdbaf72ca6c83087",
+      "catalog.json": "2bca3ef8e02945f4460eb38b75ba809b6fe81955da803f63c990ad83021e58b3",
+      "civic/server.py": "66ce467421e0d8db776e186d7684a0e93d9fa40d2e903f1caa09236d46c206e6",
+      "civic/contract.py": "686ca940b37012b1e52f033d9a5447e28ffcb828147493df7500d18fbfee12de",
+      "civic/run.py": "fb2122104a8a3511cea5507196c02eab42dce8aabcec66033e2e4961e22712d7",
+      "fixtures/busan.json": "578ad0d7638ebc5be5a30f22456bab049d5249e5a1cef6c567641ceb84854d5d",
+      "schemas/input.json": "5541b8c01dae901bd0247efd5436d13e8b35d85b42b57c15ffcbb681f9f18da9",
+      "schemas/output.json": "7ad897138b85d86810b911915b8d9ea80fbcc684608c4a9c384d9053de00f601"
+    }
+  },
+  "compare-courses": {
+    "version": "0.1.0",
+    "withdrawn": false,
+    "files": {
+      "community/skill/compare-courses.json": "3d986f10e397dff026bb42ebcd96793a2b4f1a28e289dada86deb8552d297ce3"
+    }
+  },
+  "check_seoul_course": {
+    "version": "0.1.0",
+    "withdrawn": false,
+    "files": {
+      "civic/seoul_course.py": "0fe7409936aaaf1d039bebad9843f80da419cacb3cc2dab462baa4f3973ecd3a"
+    }
+  }
+}

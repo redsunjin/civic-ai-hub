@@ -33,6 +33,8 @@ class ServiceRoadmap(unittest.TestCase):
         self.assertEqual(deps["H"], {"REVIEW", "PRE_G"})
         self.assertEqual(deps["A"], {"BASE", "H"})
         self.assertEqual(deps["B"], {"A", "PRE_B"})
+        self.assertIn("경로·비용·권한", (DOCS.parent / "AGENTS.md").read_text())
+        self.assertIn("자동 외부 전환 0건", progress)
         self.assertEqual(deps["C"], {"A", "B", "SWITCH"})
         self.assertEqual(deps["F"], set("CDE"))
         for path in (DOCS.parent / "AGENTS.md", DOCS.parent / "README.md", DOCS / "execution-plan.md"):

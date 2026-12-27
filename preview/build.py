@@ -6,6 +6,11 @@ import re
 import subprocess
 import sys
 
+if __package__:
+    from .catalog_cards import cards
+else:
+    from catalog_cards import cards
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 REPO = "https://github.com/redsunjin/civic-ai-hub"
@@ -93,6 +98,24 @@ def render(with_ai=False):
     start = '<section id="wiki" hidden>'
     page = replace_once(page, start, start + "<div>")
     page = replace_once(page, old, "</div><div>" + wiki + "</div>")
+    start = page.index('<div id="match">')
+    end = page.index('</section>', start)
+    page = page[:start] + """
+<div id="toolResults">""" + cards(ROOT) + """</div>
+<p id="none" hidden>일치하는 항목이 없습니다. ‘교육’으로 찾아보세요.</p>
+<small>조회 전용 · 설치와 실행은 지원하지 않습니다.</small>
+<a href="https://github.com/redsunjin/civic-ai-hub/issues/new?template=context-review.yml"
+ target="_blank" rel="noreferrer">새 맥락·도구·스킬 제안 ↗</a>
+""" + page[end:]
+    page = replace_once(page, '어떤 도구가 필요한가요?', '맥락·MCP·스킬 찾기')
+    page = replace_once(page, 'placeholder="부산, 청년, 무료 교육"', 'placeholder="교육, 서울, 부산, 스킬"')
+    page = replace_once(page, '<div id="check" hidden>', (HERE / "follow.inc").read_text()
+                        + '<div id="check" hidden>')
+    page = replace_once(page, '</body>', '<script>\n' + (HERE / "follow.js").read_text()
+                        + '\n</script></body>')
+    page = replace_once(page, '<div id="thread"', (HERE / "pair.inc").read_text() + '<div id="thread"')
+    pair = (HERE / "pair.js").read_text() + "\n" + (HERE / "pair-panel.js").read_text()
+    page = replace_once(page, '</body>', '<script>\n' + pair + '\n</script></body>')
     if with_ai:
         intro = '<div class="bar intro">'
         page = replace_once(page, intro, (HERE / "ai/panel.inc").read_text() + intro)

@@ -20,17 +20,13 @@
       22,
       "fe945c0"
     ],
-    "42": [
-      41,
-      "0e8e845"
-    ],
-    "43": [
-      41,
-      "0e8e845"
+    "44": [
+      43,
+      "6fd5fae"
     ]
   },
-  "date": "2026.12.27 02:49",
-  "goal": "시민이 맥락·MCP·스킬을 각각 등록하고 검증한다. 버전이 고정된 조합을 별도로 검토하고 각자 고른 AI에서 사용한다.",
+  "date": "2026.12.27 14:31",
+  "goal": "P2 G 역할별 동의와 부분 실패 복구를 구현했다. Mac 내장 AI만 실호출에 성공했다. 두 실제 모델의 동시 성공은 별도 검증 대기다.",
   "groups": [
     [
       37,
@@ -182,7 +178,7 @@
         "REVIEW",
         "PRE_G"
       ],
-      "desc": "맥락·MCP·스킬의 버전과 검토를 분리한다. 추천과 승인, 사용 동의를 구별한다.",
+      "desc": "세 종류의 제안과 버전 분리 검사 완료. 독립 검토 전이라 Community를 유지한다.",
       "id": "H",
       "pr": 43,
       "title": "P0 · 시민 개별 등록과 검증"
@@ -192,9 +188,9 @@
         "BASE",
         "H"
       ],
-      "desc": "개별 버전을 고정해 조합을 별도 검토한다. 변경·철회 시 중단하고 부분 실패와 근거를 보존한다.",
+      "desc": "고정 조합의 로컬 합성 실행과 변경·철회 차단 확인. 실제 원문과 운영 승인은 보류한다.",
       "id": "A",
-      "pr": 0,
+      "pr": 42,
       "title": "P0 · 조합 검토와 실행 구조"
     },
     {
@@ -202,9 +198,9 @@
         "A",
         "PRE_B"
       ],
-      "desc": "사용자가 비용과 전송 범위를 확인해 경로를 고른다. 동의 없는 전송과 자동 유료 전환은 0건이다.",
+      "desc": "직접 조회와 기기 AI의 로컬 근거 일치 확인. 취소·변경 시 추가 호출 0건, 자동 외부 전환 0건. 외부 AI 보류.",
       "id": "B",
-      "pr": 0,
+      "pr": 47,
       "title": "P0 · AI Connector 통합"
     },
     {
@@ -213,9 +209,9 @@
         "B",
         "SWITCH"
       ],
-      "desc": "서비스 전환 후 같은 대상을 이어 묻고 출처·시점·누락과 삭제를 검증한다.",
+      "desc": "합성 강좌의 직접 조회와 기기 AI 전환, 재승인·근거 유지·삭제 확인. 외부 AI 전환은 미검증.",
       "id": "C",
-      "pr": 0,
+      "pr": 49,
       "title": "P0 · 대화·작업·근거 통합"
     },
     {
@@ -223,9 +219,9 @@
         "A",
         "SOURCE"
       ],
-      "desc": "재사용 조건과 개별 공식 원문을 확인한다. 목록 URL만 있으면 보류한다.",
+      "desc": "서울시 교육 예약 한 건의 이용 조건·ID·개별 공고 대조 완료. 운영 채택과 독립 승인 보류.",
       "id": "D",
-      "pr": 0,
+      "pr": 51,
       "title": "P1 · 실제 공공정보 한 건"
     },
     {
@@ -233,9 +229,9 @@
         "A",
         "REVIEW"
       ],
-      "desc": "검색·선택 전에 버전·권한·검증·철회를 확인한다.",
+      "desc": "공개 프리뷰에서 4개 항목의 검색·권한·검토 이력과 참여 경로 확인. 운영 승인·설치·실행 제외.",
       "id": "E",
-      "pr": 0,
+      "pr": 53,
       "title": "P1 · 시민 도구 카탈로그"
     },
     {
@@ -244,19 +240,28 @@
         "D",
         "E"
       ],
-      "desc": "작은 화면에서 대화부터 근거 확인과 오류 복구까지 한 흐름으로 검증한다.",
+      "desc": "모바일 웹 합성 사례에서 질문·근거 유지, 오류 복귀와 삭제 확인. 실기기와 외부 AI 미검증.",
       "id": "F",
-      "pr": 0,
+      "pr": 55,
       "title": "P1 · 통합 모바일 MVP"
     },
     {
       "deps": [
         "F"
       ],
-      "desc": "동의한 두 실제 AI에 분담하고 근거와 부분 실패를 대조한다. 전문 도구를 두 번째 AI로 세지 않는다.",
+      "desc": "모의 분담과 Mac 내장 AI 기간 추출 성공. Ollama 모델 미설치로 두 실제 AI의 협업 판정은 보류한다.",
       "id": "G",
-      "pr": 0,
+      "pr": 57,
       "title": "P2 · 다중 AI 협업"
+    },
+    {
+      "deps": [
+        "G"
+      ],
+      "desc": "두 실제 모델의 동의·비용을 확인하고 같은 강좌의 ID와 누락을 대조한다. 각 역할의 실패 복구도 확인한다.",
+      "id": "PAIR_LIVE",
+      "pr": 0,
+      "title": "실증 · 두 실제 AI 분담"
     },
     {
       "deps": [
@@ -271,27 +276,225 @@
   "prs": [
     {
       "baseRefName": "main",
-      "headRefName": "feat/citizen-catalog",
-      "headRefOid": "ff8180016d8b020875fc9c64564ec900aabe4c31",
+      "headRefName": "feat/pair-review",
+      "headRefOid": "a170fb3aa131512db1979b2885d205321b23f9c3",
       "isDraft": false,
+      "mergeCommit": {
+        "oid": "a4f1e4950fb423f80b974f91b125e7f1242907de"
+      },
+      "mergedAt": "2026-12-27T05:31:01Z",
+      "number": 57,
+      "state": "MERGED",
+      "title": "P2 G · 두 AI의 역할별 동의와 근거 대조, 부분 실패 복구",
+      "updatedAt": "2026-12-27T05:31:01Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/mobile-flow-roadmap",
+      "headRefOid": "0df9f93af54c93bdc4b4de0741adbd95d6956f39",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "0d22f5d8d46f30442da69e308c4c8f51e6e28d69"
+      },
+      "mergedAt": "2026-12-27T03:55:31Z",
+      "number": 56,
+      "state": "MERGED",
+      "title": "P1 F 모바일 대화 병합 이력과 P2 분담 검증 범위 반영",
+      "updatedAt": "2026-12-27T03:55:31Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/mobile-evidence-return",
+      "headRefOid": "a65f1a18ad51d59d1a3060491de3b0ce95cbdae4",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "9f6a46a876579956f93209f0c59f7f8c55918aa8"
+      },
+      "mergedAt": "2026-12-27T03:53:06Z",
+      "number": 55,
+      "state": "MERGED",
+      "title": "P1 F · 모바일에서 강좌를 이어 묻고 도구 확인 후 대화로 복귀",
+      "updatedAt": "2026-12-27T03:53:07Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/catalog-milestone",
+      "headRefOid": "46d90938f46f7b744546103c7e72fe4ef551583e",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "ff4c9848d551cfde5e2230021019bfa1c156b950"
+      },
+      "mergedAt": "2026-12-27T03:18:20Z",
+      "number": 54,
+      "state": "MERGED",
+      "title": "P1 E 카탈로그 병합과 모바일 대화 복귀 기준 반영",
+      "updatedAt": "2026-12-27T03:18:20Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/civic-tool-catalog",
+      "headRefOid": "3b43a6d00f62bba9ee1c588ab9460cea625b9a0a",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "e27730bedb6b1c1c7b07fc010e6fb8c3a0471c67"
+      },
+      "mergedAt": "2026-12-27T03:15:56Z",
+      "number": 53,
+      "state": "MERGED",
+      "title": "P1 E · 시민 도구 카탈로그 검색과 버전별 근거 확인",
+      "updatedAt": "2026-12-27T03:15:56Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/seoul-course-roadmap",
+      "headRefOid": "bcc9f96463017427e3fc4943fdacc1375fee22de",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "6d3a80b3a45d57270afacda381921dcdfd0d530f"
+      },
+      "mergedAt": "2026-12-27T03:00:49Z",
+      "number": 52,
+      "state": "MERGED",
+      "title": "P1 D 병합 기록과 시민 도구 선택 전 검증 기준 반영",
+      "updatedAt": "2026-12-27T03:00:50Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/seoul-course-check",
+      "headRefOid": "dcf15988211ce6e55c335f5a14d8debb6e7672af",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "e33b5398f041af7291be01c9f0f85c56705cc33c"
+      },
+      "mergedAt": "2026-12-27T02:58:25Z",
+      "number": 51,
+      "state": "MERGED",
+      "title": "P1 D · 서울시 교육 예약 공고 한 건을 읽기 전용 MCP로 대조",
+      "updatedAt": "2026-12-27T02:58:25Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/continued-evidence",
+      "headRefOid": "8153f24effb02a874eb31ef253de243a1957a4ba",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "0f73c748e1af7600558d49dab7ef5d227adffc82"
+      },
+      "mergedAt": "2026-12-27T02:46:10Z",
+      "number": 50,
+      "state": "MERGED",
+      "title": "P0 C 병합 이력과 P1 D 공공 원문 검토 기준 반영",
+      "updatedAt": "2026-12-27T02:46:10Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/continued-evidence",
+      "headRefOid": "4a15e0e248c4f218c0b54f3be6a50fd5e2064b60",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "fb045d87cce08378ce983683c7b53a154fbb35b8"
+      },
+      "mergedAt": "2026-12-27T02:43:47Z",
+      "number": 49,
+      "state": "MERGED",
+      "title": "P0 C · 경로 전환 후 선택한 강좌 재조회와 대화 삭제",
+      "updatedAt": "2026-12-27T02:43:47Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/connector-results",
+      "headRefOid": "df989fb18d9cbe87364a9a74fe5c7f103071691b",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "d30ad17cd5366878585627fd3863fb6b2d10972f"
+      },
+      "mergedAt": "2026-12-27T01:40:28Z",
+      "number": 48,
+      "state": "MERGED",
+      "title": "P0 B 병합 이력과 P0 C의 연속 질문 검증 조건 반영",
+      "updatedAt": "2026-12-27T01:40:28Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/civic-connector",
+      "headRefOid": "173db51650483121c4f7dce7fec0bd54b82b0dd3",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "ebe17a32219df19da7c6b9402c02d1deff5f684e"
+      },
+      "mergedAt": "2026-12-27T01:37:36Z",
+      "number": 47,
+      "state": "MERGED",
+      "title": "P0 B · 직접 조회와 Mac 내장 AI 선택 및 건별 승인",
+      "updatedAt": "2026-12-27T01:37:36Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/p0-connector-plan",
+      "headRefOid": "122a3a50d9539922f31663c71be0d92d5178ae5e",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "bbe4a5952bc51b2f2afe10d4240e18918f4828c5"
+      },
+      "mergedAt": "2026-12-27T01:31:44Z",
+      "number": 46,
+      "state": "MERGED",
+      "title": "P0 B · 시민 검토 결과와 AI 연결 전 확인 기준 반영",
+      "updatedAt": "2026-12-27T01:31:44Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/sync-citizen-roadmap",
+      "headRefOid": "8cf01a2f6d05ccc24585aaef55fa94aa32ba82a1",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "e2beef90922050376c026b9fca71cee5a3498d2a"
+      },
+      "mergedAt": "2026-12-26T17:59:34Z",
+      "number": 45,
+      "state": "MERGED",
+      "title": "개별 검토와 조합 실행의 실제 병합 이력 동기화",
+      "updatedAt": "2026-12-26T17:59:35Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "design/civic-illustration-baseline",
+      "headRefOid": "1d7769023a7136cea534a4e01fd4fbbebf0ee257",
+      "isDraft": true,
       "mergeCommit": null,
       "mergedAt": null,
-      "number": 43,
+      "number": 44,
       "state": "OPEN",
+      "title": "디자인 기준본 · 시민의 AI 네 컷 원화와 소개 영상·홈페이지 v1~v3 보존",
+      "updatedAt": "2026-12-26T17:55:34Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/citizen-catalog",
+      "headRefOid": "474add1f213a03ff8429f91cde881beb77d7425b",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "6fd5fae073dbf9f27d55a0b8b6e9c4f41abd89e6"
+      },
+      "mergedAt": "2026-12-26T17:53:49Z",
+      "number": 43,
+      "state": "MERGED",
       "title": "P0 H · 시민이 맥락과 MCP, 스킬을 각각 제안하고 검토하기",
-      "updatedAt": "2026-12-26T17:49:01Z"
+      "updatedAt": "2026-12-26T17:53:49Z"
     },
     {
       "baseRefName": "main",
       "headRefName": "feat/agent-runtime",
-      "headRefOid": "748936f49c9fe238fd702200505c9c11e590af2f",
+      "headRefOid": "0ec3953bbf1137a62bc6612a75d713f203b5ad7f",
       "isDraft": false,
-      "mergeCommit": null,
-      "mergedAt": null,
+      "mergeCommit": {
+        "oid": "622e0e1f82a72bd49bca761e17006be728e2f17a"
+      },
+      "mergedAt": "2026-12-26T17:57:02Z",
       "number": 42,
-      "state": "OPEN",
-      "title": "P0 A · 질문을 읽기 작업으로 나누고 MCP 근거와 실패 보존",
-      "updatedAt": "2026-12-26T17:42:21Z"
+      "state": "MERGED",
+      "title": "P0 A · 시민 공유 조합의 별도 검토와 로컬 읽기 실행",
+      "updatedAt": "2026-12-26T17:57:02Z"
     },
     {
       "baseRefName": "main",
