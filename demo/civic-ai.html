@@ -593,6 +593,19 @@ const profile=JSON.parse($("directoryData").textContent)
 const terms=["부산 청년지원 예시 도구","부산 청년지원 프로그램","무료 교육","부산시","강좌","신청 기간","대상","창업","일자리 상담",
  profile.id,profile.status,profile.provider,profile.transport,profile.version,"MCP"].map(term=>term.toLowerCase().replaceAll(" ",""))
 function filterTools(){
+ if($("toolResults")){
+  const words=$("filter").value.trim().toLowerCase().split(/\s+/)
+  let total=0
+  for(const card of $("toolResults").children){
+   const text=card.dataset.search.toLowerCase().replace(/\s+/g,"")
+   card.hidden=!words.every(word=>text.includes(word))
+   if(card.hidden)card.querySelector("details").open=false
+   else total++
+  }
+  $("none").hidden=total!==0
+  $("count").textContent="검색 결과 "+total+"개 · 열어 봐도 도구가 실행되지 않아요."
+  return
+ }
  const found=$("filter").value.trim().toLowerCase().split(/\s+/).every(term=>terms.some(name=>name.includes(term)))
  $("match").hidden=!found
  $("none").hidden=found
