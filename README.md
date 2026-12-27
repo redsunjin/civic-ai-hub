@@ -1,22 +1,30 @@
 # 시민의 AI · Civic AI Hub
 
-[맥락·MCP·스킬을 하나씩 제안하고 함께 검토하기](docs/shared-context.md) · 개인 대화는 공유하지 않습니다.
-
-[두 AI에 나눠 맡기기](docs/pair-review.md) · 공개 모의 체험과 Mac 로컬 실험
-
-[시민 공동 검증 로드맵](docs/progress.md#작업-순서와-다음-판정) · P0은 개별 등록·검증 → 조합 검토·실행 → AI Connector 통합 → 대화·작업·근거 통합 순서다. 개별 공급자 키는 선행 조건이 아니다.
-
 **AI는 내가 고르고, 도구는 우리가 검증한다.**
 
-[프로젝트 소개](https://redsunjin.github.io/civic-ai-hub/about/) · [웹 체험판](https://redsunjin.github.io/civic-ai-hub/) · [지원](https://redsunjin.github.io/civic-ai-hub/support/) · [개인정보처리방침](https://redsunjin.github.io/civic-ai-hub/privacy/)
+[홈페이지 소개 보기](https://redsunjin.github.io/civic-ai-hub/about/) · [무음 영상 바로 보기 (30초)](https://redsunjin.github.io/civic-ai-hub/about/film/civic-ai.mp4) · [함께 만들기](CONTRIBUTING.md)
 
-시민의 AI는 시민이 고른 AI가 공공·민간 서비스를 이용할 때 쓰는 도구를 함께 만들고 검증하는 독립 프로젝트입니다. 장기 목표는 AI를 바꿔도 같은 도구와 결과의 근거를 유지할 수 있는 범용 에이전트 앱입니다.
+시민의 AI는 시민들이 함께 정리한 지식과 도구를 각자 고른 AI에서 쓸 수 있도록 만드는 앱입니다. AI를 바꿔도 이전에 찾은 근거를 바탕으로 하던 일을 이어 갈 수 있는 범용 에이전트를 목표로 합니다.
 
-[승인된 프로젝트 선언문](MANIFESTO.md) · [제품 방향과 코드 구조](docs/project-direction.md) · [개발 현황과 다음 검증](docs/progress.md) · [단계별 기준](docs/execution-plan.md) · [시민 참여](CONTRIBUTING.md)
+[![시민들이 자료를 함께 살펴보고 검토 결과를 공유하는 네 장면. 무음 영상 재생](docs/design/civic-four-scenes/art/story-web.jpg)](https://redsunjin.github.io/civic-ai-hub/about/film/civic-ai.mp4)
 
-AI를 새로 제공하기보다, 시민이 고른 AI에 공공정보를 연결할 수 있는 표준을 제공한다는 원칙으로 첫 실험을 시작했습니다. 정부 공식 서비스나 기관 제휴 서비스가 아닙니다. 데이터 출처의 공식성과 연결 도구의 검증 상태는 구분합니다.
+## 한 사람의 경험을 다른 시민도 쓸 수 있도록
 
-**로컬 합성 검증용 개발 버전**입니다. 로컬 화면에서 모델 없는 조회와 기기 내장 AI를 선택할 수 있습니다. 두 AI 간 교체는 미검증입니다. 사업 ID 없이 제목·분야로 검색하고 여러 후보 중 하나를 선택할 수 있습니다. 기본 조회에는 모델과 키가 필요 없습니다. 실제 공고와 외부 클라이언트 호환성은 미검증입니다. 별도 iPhone 실험의 결과는 개발 현황에서 확인할 수 있습니다. 코드 라이선스는 제안 단계이며 릴리스 전입니다.
+“무료 교육이라고 했는데 재료비는 따로 내야 하나요?”
+
+이런 경험을 한 시민이 ‘수강료와 재료비를 구분하자’는 기준을 **맥락**으로 정리합니다. 다른 시민은 공고를 읽는 **MCP 도구**를 만들고, 여러 강좌의 비용을 비교하는 순서를 **스킬**로 공유합니다.
+
+시민들은 공고 원문과 결과를 대조하고 도구가 어떤 정보에 접근하는지 함께 살핍니다. 검토와 승인을 거친 뒤에는 다른 사람도 그 기록을 보고 자신이 고른 AI에 필요한 것만 연결할 수 있게 하는 게 목표입니다. 내용이 바뀌면 다시 검토합니다.
+
+[맥락·MCP·스킬 검토 사례](docs/shared-context.md) · [프로젝트 선언문](MANIFESTO.md) · [제품 방향과 코드 구조](docs/project-direction.md)
+
+## 지금 해 볼 수 있는 일
+
+[웹 체험판](https://redsunjin.github.io/civic-ai-hub/)에서는 합성 자료로 검색과 도구 검토를 체험할 수 있습니다. 모의 승인은 실제 사용 권한을 부여하지 않습니다. 실제 AI 두 개를 바꿔 가며 작업을 이어 가는 기능은 아직 검증하지 않았습니다.
+
+시민의 AI는 정부나 기관과 제휴하지 않은 독립 프로젝트입니다. 공식 자료를 사용하는 도구도 별도로 검증합니다. 코드와 검증 방법을 공개해 시민과 함께 만드는 것이 목표이며, 코드 라이선스는 아직 확정되지 않았습니다.
+
+[지원](https://redsunjin.github.io/civic-ai-hub/support/) · [개인정보처리방침](https://redsunjin.github.io/civic-ai-hub/privacy/)
 
 **[설치 없이 무료 교육 검색 결과 읽어 보기](docs/citizen-review.md)** · 다섯 가지 합성 사례에서 접수 종료, 조회 0건, 설명 누락과 자료 만료를 구분해 보세요.
 
@@ -45,6 +53,16 @@ AI를 새로 제공하기보다, 시민이 고른 AI에 공공정보를 연결�
 답변 아래 **의견 쓰기**에서 추천이나 정정 의견을 작성하고 검토 절차를 살펴보세요. 의견 미리보기까지는 오프라인입니다. 공개 제출은 GitHub 로그인이 필요합니다.
 
 [모바일 V1 디자인 기준](docs/design-principles.md) · [CI 2.0과 앱 실행 인트로](docs/design/ci-2.0/README.md) · [이전 버전의 답변 비교 화면](demo/preview.png)
+
+## 개발 현황과 로컬 실행
+
+[시민 공동 검증 로드맵](docs/progress.md#작업-순서와-다음-판정) · [개발 현황과 다음 검증](docs/progress.md) · [단계별 기준](docs/execution-plan.md)
+
+개발 우선순위(P0)는 개별 등록·검증 → 조합 검토·실행 → AI Connector 통합 → 대화·작업·근거 통합 순서입니다. 특정 AI 서비스의 키는 개발의 선행 조건이 아닙니다.
+
+로컬에서는 모델이나 키 없이 제목·분야로 합성 자료를 검색하고 후보를 고를 수 있습니다. 기기 내장 AI도 선택할 수 있습니다. 외부 클라이언트 호환성은 아직 검증하지 않았습니다. 별도 iPhone 실험 결과는 개발 현황에서 확인할 수 있습니다.
+
+[두 AI에 나눠 맡기기](docs/pair-review.md) · 공개 모의 체험과 Mac 로컬 실험
 
 ## 바로 실행하기
 
