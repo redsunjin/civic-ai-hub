@@ -24,7 +24,7 @@ AI를 새로 제공하기보다, 시민이 고른 AI에 공공정보를 연결�
 
 [공유 조합으로 취업과 무료 교육을 한 번에 조회하기](docs/agent-runtime.md) · 로컬 합성 실험
 
-[AI 없이 조회하거나 Mac 내장 AI에 전달할 내용 고르기](docs/connector.md) · 실행 전 1회 확인
+[AI 없이 조회하거나 Mac 내장 AI에 전달할 내용 고르기](docs/connector.md) · [경로를 바꿔 이어 묻기](docs/connector.md#경로를-바꿔-이어-묻기)
 
 ## 1분 체험 · AI를 바꿔도 근거는 같을까요?
 

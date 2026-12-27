@@ -1,13 +1,13 @@
 """One-shot local route selection for the pinned Civic AI example."""
 import asyncio
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 import json
 import logging
 import os
 import sys
 
-from .agent import describe, execute, plan, shared_context
+from .agent import COURSES, Step, describe, execute, plan, shared_context
 from .contract import ROOT, TOOL, catalog, read_fixture
 from .run import SafeParser, query
 
@@ -27,6 +27,7 @@ class Review:
     revision: str
     prompt: str
     adapter: str
+    target: str | None = None
     cost_won: int = 0
     external: bool = False
     permission: str = "read:bundled-synthetic-fixture"
@@ -74,8 +75,13 @@ async def device(prompt):
 
 
 class Session:
-    def __init__(self, question, route="direct", *, include_context=False):
-        self._steps = plan(question)
+    def __init__(self, question, route="direct", *, include_context=False, target=None):
+        if target is None:
+            self._steps = plan(question)
+        elif question is None and isinstance(target, str) and target in COURSES:
+            self._steps = (Step(COURSES[target], policy_id=target),)
+        else:
+            raise Blocked("clarify")
         if not self._steps:
             raise Blocked("clarify")
         self._route = route
@@ -85,11 +91,16 @@ class Session:
         self._cancelled = False
 
     def _current(self):
-        return prepare(self._route, tuple(step.search for step in self._steps), self._include)
+        review = prepare(self._route, tuple(step.search for step in self._steps), self._include)
+        return replace(review, target=self._steps[0].policy_id)
 
     @property
     def review(self):
         return self._review
+
+    @property
+    def closed(self):
+        return self._closed
 
     def cancel(self):
         self._cancelled = True
@@ -123,8 +134,7 @@ class Session:
             return await read(**args)
 
         report = await execute(self._steps, read=guarded_read)
-        if self._cancelled:
-            raise Blocked("cancelled")
+        self._check(review)
         return report
 
 
