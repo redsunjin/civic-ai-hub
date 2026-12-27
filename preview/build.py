@@ -109,6 +109,10 @@ def render(with_ai=False):
 """ + page[end:]
     page = replace_once(page, '어떤 도구가 필요한가요?', '맥락·MCP·스킬 찾기')
     page = replace_once(page, 'placeholder="부산, 청년, 무료 교육"', 'placeholder="교육, 서울, 부산, 스킬"')
+    page = replace_once(page, '<div id="check" hidden>', (HERE / "follow.inc").read_text()
+                        + '<div id="check" hidden>')
+    page = replace_once(page, '</body>', '<script>\n' + (HERE / "follow.js").read_text()
+                        + '\n</script></body>')
     if with_ai:
         intro = '<div class="bar intro">'
         page = replace_once(page, intro, (HERE / "ai/panel.inc").read_text() + intro)

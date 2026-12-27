@@ -442,7 +442,7 @@ const topicNames=["무료 교육","창업","일자리 상담","만료된 자료"
 const starts=[0,2,3,4]
 const courseNames=["진로 탐색 워크숍","주거 기초 교실"]
 let selected=0, model=0, comparing=false, simulate=false
-function pick(i){selected=i;comparing=false;simulate=false;$("source").open=$("proof").open=false;draw()}
+function pick(i){selected=i;comparing=false;simulate=false;$("source").open=$("proof").open=false;draw();document.dispatchEvent(new Event("casepicked"))}
 function choose(m){model=m;comparing=simulate=false;draw()}
 function nav(id,labels){
  labels.forEach((label,i)=>{
