@@ -12,7 +12,7 @@
 | 단계 | 현재 판정 | 증거와 다음 행동 |
 | --- | --- | --- |
 | G0 설계 | 문서화 | [제품 방향](project-direction.md)과 [서비스 설계](service-design.md). 시민의 효용은 별도 검토 |
-| G1 출처·계약 | 합성 계약 사용 중, 실자료 채택 보류 | [부산·전국 자료 검토](source-review.md). 개별 원문·안정적인 ID·이용 조건이 확인되어야 채택 가능 |
+| G1 출처·계약 | [서울시 공고 한 건 대조](seoul-course.md), 기본 합성 계약 유지 및 운영 채택 보류 | [부산·전국 자료 검토](source-review.md). 개별 원문·안정적인 ID·이용 조건이 확인되어야 채택 가능 |
 | G2 합성 기준 경로 | 로컬 검사 통과 | [검색과 상세 조회](local-preview.md), [CLI 오류 사례](https://github.com/redsunjin/civic-ai-hub/issues/4). 모델 없는 실행기를 기준으로 유지 |
 | G3 첫 외부 AI 비교 | 부분 검증 · 보류 | [내장 모델과 합성 도구 호출](local-ai-comparison.md) 확인. 외부 앱 연결·공식 원문·양쪽 경로 장애 검증이 남음 |
 | G4 시민 검토·공개 | [오프라인 의견 작성](../demo/README.md#코드-없이-의견-작성하기)과 [모의 검토](../demo/README.md#도구-찾기와-검토자-체험) 구현, 참여자 검토 대기 | [시민 검토 #3](https://github.com/redsunjin/civic-ai-hub/issues/3). 독립 리뷰와 코드 라이선스 미확정 |
