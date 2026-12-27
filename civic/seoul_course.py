@@ -2,6 +2,8 @@
 import asyncio
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from http.client import HTTPException
+from urllib.error import URLError
 import json
 import logging
 import sys
@@ -106,7 +108,9 @@ async def check():
             return {"status": "review_required"}
     except TimeoutError:
         return {"status": "timeout"}
-    except (OSError, ValueError):
+    except URLError as exc:
+        return {"status": "timeout" if isinstance(exc.reason, TimeoutError) else "source_error"}
+    except (OSError, ValueError, HTTPException):
         return {"status": "source_error"}
     return {
         "status": "matched", "is_synthetic": False, "provider": "서울특별시",

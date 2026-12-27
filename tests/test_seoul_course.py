@@ -1,3 +1,5 @@
+from http.client import IncompleteRead
+from urllib.error import URLError
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -43,6 +45,14 @@ class SeoulTest(unittest.IsolatedAsyncioTestCase):
                 reply = await course.call_tool(None, SimpleNamespace(name=name, arguments=args))
                 self.assertTrue(reply.is_error)
             fetch.assert_not_called()
+
+    async def test_interrupted_read_and_wrapped_timeout(self):
+        for error, status in ((IncompleteRead(b"partial"), "source_error"),
+                              (URLError(TimeoutError()), "timeout")):
+            with patch.object(course, "fetch", side_effect=error):
+                reply = await course.call_tool(None, SimpleNamespace(name=course.TOOL, arguments={}))
+                self.assertTrue(reply.is_error)
+                self.assertEqual(reply.structured_content, {"status": status})
 
     async def test_failures(self):
         for error, reason in ((TimeoutError, "timeout"), (OSError, "source_error")):
