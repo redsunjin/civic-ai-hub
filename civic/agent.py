@@ -9,7 +9,7 @@ import logging
 import re
 import sys
 
-from .contract import INPUT_CHECK, OUTPUT_CHECK, OK, ROOT, TOOL, catalog, read_fixture, result
+from .contract import IDS, INPUT_CHECK, OUTPUT_CHECK, OK, ROOT, TOOL, catalog, read_fixture, result
 from .run import APPLICATION, STATUS, query
 from .server import lookup
 from .community import revision
@@ -58,6 +58,7 @@ CLAUSE = re.compile(
     r"(?:준비하면서받을수있는)?(?:지원사업|지원|프로그램)?"
     r"(?:은|는|을|를|도)?(?:함께|같이)?(?:찾아|알려|보여|조회해|비교해)?(?:줘|주세요)?"
 )
+COURSES = {IDS[0]: "진로", IDS[1]: "주거"}
 LIMIT = 3
 STOP = {"withdrawn", "source_error", "protocol_error", "invalid_input"}
 
@@ -66,6 +67,12 @@ STOP = {"withdrawn", "source_error", "protocol_error", "invalid_input"}
 class Step:
     search: str
     tool: str = TOOL
+    policy_id: str | None = None
+
+    def arguments(self):
+        if self.policy_id is None:
+            return {"search": self.search}
+        return {"policy_id": self.policy_id}
 
 
 def plan(question):
@@ -108,13 +115,15 @@ async def execute(steps, *, read=query):
     """Validate the entire plan before any call. Never execute response text."""
     if (not isinstance(steps, tuple) or not 1 <= len(steps) <= LIMIT or
             any(type(s) is not Step or s.tool != TOOL or not isinstance(s.search, str)
-                or s.search not in TOPICS.values() or not INPUT_CHECK.is_valid({"search": s.search})
+                or s.search not in TOPICS.values() or not INPUT_CHECK.is_valid(s.arguments())
+                or (s.policy_id is not None and
+                    (len(steps) != 1 or COURSES.get(s.policy_id) != s.search))
                 for s in steps) or len({s.search for s in steps}) != len(steps)):
         return {"state": "clarify", "steps": []}
     trace = []
     stopped = False
     for step in steps:
-        args = {"search": step.search}
+        args = step.arguments()
         entry = dict(tool=step.tool, arguments=args, status="skipped", evidence=None)
         trace.append(entry)
         if stopped:
@@ -170,7 +179,7 @@ def describe(report):
         yield from context["rules"]
     for step in report["steps"]:
         data = step["evidence"]
-        label = step["arguments"]["search"]
+        label = next(iter(step["arguments"].values()))
         if data is None:
             yield label + " · 앞 단계 이상으로 중단"
             continue
