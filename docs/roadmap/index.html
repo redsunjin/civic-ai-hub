@@ -20,13 +20,13 @@
       22,
       "fe945c0"
     ],
-    "44": [
-      43,
-      "6fd5fae"
+    "59": [
+      44,
+      "d895bc6"
     ]
   },
-  "date": "2026.12.27 14:31",
-  "goal": "P2 G 역할별 동의와 부분 실패 복구를 구현했다. Mac 내장 AI만 실호출에 성공했다. 두 실제 모델의 동시 성공은 별도 검증 대기다.",
+  "date": "2026.12.28 00:05",
+  "goal": "외부 MCP의 권한과 비용을 먼저 확인한다. 시민 커넥터의 로컬 HTTP 근거 대조를 마쳤고 두 실제 AI의 협업 시험은 보류했다.",
   "groups": [
     [
       37,
@@ -267,13 +267,63 @@
       "deps": [
         "C"
       ],
-      "desc": "국산 서비스·전문 도구·로컬 모델별로 비용과 권한을 다시 확인한다.",
+      "desc": "합성 002의 로컬 근거 일치. 두 외부 서버 모두 인증 없는 초기화에서 401로 중단했다.",
+      "id": "MARKET_CHECK",
+      "pr": 60,
+      "title": "선행 · 두 마켓 접근 조건과 전송 비교"
+    },
+    {
+      "deps": [
+        "C",
+        "MARKET_CHECK"
+      ],
+      "desc": "Be My Agent 상품 하나의 무료 조건과 권한 확인 후 목록을 대조한다. PlayMCP는 도구함 범위와 비용 확인 전까지 보류한다.",
       "id": "I",
       "pr": 0,
       "title": "P3 · 외부 서비스 확대"
     }
   ],
   "prs": [
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/market-compatibility",
+      "headRefOid": "52c9f43395cdef63d216e2d504bc91552a30e1d3",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "14cf9251148d7eb81a46673ad85ed12d76310241"
+      },
+      "mergedAt": "2026-12-27T15:05:09Z",
+      "number": 60,
+      "state": "MERGED",
+      "title": "PlayMCP·Be My Agent 접근 조건과 시민 MCP 전송 호환성 검증",
+      "updatedAt": "2026-12-27T15:05:09Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/civic-intro-contribution",
+      "headRefOid": "58c17a313b1b270d92b599e9adfe61a39c12aa35",
+      "isDraft": false,
+      "mergeCommit": null,
+      "mergedAt": null,
+      "number": 59,
+      "state": "OPEN",
+      "title": "README와 기여 안내에 소개 영상과 시민 공동 검토 참여 방법 연결",
+      "updatedAt": "2026-12-27T14:40:49Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/pair-milestone",
+      "headRefOid": "9cda62fcb9373a67debf9d8ff64990d0dbc21d45",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "f8d86cbf070fa456962a321acc5c397eeb084c34"
+      },
+      "mergedAt": "2026-12-27T05:33:26Z",
+      "number": 58,
+      "state": "MERGED",
+      "title": "P2 G 분담 기능 병합과 실제 두 모델 검증 대기 구분",
+      "updatedAt": "2026-12-27T05:33:27Z"
+    },
     {
       "baseRefName": "main",
       "headRefName": "feat/pair-review",
@@ -459,14 +509,16 @@
     {
       "baseRefName": "main",
       "headRefName": "design/civic-illustration-baseline",
-      "headRefOid": "1d7769023a7136cea534a4e01fd4fbbebf0ee257",
-      "isDraft": true,
-      "mergeCommit": null,
-      "mergedAt": null,
+      "headRefOid": "8fe135b6793f4be2c07e07930c9db7187fe92555",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "d895bc6f0a18d1a71640f173f95240fc6c836ed1"
+      },
+      "mergedAt": "2026-12-27T13:32:53Z",
       "number": 44,
-      "state": "OPEN",
-      "title": "디자인 기준본 · 시민의 AI 네 컷 원화와 소개 영상·홈페이지 v1~v3 보존",
-      "updatedAt": "2026-12-26T17:55:34Z"
+      "state": "MERGED",
+      "title": "시민의 AI · 네 컷 원화와 영상 이력 보존 및 소개 페이지 게시",
+      "updatedAt": "2026-12-27T13:32:53Z"
     },
     {
       "baseRefName": "main",
