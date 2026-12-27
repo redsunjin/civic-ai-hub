@@ -36,3 +36,14 @@ input,select,textarea,.switch button,button.btn{min-height:44px}
 #aiEvidence{border-radius:14px;background:#f1f5f2;margin-top:14px;padding:16px}
 #aiEvidence dl{margin:0}
 #aiFields div{grid-template-columns:75px minmax(0,1fr)}
+#toolResults{display:grid;gap:10px;margin:12px 0}
+#directory .toolCard{padding:15px 17px 4px;border-radius:16px;border:1px solid var(--line);background:white;min-width:0}
+#directory .toolCard h3{font-size:18px;line-height:1.35;margin:4px 0}
+.toolCard small{display:block;color:var(--muted);overflow-wrap:anywhere}
+#directory .toolCard details{border:0;border-top:1px solid var(--line);margin-top:10px;padding:0}
+.toolCard summary{font-size:14px;color:#80400f;font-weight:600}
+.toolCard summary span{float:right;color:var(--accent)}
+.toolCard details[open] summary span{display:none}
+#directory .toolCard details[open]{padding-bottom:12px}
+.toolCard details a{min-height:44px;padding:11px 0}
+.toolCard details small{margin:8px 0}
