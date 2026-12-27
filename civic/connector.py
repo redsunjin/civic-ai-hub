@@ -27,10 +27,13 @@ class Review:
     revision: str
     prompt: str
     adapter: str
+    cost_won: int = 0
+    external: bool = False
+    permission: str = "read:bundled-synthetic-fixture"
 
 
 def prepare(route, terms, include_context):
-    if route not in ROUTES or (include_context and route != "local"):
+    if type(include_context) is not bool or type(route) is not str or route not in ROUTES or (include_context and route != "local"):
         raise Blocked("route")
     try:
         meta = catalog()
@@ -114,6 +117,7 @@ class Session:
                 raise Blocked("unavailable") from None
             if choice != list(review.terms):
                 raise Blocked("mismatch")
+
         async def guarded_read(**args):
             self._check(review)
             return await read(**args)
@@ -137,7 +141,7 @@ def main():
         session = Session(sys.stdin.readline(162).removesuffix("\n"), args.route,
                           include_context=args.context)
         review = session.review
-        print(f"{ROUTES[review.route]} · 0원 · 외부 전송 없음")
+        print(f"{ROUTES[review.route]} · {review.cost_won}원 · 외부 전송 없음")
         print(f"{review.combination} · Community · 합성 자료 읽기만")
         print(f"{TOOL} · " + ", ".join(review.terms))
         print("AI 입력", review.prompt or "없음")

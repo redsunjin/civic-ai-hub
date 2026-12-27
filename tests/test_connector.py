@@ -18,6 +18,21 @@ class ConnectorTest(unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(Blocked, "clarify"):
             Session("교육 신청해줘", "local")
 
+    async def test_explicit_scope_and_mid_execution_cancellation(self):
+        for false_like in ("false", 0, None):
+            with self.assertRaises(Blocked):
+                Session("교육", "local", include_context=false_like)
+        session = Session("취업과 무료 교육")
+        self.assertEqual(session.review.cost_won, 0)
+        self.assertFalse(session.review.external)
+        def first(**args):
+            session.cancel()
+            return lookup(args)
+        read = AsyncMock(side_effect=first)
+        with self.assertRaisesRegex(Blocked, "cancelled"):
+            await session.approve(session.review, consent=True, read=read)
+        read.assert_awaited_once_with(search="일자리")
+
     async def test_exact_one_shot(self):
         question = "취업과 무료 교육을 찾아줘"
         session = Session(question, "local")
