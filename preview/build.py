@@ -2,6 +2,7 @@
 from hashlib import sha256
 from html import escape
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
@@ -123,6 +124,34 @@ def render(with_ai=False):
     return replace_once(page, "</body>", "<script>\n" + (HERE / "mobile.js").read_text() + "\n</script></body>")
 
 
+def about_files():
+    """Publish the approved four scenes and a read-only roadmap snapshot."""
+    design = ROOT / "docs/design/civic-four-scenes"
+    html = (design / "web/index.html").read_text()
+    styles = html.split("<style>", 1)[1].split("</style>", 1)[0].replace("../art/", "art/")
+    body = html.split('<body id="top">', 1)[1].split("<script>", 1)[0]
+    body = body.replace("../ci/", "ci/").replace("../film/", "film/")
+    body = replace_once(body, "시민의 AI · 비공개 화면 초안", "시민의 AI · 독립 프로젝트")
+    body = replace_once(body, "</footer>", """<nav class="wrap" aria-label="관련 자료">
+<a href="../">웹 체험판</a><a href="../support/">지원</a>
+<a href="../privacy/">개인정보처리방침</a></nav></footer>""")
+    template = (HERE / "pages/about.html").read_text()
+    public = replace_once(template, "{{body}}", body)
+    files = {"about/index.html": public.encode(), "about/about.css": styles.encode(),
+             "about/about.js": (HERE / "pages/about.js").read_bytes()}
+    for asset in ("art/story-web.jpg", "ci/wordmark-light.svg", "ci/wordmark-small-light.svg",
+                  "film/civic-ai.mp4", "film/civic-ai.webm"):
+        files["about/" + asset] = (design / asset).read_bytes()
+    dashboard = (ROOT / "docs/roadmap/index.html").read_text()
+    raw = dashboard.split('<script id="data" type="application/json">', 1)[1].split("</script>", 1)[0]
+    data = json.loads(raw)
+    snapshot = {key: data[key] for key in ("date", "plan")}
+    snapshot["prs"] = [{key: pr.get(key) for key in ("number", "state", "isDraft", "title")}
+                       for pr in data["prs"]]
+    files["about/roadmap.json"] = json.dumps(snapshot, ensure_ascii=False).encode()
+    return files
+
+
 def build(output, with_ai=False):
     page = render(with_ai)
     files = {name: (HERE / name).read_bytes()
@@ -135,7 +164,8 @@ def build(output, with_ai=False):
     files["wordmark.svg"] = (ROOT / "docs/design/ci-2.0/static/wordmark-light.svg").read_bytes()
     files["project.css"] = (pages / "project.css").read_bytes()
     template = (pages / "base.html").read_text()
-    for slug, title in (("about", "프로젝트 소개"), ("support", "지원"), ("privacy", "개인정보처리방침")):
+    files.update(about_files())
+    for slug, title in (("support", "지원"), ("privacy", "개인정보처리방침")):
         html = replace_once(template, "{{title}}", title)
         html = replace_once(html, "{{content}}", (pages / f"{slug}.html").read_text())
         files[f"{slug}/index.html"] = html.encode()
@@ -143,7 +173,7 @@ def build(output, with_ai=False):
     if any(output.iterdir()):
         raise ValueError("Choose an empty output directory")
     for name, content in files.items():
-        (output / name).parent.mkdir(exist_ok=True)
+        (output / name).parent.mkdir(parents=True, exist_ok=True)
         (output / name).write_bytes(content)
 
 
