@@ -51,6 +51,7 @@
     comparing = simulate = false
     $("source").open = false
     draw()
+    document.dispatchEvent(new Event("paircontext"))
     $("proof").open = true
     const listLines = thread.dataset.comparison === "yes" ? 2 : 0
     thread.replaceChildren(...Array.from(thread.children).slice(0,listLines))
@@ -77,6 +78,7 @@
     pick(0)
     reset()
     $("scene").selectedIndex = -1
+    document.dispatchEvent(new Event("paircontext"))
     for (const btn of document.querySelectorAll("#courses button, #topics button"))
       btn.setAttribute("aria-pressed","false")
     chat.classList.add("cleared")

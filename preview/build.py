@@ -113,6 +113,9 @@ def render(with_ai=False):
                         + '<div id="check" hidden>')
     page = replace_once(page, '</body>', '<script>\n' + (HERE / "follow.js").read_text()
                         + '\n</script></body>')
+    page = replace_once(page, '<div id="thread"', (HERE / "pair.inc").read_text() + '<div id="thread"')
+    pair = (HERE / "pair.js").read_text() + "\n" + (HERE / "pair-panel.js").read_text()
+    page = replace_once(page, '</body>', '<script>\n' + pair + '\n</script></body>')
     if with_ai:
         intro = '<div class="bar intro">'
         page = replace_once(page, intro, (HERE / "ai/panel.inc").read_text() + intro)
