@@ -1,6 +1,7 @@
 """Static preview boundaries and Git provenance."""
 import json
 from pathlib import Path
+import re
 import struct
 import tempfile
 import unittest
@@ -59,7 +60,18 @@ class PublicPreview(unittest.TestCase):
                 if slug in ("support", "privacy"):
                     self.assertIn('href="mailto:redsunjin@gmail.com"', info)
                 self.assertNotIn("{{", info)
-                self.assertNotIn("<script", info)
+                if slug == "about":
+                    self.assertEqual(re.findall(r"<script[^>]*>", info), ['<script defer src="about.js">'])
+                    self.assertNotIn("비공개", info)
+                    self.assertIn("맥락으로 정리합니다", info)
+                    for name in ("about.js", "about.css", "film/civic-ai.mp4", "film/civic-ai.webm",
+                                 "ci/wordmark-light.svg", "ci/wordmark-small-light.svg"):
+                        self.assertIn(name, info)
+                        self.assertTrue((directory / slug / name).is_file())
+                    self.assertTrue(json.loads((directory / slug / "roadmap.json").read_text())["plan"])
+                    self.assertTrue((directory / slug / "art/story-web.jpg").is_file())
+                else:
+                    self.assertNotIn("<script", info)
                 self.assertNotIn(slug + "/", worker)
             rev = build.git("log", "--first-parent", "-1", "--format=%H", "--", build.DOCUMENT)
             self.assertIn("/commit/" + rev, page)
