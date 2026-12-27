@@ -61,6 +61,13 @@
     field("조회 기록", data.retrieved_at)
     field("도구", profile.id + " · " + profile.version)
     evidence.querySelector("details").open = false
+    el("continueCase").onclick = () => {
+      panel.close()
+      pick(id)
+      el("proof").open = true
+      el("followInput").focus({preventScroll:true})
+      el("question").scrollIntoView({block:"start"})
+    }
     evidence.hidden = false
     el("aiMatch").focus({preventScroll:true})
     evidence.scrollIntoView({block:"nearest"})

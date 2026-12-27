@@ -47,3 +47,16 @@ input,select,textarea,.switch button,button.btn{min-height:44px}
 #directory .toolCard details[open]{padding-bottom:12px}
 .toolCard details a{min-height:44px;padding:11px 0}
 .toolCard details small{margin:8px 0}
+#follow{margin:8px 0 14px}
+#follow .bar,#prompts{display:flex;gap:6px 12px;flex-wrap:wrap}
+#follow .bar button{font-weight:600;font-size:14px;color:var(--accent);min-height:44px}
+#follow #clearChat{color:var(--muted)}
+#thread p{white-space:pre-line;margin:10px 0;padding:10px 14px;border-radius:16px}
+#thread p:nth-child(odd){margin-left:auto;background:var(--tint);width:fit-content}
+#thread p:nth-child(even){background:#f4f5f3}
+#prompts button{font-size:14px;padding:8px 12px;min-height:44px}
+#follow .row{margin-top:10px;gap:8px}
+#followInput{min-width:0;flex:1;width:100%;font:inherit;font-size:16px;padding:13px;border:1px solid #91a79f;border-radius:14px}
+#followSend{flex:none;width:auto;margin:0;padding:12px 16px}
+#followError:not(:empty){color:#764215;padding:10px 0}
+.chat.cleared>:not(#follow),.chat.cleared #inspectTool,.chat.cleared #clearChat{display:none}
