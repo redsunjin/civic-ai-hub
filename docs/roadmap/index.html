@@ -25,9 +25,13 @@
       "d895bc6"
     ]
   },
-  "date": "2026.12.28 00:05",
-  "goal": "외부 MCP의 권한과 비용을 먼저 확인한다. 시민 커넥터의 로컬 HTTP 근거 대조를 마쳤고 두 실제 AI의 협업 시험은 보류했다.",
+  "date": "2026.12.29 00:43",
+  "goal": "Be My Agent 마켓플레이스 MCP의 조회 조건을 합성 자료로 확인했다. 실제 인증과 두 AI의 협업 검증은 보류한다.",
   "groups": [
+    [
+      60,
+      "외부 MCP"
+    ],
     [
       37,
       "대화와 실행 구조"
@@ -274,16 +278,53 @@
     },
     {
       "deps": [
-        "C",
+        "PRE_C",
         "MARKET_CHECK"
       ],
-      "desc": "Be My Agent 상품 하나의 무료 조건과 권한 확인 후 목록을 대조한다. PlayMCP는 도구함 범위와 비용 확인 전까지 보류한다.",
+      "desc": "합성 표와 모의 MCP의 무료·읽기 6종 대조. 요금·권한·목록·스키마가 달라지거나 확인되지 않으면 조회 0건. 정상 조건에서 자기 상품 1건만 조회했다.",
+      "id": "MARKET_MOCK",
+      "pr": 62,
+      "title": "P3 · 마켓 조회 전 모의 검사"
+    },
+    {
+      "deps": [
+        "MARKET_MOCK"
+      ],
+      "desc": "모의 검사를 마쳤다. 사용자 동의와 무료 조건 확인 후 Be My Agent 상품 하나에 한정한 인증으로 실제 목록을 대조한다. PlayMCP는 범위와 비용 확인 전까지 보류한다.",
       "id": "I",
       "pr": 0,
       "title": "P3 · 외부 서비스 확대"
     }
   ],
   "prs": [
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/market-preflight",
+      "headRefOid": "d82c97bca1322f8a89f4966fa5fde69c2ef2e21e",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "e224eb02b607ab8d7ccdef3c9e5d4b63b5bd4f95"
+      },
+      "mergedAt": "2026-12-28T15:43:52Z",
+      "number": 62,
+      "state": "MERGED",
+      "title": "P3 I · 마켓 공개 조건과 모의 MCP 계약을 조회 전에 대조",
+      "updatedAt": "2026-12-28T15:43:52Z"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/market-compatibility",
+      "headRefOid": "222f42ece605302ecafcd2e303293f77318c52ea",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "d3e13ce55d607f24747798a453f6cf49e3896948"
+      },
+      "mergedAt": "2026-12-27T15:07:48Z",
+      "number": 61,
+      "state": "MERGED",
+      "title": "로드맵에 마켓 사전 검증과 인증 후 작업 구분",
+      "updatedAt": "2026-12-27T15:07:49Z"
+    },
     {
       "baseRefName": "main",
       "headRefName": "feat/market-compatibility",
@@ -1075,6 +1116,9 @@
     "28": "문의·개인정보 처리 안내",
     "29": "공공 원천 후보 30개와 선택 기준",
     "6": "합성 강좌 검색과 상세 선택",
+    "60": "두 마켓 접근 조건과 로컬 전송 비교",
+    "61": "마켓 사전 조사와 인증 단계 구분",
+    "62": "마켓 조회 전 무료 조건과 모의 MCP 계약 대조",
     "8": "전국 강좌의 범위와 한계",
     "9": "제품 방향과 자동 검사"
   }
