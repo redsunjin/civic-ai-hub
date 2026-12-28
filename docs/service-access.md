@@ -46,7 +46,7 @@ python3 -m civic.services --cost 무료 --route '개발자 API'
 
 `python -m experiments.market_probe --listing`은 위에 연결된 공개 상품 페이지 한 곳만 읽는다. 리디렉션을 따르지 않는다. 도구 이름, 개수, 읽기 권한이나 무료 표시가 변하면 검토를 중단한다. 이 명령은 수동으로 실행하며 CI에서는 실행하지 않는다.
 
-`python -m unittest tests.test_market_probe`는 가짜 전송 계층에서 MCP 초기화, 도구 목록, 고정 상품 조회 한 번을 검증한다. 권한 변화, 다른 상품 응답, 인증 실패, 리디렉션, 호출 제한에서 멈춘다. 실제 키 입력과 운영 서버 호출 기능은 없다. 상품별 사용자 인증 후 실제 결과와 과금 확인은 보류한다.
+`python -B -m experiments.market_probe --mock`은 [공개 표를 본뜬 합성 자료와 모의 MCP](market-compatibility.md#be-my-agent-조회-전-모의-검사)를 한 번에 대조한다. `python -B -m unittest tests.test_market_probe`로 요금·권한·목록·선택 도구 스키마의 변경과 미확인 시 조회 0건을 검사한다. 상품 응답이 다르거나 전송에 실패해도 다시 호출하지 않는다. 실제 키 입력과 운영 서버 호출 기능은 없다. 상품별 사용자 인증 후 실제 결과와 과금 확인은 보류한다.
 
 ## P1 D · Solar 형식에서 로컬 도구까지
 
