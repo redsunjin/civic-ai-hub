@@ -43,7 +43,6 @@ def compare(left, right):
 
 
 async def run():
-    baseline = await query(IDS[1])
     app = Server("civic-busan-synthetic", version=VERSION,
                  on_list_tools=listing, on_call_tool=server.call_tool)
     manager = StreamableHTTPSessionManager(app, json_response=True, stateless=True)
@@ -58,8 +57,11 @@ async def run():
         response = await session.call_tool(TOOL, {"policy_id": IDS[1]})
         if response.is_error:
             raise ValueError("tool failed")
-        compare(baseline, response.structured_content)
-        return {"protocol": init.protocol_version, "policy": IDS[1], "same_evidence": True}
+
+    # A rejected HTTP listing must not trigger even the separate stdio read.
+    baseline = await query(IDS[1])
+    compare(baseline, response.structured_content)
+    return {"protocol": init.protocol_version, "policy": IDS[1], "same_evidence": True}
 
 
 if __name__ == "__main__":
