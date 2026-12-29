@@ -8,7 +8,7 @@ BUSAN = "busan-youth-synthetic"
 SEOUL = "check_seoul_course"
 REPO = "https://github.com/redsunjin/civic-ai-hub"
 COMMITS = {43: "6fd5fae073dbf9f27d55a0b8b6e9c4f41abd89e6",
-           51: "e33b5398f041af7291be01c9f0f85c56705cc33c"}
+           66: "5238ebc8191adbfc925c3d5a3b5adbb52741f9dc"}
 FILES = {
     BUSAN: "community/mcp/busan-youth-synthetic.json",
     SEOUL: "civic/seoul_course.py",
@@ -23,7 +23,7 @@ CARDS = {
     BUSAN: ("MCP", "부산 청년지원 예시 도구", "합성 자료", "합성 파일 읽기 · 외부 접속 없음",
             "무료 교육과 일자리 상담을 연습합니다.", "부산시 부산광역시 청년지원 프로그램 무료 교육 창업 신청 기간 대상 일자리 상담 stdio", 43),
     SEOUL: ("MCP", "서울역사박물관 무료 특강", "실제 공고", "공고 1건 읽기 · 실행 시 서울시 접속",
-            "접수 기간과 예약마감 표시를 대조한 실험입니다.", "서울시 교육 정원용 예약 stdio", 51),
+            "접수 기간과 예약마감 표시를 대조한 실험입니다.", "서울시 교육 정원용 예약 stdio", 66),
     "youth-learning": ("맥락", "청년 교육 안내 원칙", "합성 자료", "지침만 제공 · 외부 접속 없음",
                        "수강료와 재료비를 구분하고 원문 누락을 알립니다.", "부산 무료 교육 context", 43),
     "compare-courses": ("스킬", "두 강좌 비교", "합성 자료", "결과 비교만 · 외부 접속 없음",
@@ -37,7 +37,7 @@ def state(root, key, pin):
     expected = {FILES[key]} | (BUSAN_FILES if key == BUSAN else set())
     if set(pin["files"]) != expected:
         return "재검토 필요"
-    if key == SEOUL and pin["version"] != "0.1.0":
+    if key == SEOUL and pin["version"] != "0.2.0":
         return "버전 불일치"
     changed = False
     for path, digest in pin["files"].items():

@@ -28,10 +28,10 @@
     }
   },
   "check_seoul_course": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "withdrawn": false,
     "files": {
-      "civic/seoul_course.py": "0fe7409936aaaf1d039bebad9843f80da419cacb3cc2dab462baa4f3973ecd3a"
+      "civic/seoul_course.py": "92b72d49baacd26e4210218a8e4ab825ca7cf16d3d80acb25f2633b9e1f57947"
     }
   }
 }
