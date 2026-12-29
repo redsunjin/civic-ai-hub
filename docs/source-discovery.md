@@ -22,7 +22,7 @@
 
 | 공식 목록과 제공처 | 시민이 확인할 내용 | 접근과 최신성 | 보류 조건 |
 |---|---|---|---|
-| [지자체·교육청 전국평생학습강좌](https://www.data.go.kr/data/15013110/standard.do) | 지역 무료 강좌와 접수 기간 | 무료 CSV 등 · 분기 | [12월 29일 광명시 대조](gwangmyeong-course.md)에서 CSV와 개별 공고의 교육시간이 달라 채택 보류 |
+| [지자체·교육청 전국평생학습강좌](https://www.data.go.kr/data/15013110/standard.do) | 지역 무료 강좌와 접수 기간 | 무료 CSV 등 · 분기 | [성동구](seongdong-course.md)는 교육시간 일치, [광명시](gwangmyeong-course.md)는 불일치. 파일과 공고의 이용 조건을 구분하고 운영 채택 보류 |
 | [서울특별시 공공서비스예약](https://data.seoul.go.kr/dataList/OA-2271/A/1/datasetView.do) | 주말 교육의 예약 상세 페이지 | API · 일간 · 이용허락 제한 없음 · [키 발급 및 일반 API 1회 최대 1,000건](https://data.seoul.go.kr/together/mypage/actkeyMain.do) | 공식 설명대로 SVCID를 예약 페이지의 rsv_svc_id에 대응한다. 실제 응답과 일 한도 미확인 |
 | [부산광역시 청년지원프로그램](https://www.data.go.kr/data/15163604/openapi.do) | 교육 대상과 주관기관 | 무료 REST JSON/XML · 키 필수 · 실시간 표기 · 개발 1,000건 · 이용허락 제한 없음 | 개별 공고 ID와 신청 URL 미확인. 기존 합성 예시와 실제 공고를 연결하지 않는다 |
 | [성남시 평생학습](https://www.data.go.kr/data/15143307/fileData.do) | 강좌 접수처 | 무료 HWPX 표기 · 수시 · 이용허락 제한 없음 | [기관 안내](https://learning.seongnam.go.kr/index.do?menu_id=00004180) 우선. 기계 접근과 강좌별 원문 미확인 |
