@@ -18,6 +18,7 @@ import mcp_types as types
 ID = "S261217141334982364"
 URL = "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=" + ID
 SOURCE = "https://data.seoul.go.kr/dataList/OA-2268/S/1/datasetView.do"
+TERMS = "https://data.seoul.go.kr/etc/accessTerms.do"
 TOOL = "check_seoul_course"
 INPUT = {"type": "object", "properties": {}, "additionalProperties": False}
 LIMIT = 512_000
@@ -49,9 +50,11 @@ class Notice(HTMLParser):
         self.headings = []
         self.fields = []
         self.buttons = []
+        self.booking_end = []
         self.tag = None
         self.ignore = False
         self.actions_depth = 0
+        self.action_groups = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -64,8 +67,11 @@ class Notice(HTMLParser):
                 self.actions_depth += 1
             elif "select-reserv-view__actions" in (attrs.get("class") or "").split():
                 self.actions_depth = 1
-        if tag in ("h3", "li") or (tag == "button" and self.actions_depth
-                                   and "disabled" in attrs):
+                self.action_groups += 1
+        if self.actions_depth and tag == "input" and attrs.get("id") == "booking_end":
+            self.booking_end.append(attrs.get("value"))
+        if tag in ("h3", "li") or (tag == "button" and self.actions_depth):
+            self.disabled = "disabled" in attrs
             self.tag = tag
             self.parts = []
 
@@ -80,7 +86,10 @@ class Notice(HTMLParser):
             self.actions_depth -= 1
         if tag == self.tag:
             value = " ".join(" ".join(self.parts).split())
-            {"h3": self.headings, "li": self.fields, "button": self.buttons}[tag].append(value)
+            if tag == "button":
+                self.buttons.append((value, self.disabled))
+            else:
+                (self.headings if tag == "h3" else self.fields).append(value)
             self.tag = None
 
 
@@ -95,8 +104,11 @@ def matches(html):
         "접수기간": f"{START} {END}",
         "이용요금": "무료",
     }
+    # Only these unrelated controls were present alongside the closed booking.
+    booking = [b for b in page.buttons if b[0] not in {"공지사항", "문자알림", "목록"}]
     return (page.ids == [ID] and page.headings.count(TITLE) == 1
-            and page.buttons == ["예약마감"]
+            and page.action_groups == 1 and page.actions_depth == 0
+            and page.booking_end == ["Y"] and booking == [("예약마감", True)]
             and all([v for v in page.fields if v.startswith(label + " ")]
                     == [label + " " + value] for label, value in required.items()))
 
@@ -115,10 +127,12 @@ async def check():
     return {
         "status": "matched", "is_synthetic": False, "provider": "서울특별시",
         "source_url": SOURCE, "official_original_url": URL, "service_id": ID,
-        "dataset_updated_on_at_review": "2026-12-27", "record_updated_at": None,
+        "attribution": "서울특별시 공공데이터 · 서울시 교육 공공서비스예약 정보 (OA-2268)",
+        "terms_url": TERMS, "notice_reuse_permission": None,
+        "dataset_updated_on_at_review": "2026-12-29", "record_updated_at": None,
         "retrieved_at": datetime.now(timezone.utc).isoformat(),
         "topic": "서울역사박물관 정원용 특별전 연계 특강", "audience": "성인",
-        "fee_won": 0, "course_day": DAY, "timezone": "Asia/Seoul",
+        "fee_won": 0, "additional_costs_won": None, "course_day": DAY, "timezone": "Asia/Seoul",
         "registration_start": START, "registration_end": END,
         "reported_status": "예약마감", "requires_human_review": True,
     }
@@ -143,7 +157,7 @@ async def call_tool(context, params):
 
 
 async def serve():
-    server = Server("civic-seoul-course", version="0.1.0",
+    server = Server("civic-seoul-course", version="0.2.0",
                     on_list_tools=list_tools, on_call_tool=call_tool)
     async with stdio_server() as streams:
         await server.run(*streams, server.create_initialization_options())

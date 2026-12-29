@@ -1,4 +1,5 @@
 from http.client import IncompleteRead
+import json
 from urllib.error import URLError
 from types import SimpleNamespace
 import unittest
@@ -16,7 +17,9 @@ PAGE = f"""
 <li>접수기간 2026.12.21 10:00 <span>2027.01.04 17:00</span></li>
 <li>이용요금 무료</li>
 </ul>
-<div class="select-reserv-view__actions"><button disabled>예약마감</button></div>
+<div class="select-reserv-view__actions"><button disabled>예약마감</button>
+<input type="hidden" id="booking_end" value="Y">
+<button>공지사항</button><button>문자알림</button><button>목록</button></div>
 <script>예약마감</script><button disabled>예약마감</button>
 """
 
@@ -31,6 +34,39 @@ class SeoulTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["fee_won"], 0)
         self.assertEqual(result["official_original_url"], course.URL)
         self.assertNotIn("untrusted", str(result))
+
+    async def test_public_evidence_and_limits(self):
+        with patch.object(course, "fetch", return_value=PAGE) as fetch:
+            reply = await course.call_tool(None, SimpleNamespace(name=course.TOOL, arguments={}))
+        fetch.assert_called_once_with()
+        self.assertFalse(reply.is_error)
+        data = reply.structured_content
+        self.assertEqual(json.loads(reply.content[0].text), data)
+        self.assertEqual(data["service_id"], "S261217141334982364")
+        self.assertTrue(data["official_original_url"].endswith("?rsv_svc_id=" + data["service_id"]))
+        self.assertEqual(data["source_url"], "https://data.seoul.go.kr/dataList/OA-2268/S/1/datasetView.do")
+        self.assertIn("서울특별시 공공데이터", data["attribution"])
+        self.assertEqual(data["terms_url"], "https://data.seoul.go.kr/etc/accessTerms.do")
+        self.assertEqual(data["dataset_updated_on_at_review"], "2026-12-29")
+        self.assertIsNone(data["record_updated_at"])
+        self.assertIsNone(data["additional_costs_won"])
+        self.assertIsNone(data["notice_reuse_permission"])
+        self.assertEqual(data["reported_status"], "예약마감")
+        self.assertEqual(data["course_day"], "2027.01.09")
+        self.assertEqual(data["registration_end"], "2027.01.04 17:00")
+
+    async def test_missing_or_conflicting_notice_never_reuses_evidence(self):
+        flag = '<input type="hidden" id="booking_end" value="Y">'
+        for old, new in ((flag, ""), (flag, flag + flag), (flag, flag.replace('"Y"', '"N"')),
+                         ("<button>목록", "<button>예약하기"), ("<li>이용요금 무료</li>", ""),
+                         (course.ID, ""), ("접수기간", "교육기간"), ("</div>", ""),
+                         ("</div>", '</div><div class="select-reserv-view__actions"></div>')):
+            with (self.subTest(old=old, new=new),
+                  patch.object(course, "fetch", return_value=PAGE.replace(old, new))):
+                reply = await course.call_tool(None, SimpleNamespace(name=course.TOOL, arguments={}))
+                self.assertTrue(reply.is_error)
+                self.assertEqual(reply.structured_content, {"status": "review_required"})
+                self.assertEqual(json.loads(reply.content[0].text), reply.structured_content)
 
     async def test_changed_or_ambiguous(self):
         for token in (course.ID, course.TITLE, "무료", "성인", "2027.01.04",
