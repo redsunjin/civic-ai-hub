@@ -65,38 +65,51 @@ SEONGDONG = Course(
     notice_policy_url="https://www.sd.go.kr/main/contents.do?key=1826",
 )
 
+SOURCE = "https://www.data.go.kr/data/15013110/standard.do"
 COURSES = {"gwangmyeong": GWANGMYEONG, "seongdong": SEONGDONG}
 REQUIRED = {"홈페이지주소", "교육시작시각", "교육종료시각"}
 
 
-def compare(stream, course=GWANGMYEONG):
+def inspect_csv(stream, course):
+    """Return a reason and missing field names, never unreviewed row values."""
     reader = csv.DictReader(stream, strict=True)
     names = reader.fieldnames or []
     required = REQUIRED | course.fields.keys()
     if not required.issubset(names) or len(names) != len(set(names)) or "" in names:
-        return "invalid_header"
+        return "invalid_header", sorted(required.difference(names))
     marker = re.compile(r"(?<!\w)" + re.escape(course.marker) + r"(?!\w)")
     target = None
     for row in reader:
         if None in row or None in row.values():
-            return "invalid_row"
+            return "invalid_row", []
         address = row["홈페이지주소"]
         if not marker.search(address):
             continue
         # Never navigate to a URL from the file or print the row.
         if address != course.address:
-            return "unexpected_address"
+            return "unexpected_address", []
         if target is not None:
-            return "duplicate_course"
+            return "duplicate_course", []
         target = row
     if target is None:
-        return "course_not_found"
+        return "course_not_found", []
+    missing = sorted(k for k in required if not target[k].strip())
+    if missing:
+        return "record_changed", missing
     hours = (target["교육시작시각"], target["교육종료시각"])
     if any(target[k] != v for k, v in course.fields.items()):
-        return "record_changed"
+        return "record_changed", []
     if hours == course.notice_hours:
-        return "time_matches_prior_notice"
-    return "time_conflict" if hours == course.csv_hours else "record_changed"
+        return "time_matches_prior_notice", []
+    return ("time_conflict" if hours == course.csv_hours else "record_changed"), []
+
+
+def compare(stream, course=GWANGMYEONG):
+    return inspect_csv(stream, course)[0]
+
+
+def expected_reason(course):
+    return "time_conflict" if course.csv_hours != course.notice_hours else "time_matches_prior_notice"
 
 
 def main():
@@ -112,13 +125,13 @@ def main():
         reason = "unreadable_csv"
     report = {"status": "review_required", "reason": reason}
     # Exit success only when the reviewed CSV and its original outcome are reproduced.
-    expected = "time_conflict" if course.csv_hours != course.notice_hours else "time_matches_prior_notice"
+    expected = expected_reason(course)
     if reason == expected:
         report.update(csv_hours=course.csv_hours, notice_hours_at_review=course.notice_hours)
         # Only link the notice whose source and usage policy were reviewed for citation.
         if course.notice_policy_url:
             report.update(
-                source_url="https://www.data.go.kr/data/15013110/standard.do",
+                source_url=SOURCE,
                 official_original_url=course.address,
                 notice_policy_url=course.notice_policy_url,
                 reviewed_on=course.reviewed_on,
